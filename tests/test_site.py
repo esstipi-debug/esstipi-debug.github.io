@@ -13,7 +13,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import build  # noqa: E402
 
-PRODUCT_NAMES = re.compile(r"\b(kern|narvi|narya|mellon|nosilo|cockpit)\b", re.I)
+# Narvi is named since the owner's decision of 2026-11-23 (option A): the site carries its public demo, and the
+# name goes only with it, as "Narvi Demo" (the link at the top and the demo page). The other names stay out.
+PRODUCT_NAMES = re.compile(r"\b(kern|narya|mellon|nosilo|cockpit)\b", re.I)
+NARVI_ALONE = re.compile(r"\bnarvi\b(?![ -]demo\b)", re.I)
 JSONLD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 QUESTION_SECTIONS = ("How it works", "Evidence", "What this does not prove", "Sources")
 
@@ -113,7 +116,16 @@ def test_sitemap_lists_every_page(site):
 def test_no_product_names(site):
     root, _ = site
     for path in root.rglob("*.html"):
-        assert not PRODUCT_NAMES.search(path.read_text(encoding="utf-8")), path
+        text = path.read_text(encoding="utf-8")
+        assert not PRODUCT_NAMES.search(text), path
+        assert not NARVI_ALONE.search(text), path
+
+
+def test_every_page_links_to_the_demo_from_the_top(site):
+    root, pages = site
+    for page in pages:
+        header = read(root, page).split('<header class="site-header">', 1)[1].split("</header>", 1)[0]
+        assert re.search(r'<a href="[^"]*narvi-demo/"[^>]*>Narvi Demo</a>', header), page.slug
 
 
 def test_note_pages_list_their_questions_only_when_they_have_some(site):

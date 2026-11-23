@@ -291,10 +291,11 @@ def test_commercial_pages_avoid_banned_words_and_spanish(site):
 
 
 def test_every_figure_has_a_source(site):
-    """The sample decision card is read apart: its invented figures answer to SAMPLE_FIGURES, never to FIGURES."""
+    """The sample decision card and the demo are read apart: their figures answer to SAMPLE_FIGURES and to
+    DEMO_FIGURES, never to FIGURES."""
     root, pages = site
     for page in commercial(pages):
-        figures = set(NUMBER.findall(FORM_NAMES.sub(" ", main_text(CARD.sub(" ", read(root, page))))))
+        figures = set(NUMBER.findall(FORM_NAMES.sub(" ", main_text(DEMO.sub(" ", CARD.sub(" ", read(root, page)))))))
         assert not sorted(figures - FIGURES.keys()), (page.slug, sorted(figures - FIGURES.keys()))
 
 
@@ -1284,3 +1285,96 @@ def test_half_the_short_answers_fold_on_a_phone(site):
     assert folded.count("<details>") == len(questions) // 2
     summary = re.search(r"<summary>(.*?)</summary>", folded).group(1)
     assert summary == f"{COUNT_WORDS[len(questions) // 2].capitalize()} more short answers"
+
+
+# ---------------------------------------------------------------- the demo, linked from the top of every page
+# The owner's decision of 2026-11-23 (option A, the rehearsal only): the platform's rehearsal goes on the site, in
+# English, as the page "Narvi Demo". Two requests from other desks, a promotion and a purchase ahead, are answered
+# by the engine before anyone commits, and a switch assumes each supplier runs late the way it already has. The
+# figures come from the platform's frozen run on a simulated world (demand drawn, not a client's), answered by the
+# engine's available-to-promise rule (atp_allocation.quote_atp_order) and purchase rule (decision_paths.compra_paths).
+# They live in a register of their own, valid inside the demo and nowhere else. Units and days of cover only: the
+# demo prints no money.
+
+DEMO = re.compile(r'<section class="demo"[^>]*>.*?</section>', re.S)
+DEMO_FIGURES = {
+    "1": "Supplier 1, an invented name in the simulated world",
+    "2": "Supplier 2, an invented name; the promotion lasts 2 weeks and starts in 2 weeks (inputs of the scene); "
+         "2 weeks late each time, the average delay of a late delivery in the simulated history",
+    "3": "late deliveries of Supplier 2 in the simulated history",
+    "4": "the promotion starting in 4 weeks, the later start that fits with the delay (engine output)",
+    "13": "weeks of sales the buyer wants to buy at once (input of the scene)",
+    "15": "late deliveries of Supplier 1 in the simulated history",
+    "19.8": "units the promotion asks for on top of normal sales: the 60% lift on the simulated sales of its "
+            "2 weeks; with the delay, also what is short (engine output)",
+    "21": "lead time of Supplier 1 in days, on the promised date (simulated world)",
+    "35": "the same lead time counting the delay: 21 days and 2 weeks",
+    "42": "days a new order of the promotion item takes counting the delay (engine output); deliveries of "
+          "Supplier 2 in the simulated history",
+    "47.4": "units of the promotion item on the shelf today (simulated world)",
+    "5.2": "units that take the purchase item up to the healthy ceiling (engine output)",
+    "55.2": "units of the path that splits the order into two deliveries (engine output)",
+    "60%": "the promotion's lift on sales (input of the scene)",
+    "66": "units of normal sales held first, until the promotion ends (engine output)",
+    "67": "deliveries of Supplier 1 in the simulated history",
+    "86": "days of cover of the purchase item today, counting what is on its way (engine output)",
+    "90": "the healthy ceiling in days, the excess threshold of the monitors; cover after buying up to it "
+          "(engine output)",
+    "100.5": "units of the promotion item on their way that arrive before the start, on the promised date "
+             "(simulated world)",
+    "110.5": "units of the buyer's play: 13 weeks of simulated sales",
+    "131": "days of cover after the path that splits the order (engine output)",
+    "177": "days of cover after the buyer's play (engine output)",
+    "1006": "code of the purchase item, an invented name in the simulated world",
+    "1011": "code of the promotion item, an invented name in the simulated world",
+}
+DEMO_RULES = ("#demo-delay:checked ~ * .demo-off", "#demo-delay:checked ~ * .demo-on",
+              "#demo-delay:checked ~ .demo-scenes .demo-later")
+
+
+def demo_of(site) -> str:
+    root, pages = site
+    return DEMO.search(read(root, build.find(pages, "narvi-demo"))).group(0)
+
+
+def test_the_demo_stands_on_its_own_page_only(site):
+    root, pages = site
+    for page in pages:
+        assert len(DEMO.findall(read(root, page))) == (page.slug == "narvi-demo"), page.slug
+
+
+def test_the_demo_says_its_world_is_simulated_and_prints_no_money(site):
+    words = card_words(demo_of(site))
+    for line in ("A simulated world, not any company’s operation.", "A person signs.",
+                 "Marketing asks for a promotion", "A buyer wants to buy ahead"):
+        assert line in words, line
+    assert not FOREIGN_MONEY.search(words) and "USD" not in words
+    figures = set(NUMBER.findall(words))
+    assert figures == DEMO_FIGURES.keys(), (sorted(figures - DEMO_FIGURES.keys()),
+                                            sorted(DEMO_FIGURES.keys() - figures))
+
+
+def test_the_demo_works_with_css_alone(site):
+    """One checkbox switches the supplier's delay on; the style sheet shows the answer the engine gave for it."""
+    root, _ = site
+    demo = demo_of(site)
+    assert not SCRIPT.search(demo)
+    assert '<input class="demo-pick" type="checkbox" id="demo-delay">' in demo
+    assert '<label class="demo-switch" for="demo-delay">' in demo
+    css = style_sheets(root)["style.css"]
+    for rule in DEMO_RULES:
+        assert rule in css, rule
+    classes = {token for value in re.findall(r'class="([^"]+)"', demo) for token in value.split()}
+    assert classes and all(token == "demo" or token.startswith("demo-") for token in classes), sorted(classes)
+
+
+def test_the_delay_turns_the_promotion_and_the_purchase_is_braked_either_way(site):
+    """Without the delay the promotion fits; with it, it does not, and a later start does. The purchase is braked
+    both ways: the delay moves its lead time, not its answer."""
+    promotion, purchase = demo_of(site).split('<div class="demo-scene">')[1:3]
+    assert '<span class="demo-off"><span class="demo-mark demo-fits">It fits</span>' in promotion
+    assert '<span class="demo-on"><span class="demo-mark demo-short">It does not fit</span>' in promotion
+    assert '<li class="demo-path demo-later">' in promotion
+    verdict = re.search(r'<p class="demo-verdict">(.*?)</p>', purchase, re.S).group(1)
+    assert verdict.startswith('<span class="demo-mark demo-short">Brake</span>')
+    assert "demo-off" not in verdict and "demo-on" not in verdict

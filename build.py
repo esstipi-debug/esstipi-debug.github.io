@@ -84,6 +84,7 @@ MONTHS = ("January", "February", "March", "April", "May", "June", "July",
 
 # Commercial pages. A target that starts with "#" is an anchor on the home page.
 NAV = (
+    ("Narvi Demo", "narvi-demo/"),  # the owner's decision of 2026-11-23: the demo, named at the top of every page
     ("Engagements", "engagements/"),
     ("Proof", "proof/"),
     ("About", f"{AUTHOR_SLUG}/"),
