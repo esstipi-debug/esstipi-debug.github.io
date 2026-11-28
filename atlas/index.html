@@ -136,36 +136,74 @@ main { margin-top: 20px; }
 .block { border-top: 1px solid var(--rule); padding-top: 13px; margin-top: 13px; }
 .block h3 { margin: 0 0 8px; font: 600 .76rem/1.3 var(--mono); color: var(--muted); }
 .block p { margin: 0; color: var(--ink-2); line-height: 1.55; font-size: .95rem; }
-.rows { display: grid; gap: 11px; }
-.row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; }
-.row-name { font-weight: 620; font-size: .92rem; color: var(--ink); }
-.row-src { font: 500 .68rem/1.2 var(--mono); color: var(--muted); text-align: right; }
-.row-level { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-2); font-size: .88rem; margin-top: 4px; }
-.row-level b { font: 700 .9rem/1 var(--mono); color: var(--ink); }
 .lvl { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; color: var(--ink); font-size: .95rem; font-weight: 600; }
 .marks { display: inline-flex; gap: 4px; }
 .marks i { width: 10px; height: 10px; border: 1px solid var(--muted); display: inline-block; border-radius: 2px; }
-.marks.c-fde i.on { background: var(--fde); border-color: var(--fde); }
-.marks.c-market i.on { background: var(--market); border-color: var(--market); }
-.marks.c-pair i.on { background: var(--pair); border-color: var(--pair); }
 .marks.c-tailor i.on { background: var(--tailor); border-color: var(--tailor); }
-.marks.c-check i.on, .marks.c-delivery i.on { background: var(--ink-2); border-color: var(--ink-2); }
-.dist { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-.dist span { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; font: 600 .78rem/1 var(--mono); background: var(--ground); border: 1px solid var(--rule); color: var(--muted); }
-.dist span.l2 { color: var(--ink-2); border-color: var(--rule-strong); }
-.dist span.l3 { color: var(--ground); background: var(--market-tint); border-color: var(--market-tint); }
-.dist.fde span.l3 { background: var(--fde-tint); border-color: var(--fde-tint); }
-.dist.delivery span.l3 { background: var(--ink-2); border-color: var(--ink-2); }
+.marks.c-check i.on { background: var(--ink-2); border-color: var(--ink-2); }
 .block p.who-line { display: flex; align-items: center; gap: 8px; margin: 12px 0 6px; color: var(--ink); font-weight: 620; font-size: .88rem; }
-.block p.who-line:first-of-type { margin-top: 0; }
-.evidence summary { cursor: pointer; font: 600 .76rem/1.3 var(--mono); color: var(--muted); }
-.evidence summary:hover { color: var(--ink-2); }
-.evidence summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.evidence[open] summary { margin-bottom: 12px; }
-.evidence p { font-size: .88rem; color: var(--muted); }
-.evidence p.who-line { color: var(--ink-2); }
-.evidence .dist span { width: 24px; height: 24px; font-size: .72rem; }
 .tag { display: inline-block; font: 600 .72rem/1 var(--mono); padding: 5px 8px; border-radius: 6px; border: 1px solid var(--rule-strong); color: var(--ink-2); margin-top: 8px; }
+.block p.what { color: var(--ink); font-size: 1rem; line-height: 1.5; }
+.block p.after { margin-top: 10px; font-size: .9rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The axis fan: one spoke of the radar, opened. A rib per posting, and the radius is the level, as on the radar.
+   The engineer and the strategist keep their series colours; the third group, which the radar does not draw, is hollow. */
+.hand { width: 100%; height: auto; display: block; margin: 4px 0 0; }
+.hand text { font-family: var(--mono); }
+.hand .track { fill: var(--check-soft); transition: fill .15s; }
+.hand .hring { fill: none; stroke: var(--rule); stroke-width: 1; }
+.hand .hring.zero { stroke-dasharray: 3 4; }
+.hand .band { fill: var(--tailor-soft); }
+.hand .band.over { fill: var(--market-soft); }
+.hand .rib { transition: opacity .15s; }
+.hand .rib.g-fde { fill: var(--fde); }
+.hand .rib.g-market { fill: var(--market); }
+.hand .rib.g-delivery { fill: var(--rule); stroke: var(--ink-2); stroke-width: 1.3; }
+.hand .slot { fill: transparent; }
+.hand .blade:hover .track { fill: var(--rule-strong); }
+.hand .tops { pointer-events: none; }
+.hand .hbar { fill: none; stroke: var(--tailor); stroke-width: 3; }
+.hand .mid { stroke: var(--panel); stroke-width: 2; }
+.hand .mid.g-fde { fill: var(--fde); }
+.hand .mid.g-market { fill: var(--market); }
+.hand .mid.g-delivery { fill: var(--ink-2); }
+.hand .rivet { fill: var(--panel-2); stroke: var(--rule-strong); stroke-width: 1.5; }
+.hand .tick { fill: var(--muted); font-size: 11px; font-weight: 600; }
+.hand .tick.bar { fill: var(--ink); }
+.hand[data-level] .rib { opacity: .18; }
+.hand[data-level="1"] .rib.lv-1, .hand[data-level="2"] .rib.lv-2, .hand[data-level="3"] .rib.lv-3 { opacity: 1; }
+.hand[data-level="0"] .track.lv-0 { fill: var(--rule-strong); }
+@keyframes hand-open { from { transform: rotate(var(--from)); opacity: 0; } to { transform: rotate(0deg); opacity: 1; } }
+.hand.opening .blade { transform-box: view-box; transform-origin: 220px 228px; animation: hand-open .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--delay); }
+@media (prefers-reduced-motion: reduce) { .hand.opening .blade { animation: none; } }
+.hand-key { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 10px; margin: 4px 0 0; font-size: .78rem; line-height: 1.3; color: var(--ink-2); overflow-wrap: anywhere; }
+.hand-key span { display: grid; gap: 5px; align-content: start; }
+.hand-key i { display: block; height: 0; border-top: 3px solid; }
+.hand-key .g-fde i { border-color: var(--fde); }
+.hand-key .g-market { text-align: center; }
+.hand-key .g-market i { border-color: var(--market); }
+.hand-key .g-delivery { text-align: right; }
+.hand-key .g-delivery i { border-color: var(--ink-2); border-top-style: dotted; }
+.block p.hand-notes { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; font-size: .78rem; line-height: 1.3; color: var(--muted); }
+.k-mid { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-2); box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--rule-strong); margin: 0 3px; flex: none; }
+.k-band { width: 18px; height: 10px; border-radius: 2px; background: var(--tailor-soft); box-shadow: inset 0 0 0 1px var(--rule-strong); flex: none; }
+.k-band.over { background: var(--market-soft); }
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rung { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 9px 10px; border: 1px solid var(--rule); border-radius: 10px; background: var(--ground); }
+.rung:hover { border-color: var(--rule-strong); }
+.rung:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rung.bar { border-color: var(--tailor); }
+.rung-n { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font: 700 .82rem/1 var(--mono); color: var(--ink-2); border: 1px solid var(--rule-strong); }
+.rung.bar .rung-n { color: var(--ground); background: var(--accent); border-color: var(--accent); }
+.rung-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 26px; font-weight: 640; font-size: .9rem; line-height: 1.25; color: var(--ink); }
+.rung-tag { font: 600 .68rem/1 var(--mono); color: var(--ground); background: var(--accent); border-radius: 5px; padding: 4px 6px; }
+.block .rung p { grid-column: 2 / -1; font-size: .86rem; line-height: 1.45; }
+.rung-counts { display: inline-flex; gap: 4px; }
+.rung-counts > span { min-width: 24px; height: 26px; padding: 0 4px; display: grid; place-items: center; font: 600 .78rem/1 var(--mono); color: var(--ink); border-bottom: 3px solid; }
+.rung-counts .g-fde { border-color: var(--fde); }
+.rung-counts .g-market { border-color: var(--market); }
+.rung-counts .g-delivery { border-color: var(--ink-2); border-bottom-style: dotted; }
+.rung-counts .none { color: var(--muted); }
 .lanes-wrap { margin-top: 6px; }
 .lanes { display: grid; grid-template-columns: minmax(6.5rem, 8.5rem) repeat(5, minmax(0, 1fr)); gap: 6px; }
 .lanes.stacked { grid-template-columns: 1fr; gap: 10px; }
@@ -547,6 +585,106 @@ footer p { margin: 0; }
   const verdictOf = axis => vendorLevel(axis) < axis.tailor ? "gap" : marketLevel(axis) > axis.tailor ? "over" : "covered";
   const label = (axis, lang) => axis.short[lang].replace("\n", " ");
 
+  // What each axis covers and what each level means on it, in the words of the rubric written before the postings
+  // were coded. Eight axes and the floor have their own steps; the other five take the general scale (SCALE).
+  const SCALE = {
+    en: ["The posting does not mention it.",
+         "Mentions it, supports it, maps it or sits beside it, without doing it or answering for it.",
+         "Asks the role to build, configure, test or validate it before production or outside it: a test environment, UAT, a prototype, a script.",
+         "Makes the role answer for the result in the customer's live operation: own, lead, drive or accountable, tied to go-live, production, adoption or value."],
+    es: ["No lo menciona.",
+         "Lo menciona, apoya, releva o acompaña, sin hacerlo ni responder por él.",
+         "Pide construir, configurar, probar o validar antes de producción o fuera de ella (ambiente de prueba, UAT, prototipo, script).",
+         "Hace al rol responsable del resultado en la operación viva del cliente (own, lead, drive, accountable con go-live, producción, adopción o valor)."]
+  };
+  const RUBRIC = {
+    C: { what: { en: "Writing code or queries for the customer: scripts, pipelines, connectors, transforms.",
+                 es: "Escribir código o consultas para el cliente: scripts, pipelines, conectores, transformaciones." },
+         steps: { en: ["Asked for as knowledge or as a nice-to-have; the role does not write it.",
+                       "The role writes code or queries: a prototype, a script, a pipeline, an analysis.",
+                       "The role puts code into the customer's production, keeps it running and answers for it: deploys, maintenance, on-call. \"Production-grade\" alone describes quality and counts as level 2."],
+                  es: ["Lo pide como conocimiento o deseable, sin que el rol lo escriba.",
+                       "El rol escribe código o consultas: prototipo, script, pipeline, análisis.",
+                       "El rol pone y mantiene código en la producción del cliente y responde por él (deploy, mantenimiento, guardia). «Production-grade» solo describe calidad: cuenta 2."] } },
+    S: { what: { en: "Configuring, implementing, integrating or supporting the platform; experience with the product.",
+                 es: "Configurar, implementar, integrar o dar soporte a la plataforma; experiencia en el producto." } },
+    V: { what: { en: "Presales, demos, proofs of concept to close a deal, commercial scope, proposals, statements of work (SOW) and account expansion.",
+                 es: "Preventa, demos, pruebas de concepto para cerrar, alcance comercial, propuestas, SOW, expansión de cuenta." },
+         steps: { en: ["Works with sales or supports the commercial cycle without running it.",
+                       "Does presales: demos, pilots or proofs of concept to close, and the technical scope of proposals or SOWs.",
+                       "Answers for the commercial result: closing, expansion, renewal, revenue or quota."],
+                  es: ["Colabora con ventas o apoya el ciclo comercial sin hacerlo.",
+                       "Hace preventa: demos, pilotos o POC para cerrar, alcance técnico de propuestas o SOW.",
+                       "Responde por el resultado comercial: cierre, expansión, renovación, ingresos o cuota."] } },
+    L: { what: { en: "How to live with the customer's legacy systems: build on top of them, migrate, or replace them piece by piece (the strangler fig).",
+                 es: "Cómo convivir con los sistemas heredados del cliente: construir encima, migrar o reemplazar por partes." },
+         steps: { en: ["Mentions legacy systems or a migration as context.",
+                       "Designs or carries out the coexistence, the migration or the replacement before production: a migration plan, integration with legacy systems, a phased rollout.",
+                       "Answers live for the migration or the replacement: phased cutovers in production, retiring the old system. Speed alone, with no legacy system, does not count."],
+                  es: ["Menciona sistemas heredados o migración como contexto.",
+                       "Diseña o ejecuta la convivencia, la migración o el reemplazo antes de producción: plan de migración, integración con legados, despliegue por fases.",
+                       "Responde en vivo por la migración o el reemplazo: cortes por fases en producción, retiro del sistema viejo. La velocidad sola, sin sistema heredado, no cuenta."] } },
+    E: { what: { en: "Evaluating models or agents against the customer's own cases, and what each verified transaction costs (CPVT).",
+                 es: "Evaluar modelos o agentes contra casos del cliente, y su costo por transacción verificada." },
+         steps: { en: ["Mentions evaluation, quality, accuracy or model cost without doing it. Mentioning AI is not enough.",
+                       "Builds or runs evals, benchmarks or test sets, or measures the cost per task, before production.",
+                       "Answers in production for the model's quality or cost: live monitoring, accuracy thresholds, cost."],
+                  es: ["Menciona evaluación, calidad, precisión o costo de modelos sin hacerlo. Mencionar IA no basta.",
+                       "Construye o corre evals, benchmarks o conjuntos de prueba, o mide el costo por tarea, antes de producción.",
+                       "Responde en producción por la calidad o el costo del modelo: monitoreo en vivo, umbrales de precisión, costo."] } },
+    K: { what: { en: "The customer's security, compliance, privacy and audits; and taking the rollout from the pilot to more of the customer's sites, users or volume.",
+                 es: "Seguridad, cumplimiento, privacidad y auditorías del cliente; llevar el despliegue del piloto a más sitios, usuarios o volumen del cliente." },
+         steps: { en: ["Mentions it.",
+                       "Works on security or compliance reviews, or designs for scale, before production.",
+                       "Answers live for security, compliance or the customer's expansion at scale. Scaling the vendor's own internal processes (playbooks) does not count."],
+                  es: ["Lo menciona.",
+                       "Trabaja revisiones de seguridad o de cumplimiento, o diseña para escala, antes de producción.",
+                       "Responde en vivo por seguridad, cumplimiento o la expansión del cliente a escala. Escalar procesos internos del proveedor (playbooks) no cuenta."] } },
+    T: { what: { en: "Screens, applications, dashboards or reports for the customer's users.",
+                 es: "Pantallas, aplicaciones, tableros o reportes para el usuario del cliente." },
+         steps: { en: ["Mentions them as context or knowledge.",
+                       "Builds or configures dashboards, interfaces, reports or application prototypes.",
+                       "Answers for the application or the dashboard in live use."],
+                  es: ["Lo menciona como contexto o conocimiento.",
+                       "Construye o configura tableros, interfaces, reportes o prototipos de aplicación.",
+                       "Responde por la aplicación o el tablero en uso en vivo."] } },
+    A: { what: { en: "Anticipating how the system fails or gets gamed: edge cases, failure modes, abuse, red teaming, stress.",
+                 es: "Anticipar cómo falla o se trampea el sistema: casos borde, modos de falla, abuso, red teaming, estrés." },
+         steps: { en: ["Mentions risks, edge cases or failure modes without asking to model them.",
+                       "Models or tests edge cases, failure modes, abuse or stress before production.",
+                       "Answers live for failure modes or abuse: monitoring, guardrails in production. Fixing incidents or debugging does not count: the axis asks to anticipate the failure, not to repair it."],
+                  es: ["Menciona riesgos, casos borde o modos de falla sin pedir modelarlos.",
+                       "Modela o prueba casos borde, modos de falla, abuso o estrés antes de producción.",
+                       "Responde en vivo por modos de falla o abuso: monitoreo, guardarraíles en producción. Resolver incidentes o depurar no cuenta: el eje pide anticipar la falla, no repararla."] } },
+    W: { what: { en: "A test stage before production, a cutover rehearsal, a rollback plan, and approvals or permissions over what gets written.",
+                 es: "Etapa de prueba antes de producción, ensayo de corte, plan de vuelta atrás, aprobaciones o permisos sobre lo que se escribe." } },
+    R: { what: { en: "The quality, cleaning, validation or reconciliation of the customer's data, against the physical count or between records. A migration counts only if it validates.",
+                 es: "Calidad, limpieza, validación o conciliación de los datos del cliente, contra el físico o entre registros; una migración cuenta solo si valida." } },
+    F: { what: { en: "Finding out on site how the work is really done: current processes, workarounds, physical constraints, shifts.",
+                 es: "Relevar en el lugar cómo se trabaja de verdad: procesos actuales, atajos, restricciones físicas, turnos." },
+         steps: { en: ["Asks to understand the customer's workflows or processes without going on site, or goes on site without answering for the result.",
+                       "No step here: this axis is coded 0, 1 or 3.",
+                       "Asks to understand on site how the work is done, and also answers for the result in the live operation."],
+                  es: ["Pide entender los flujos o procesos del cliente sin ir, o va al lugar sin responder por el resultado.",
+                       "Sin escalón: este eje se codifica 0, 1 o 3.",
+                       "Pide entender en el lugar cómo se trabaja y además responde por el resultado en vivo."] } },
+    I: { what: { en: "The KPIs, bonuses or targets of the customer's own staff, and the behaviour they reward.",
+                 es: "Los KPI, bonos o metas del personal del cliente, y las conductas que premian." } },
+    P: { what: { en: "Return, business value, working capital, the business case or measures of economic result.",
+                 es: "Retorno, valor de negocio, capital de trabajo, caso de negocio o métricas de resultado económico." } },
+    U: { what: { en: "The experience of frontline staff who work in shifts: operators, drivers, field technicians, store or warehouse staff, contact-centre agents.",
+                 es: "La experiencia del personal de primera línea que trabaja por turnos: operarios, conductores, técnicos de campo, personal de tienda o bodega, agentes de contact center." },
+         steps: { en: ["Mentions those users or their experience.",
+                       "Tests, trains or designs with them before go-live.",
+                       "Answers for their adoption after go-live: on-site support, hypercare with the shift. Office users do not count."],
+                  es: ["Menciona a esos usuarios o su experiencia.",
+                       "Prueba, capacita o diseña con ellos antes del go-live.",
+                       "Responde por su adopción después del go-live: soporte en el lugar, hypercare con el turno. Usuarios de oficina no cuentan."] } }
+  };
+  const stepText = (axis, level, lang) => level > 0 && RUBRIC[axis.key].steps ? RUBRIC[axis.key].steps[lang][level - 1] : SCALE[lang][level];
+  // The three groups of postings, in the order the axis fan draws them, left to right.
+  const GROUPS = [["fde", ENGINEERS], ["market", ROLES], ["delivery", DELIVERY]];
+
   const STEPS = [
     { label: { en: "1. Discover", es: "1. Descubrir" },
       fde: { en: "Technical discovery: access, APIs, integration feasibility.", es: "Descubrimiento técnico: accesos, APIs, factibilidad de integración." },
@@ -594,10 +732,11 @@ footer p { margin: 0; }
       fanLegend: { gap: "Owned by no vendor role today", over: "Over-asked of the strategist", covered: "Covered by the pair", doubt: "Depends on reading (F, U)" },
       chartFan: "Concentric fan chart of fourteen rollout axes grouped by who pays first and today's vendor verdict",
       foot: "Prototype. No level on this page is a self-rating: the industry's are coded from postings, and mine are tied to the record of my work.",
-      scenario: (i, n) => `Scenario ${i} of ${n}`, pays: "Who pays first", why: "Why it costs", levels: "Who reaches what",
-      market: "What the postings write", own: "What the Industrial Tailor owns", dist: n => `The ${n} postings, one box each`,
+      scenario: (i, n) => `Scenario ${i} of ${n}`, pays: "Who pays first", why: "Why it costs", own: "What the Industrial Tailor owns",
+      what: "What it covers", lands: n => `Where the ${n} postings land`, ladder: "What each level means here",
       bar: "The bar", me: "Where I am", check: "What a stranger can check",
-      tags: { codedDs: `coded, ${N} postings`, codedFde: `coded, ${M} postings`, codedDelivery: `coded, ${D} postings`, proposal: "proposal", pair: "best of the two" },
+      keyBar: "The bar: Industrial Tailor", keyMid: "Middle posting of its group", keyGap: "From the best middle value up to the bar", keyOver: "Asked of the strategist beyond the bar",
+      chartHand: (name, counts) => `One rib per posting on ${name}, from level 0 at the hub to level 3 at the rim. ${counts}`,
       verdict: { gap: "Owned by no vendor role today", over: "Over-asked of the strategist", covered: "Covered by the pair" },
       doubt: {
         F: "Not firm. Ten of 23 strategist postings send the role on site to map workflows and own live fit, and seven borderline ones either map workflows from a distance or travel without owning live fit. If those seven count as level 3, this one is covered.",
@@ -638,10 +777,11 @@ footer p { margin: 0; }
       fanLegend: { gap: "Hoy no es de ningún rol del proveedor", over: "Sobrepedido al estratega", covered: "Lo cubre la pareja", doubt: "Depende de la lectura (F, U)" },
       chartFan: "Gráfico de abanico concéntrico con los catorce ejes agrupados por quién paga primero y el veredicto actual",
       foot: "Prototipo. Ningún nivel de esta página es una autoevaluación: los de la industria salen de avisos codificados, y los míos, del registro de mi trabajo.",
-      scenario: (i, n) => `Escenario ${i} de ${n}`, pays: "Quién paga primero", why: "Por qué cuesta", levels: "Quién llega a qué",
-      market: "Lo que escriben los avisos", own: "De qué se hace cargo el Industrial Tailor", dist: n => `Los ${n} avisos, uno por casilla`,
+      scenario: (i, n) => `Escenario ${i} de ${n}`, pays: "Quién paga primero", why: "Por qué cuesta", own: "De qué se hace cargo el Industrial Tailor",
+      what: "Qué cubre", lands: n => `Dónde caen los ${n} avisos`, ladder: "Qué significa cada nivel aquí",
       bar: "La vara", me: "Dónde estoy", check: "Lo que comprueba un tercero",
-      tags: { codedDs: `codificado, ${N} avisos`, codedFde: `codificado, ${M} avisos`, codedDelivery: `codificado, ${D} avisos`, proposal: "propuesta", pair: "lo mejor de los dos" },
+      keyBar: "La vara: Industrial Tailor", keyMid: "El aviso del medio de su grupo", keyGap: "Desde la mejor mediana hasta la vara", keyOver: "Pedido al estratega por encima de la vara",
+      chartHand: (name, counts) => `Una varilla por aviso en ${name}, desde el nivel 0 en el centro hasta el nivel 3 en el borde. ${counts}`,
       verdict: { gap: "Hoy no es de ningún rol del proveedor", over: "Sobrepedido al estratega", covered: "Lo cubre la pareja" },
       doubt: {
         F: "No es firme. Diez de 23 avisos de estratega mandan al rol al lugar a relevar flujos y responder en vivo, y siete fronterizos mapean a distancia o viajan sin responder por el ajuste en vivo. Si esos siete cuentan como nivel 3, este queda cubierto.",
@@ -661,7 +801,7 @@ footer p { margin: 0; }
     }
   };
 
-  const state = { lang: "en", view: "bar", axis: 9, step: 1, evidence: false, fanFocus: "root", fanRot: 0, show: { fde: true, market: true, pair: true, tailor: true } };
+  const state = { lang: "en", view: "bar", axis: 9, step: 1, fanFocus: "root", fanRot: 0, show: { fde: true, market: true, pair: true, tailor: true } };
   const $ = id => document.getElementById(id);
   const NS = "http://www.w3.org/2000/svg";
   const el = (tag, attrs = {}, text) => {
@@ -675,8 +815,8 @@ footer p { margin: 0; }
   // ---------------------------------------------------------------- the tooltip
   // The levels of one axis, series by series: [swatch, series name, level]. The side panel shows the same levels.
   const tip = $("tip");
-  function showTip(i, rows, x, y) {
-    const key = `${state.view}-${i}`;
+  function showTip(i, rows, x, y, tag = "") {
+    const key = `${state.view}-${i}-${tag}`;
     if (tip.hidden || tip.dataset.key !== key) {
       const title = document.createElement("p");
       title.className = "tip-title";
@@ -782,7 +922,7 @@ footer p { margin: 0; }
       const [hx, hy] = point(i, 3);
       const hit = el("circle", { class: "hit", cx: hx.toFixed(1), cy: hy.toFixed(1), r: 22 });
       for (const node of [text, hit]) {
-        node.addEventListener("click", () => pickAxis(i));
+        node.addEventListener("click", () => pickAxis(i, true));
         node.addEventListener("pointermove", event => { if (event.pointerType !== "touch") showTip(i, levels, event.clientX, event.clientY); });
         node.addEventListener("pointerleave", hideTip);
       }
@@ -797,7 +937,7 @@ footer p { margin: 0; }
       button.className = "pill" + (highlight(i) ? " gap" : "");
       button.textContent = `${i + 1}. ${label(axis, state.lang)}`;
       button.setAttribute("aria-pressed", String(i === state.axis));
-      button.addEventListener("click", () => pickAxis(i));
+      button.addEventListener("click", () => pickAxis(i, true));
       return button;
     }));
   }
@@ -809,39 +949,114 @@ footer p { margin: 0; }
       <div class="eyebrow-row"><p class="eyebrow">${esc(t.scenario(state.axis + 1, AXES.length))}</p>
         <div class="nav"><button type="button" class="nav-btn" data-move="-1" aria-label="${esc(t.prev)}">&#8249;</button><button type="button" class="nav-btn" data-move="1" aria-label="${esc(t.next)}">&#8250;</button></div></div>`;
 
+  // ---------------------------------------------------------------- the axis fan
+  // One spoke of the radar, opened: a rib per posting on the radar's own scale (the radius is the level), in three
+  // groups. Each group runs from low to high, so its middle rib is the value the radar draws for it.
+  // The viewBox of the drawing (see inspectBar) leaves room around this geometry for the dots and the base labels.
+  const HAND = { cx: 220, cy: 228, r0: 44, r: 196, gap: 6, pad: .13, reach: 8, dot: 5, base: 15, stagger: 8 };
+  const handRadius = level => HAND.r0 + (HAND.r - HAND.r0) * level / 3;
+  const handXY = (r, deg) => [HAND.cx + r * Math.cos(deg * Math.PI / 180), HAND.cy + r * Math.sin(deg * Math.PI / 180)].map(n => n.toFixed(2));
+  const handSector = (r0, r1, a0, a1) => `M${handXY(r0, a0)}L${handXY(r1, a0)}A${r1.toFixed(2)},${r1.toFixed(2)} 0 0 1 ${handXY(r1, a1)}L${handXY(r0, a1)}A${r0.toFixed(2)},${r0.toFixed(2)} 0 0 0 ${handXY(r0, a0)}Z`;
+  const handArc = r => `M${handXY(r, 180)}A${r.toFixed(2)},${r.toFixed(2)} 0 0 1 ${handXY(r, 360)}`;
+  let openedHand = "";
+
+  function handFan(svg, axis) {
+    const t = UI[state.lang], l = state.lang;
+    const total = GROUPS.reduce((sum, [, rows]) => sum + rows.length, 0);
+    const unit = (180 - HAND.gap * (GROUPS.length - 1)) / total, pad = unit * HAND.pad;
+    const verdict = verdictOf(axis), bar = handRadius(axis.tailor);
+    const rings = el("g"), blades = el("g"), tops = el("g", { class: "tops" }), base = el("g");
+    svg.replaceChildren();
+    // The shaded band is the verdict: from the best middle value up to the bar, or from the bar up to what postings ask.
+    if (verdict === "gap") svg.append(el("path", { class: "band", d: handSector(handRadius(vendorLevel(axis)), bar, 180, 360) }));
+    if (verdict === "over") svg.append(el("path", { class: "band over", d: handSector(bar, handRadius(marketLevel(axis)), 180, 360) }));
+    for (let k = 0; k <= 3; k++) {
+      rings.append(el("path", { class: "hring" + (k === 0 ? " zero" : ""), d: handArc(handRadius(k)) }));
+      base.append(el("text", { class: "tick", x: (HAND.cx - handRadius(k)).toFixed(1), y: HAND.cy + HAND.base, "text-anchor": "middle" }, String(k)));
+    }
+    base.append(el("text", { class: "tick bar", x: (HAND.cx + bar).toFixed(1), y: HAND.cy + HAND.base, "text-anchor": "middle" }, t.bar));
+    base.append(el("circle", { class: "rivet", cx: HAND.cx, cy: HAND.cy, r: HAND.dot }));
+    tops.append(el("path", { class: "hbar", d: handArc(bar) }));
+    let at = 180, drawn = 0;
+    for (const [key, rows] of GROUPS) {
+      const levels = rows.map(row => row[axis.key]).sort((a, b) => a - b);
+      levels.forEach((level, k) => {
+        const a0 = at + k * unit + pad, a1 = at + (k + 1) * unit - pad, mid = (a0 + a1) / 2;
+        const blade = el("g", { class: "blade", style: `--from:${(180 - mid).toFixed(1)}deg;--delay:${drawn++ * HAND.stagger}ms` });
+        const slot = el("path", { class: "slot", d: handSector(HAND.r0, HAND.r + HAND.reach, a0 - pad, a1 + pad) });
+        const row = [[key, `${t.series[key]}: ${LEVELS[l][level]}`, level]];
+        slot.addEventListener("pointermove", event => { if (event.pointerType !== "touch") showTip(state.axis, row, event.clientX, event.clientY, `${key}${k}`); });
+        slot.addEventListener("pointerleave", hideTip);
+        blade.append(el("path", { class: `track lv-${level}`, d: handSector(HAND.r0, HAND.r, a0, a1) }));
+        if (level > 0) blade.append(el("path", { class: `rib g-${key} lv-${level}`, d: handSector(HAND.r0, handRadius(level), a0, a1) }));
+        blade.append(slot);
+        blades.append(blade);
+        if (k === Math.floor(levels.length / 2)) {
+          const [x, y] = handXY(handRadius(level), mid);
+          tops.append(el("circle", { class: `mid g-${key}`, cx: x, cy: y, r: HAND.dot }));
+        }
+      });
+      at += rows.length * unit + HAND.gap;
+    }
+    svg.append(rings, blades, tops, base);
+  }
+
+  // The levels of one axis as the rubric words them, top down, with the postings each group has at that level.
+  function ladder(axis) {
+    const t = UI[state.lang], l = state.lang;
+    return `<ol class="ladder">${[3, 2, 1, 0].map(level => {
+      const isBar = level === axis.tailor;
+      const counts = GROUPS.map(([key, rows]) => {
+        const n = rows.filter(row => row[axis.key] === level).length;
+        return `<span class="g-${key}${n ? "" : " none"}" title="${esc(t.series[key])}"><span class="sr">${esc(t.series[key])}: </span>${n}</span>`;
+      }).join("");
+      return `<li class="rung${isBar ? " bar" : ""}" data-level="${level}" tabindex="0">
+        <span class="rung-n">${level}</span>
+        <div class="rung-name">${esc(LEVELS[l][level])}${isBar ? `<span class="rung-tag">${esc(t.bar)}</span>` : ""}</div>
+        <span class="rung-counts">${counts}</span>
+        <p>${esc(stepText(axis, level, l))}</p></li>`;
+    }).join("")}</ol>`;
+  }
+
   function inspectBar(targetId = "ins-bar") {
     const t = UI[state.lang], l = state.lang, axis = AXES[state.axis];
-    const market = marketLevel(axis), pair = pairLevel(axis), verdict = verdictOf(axis);
-    const row = (key, level, tag) => `
-      <div class="row"><span class="sw sw-${key}"></span><span class="row-name">${esc(t.series[key])}</span><span class="row-src">${esc(tag)}</span>
-        <div class="row-level">${marks(level, "c-" + key)}<b>${level}</b><span>${esc(LEVELS[l][level])}</span></div></div>`;
-    const dist = (rows, cls) => `<div class="dist ${cls}" aria-label="${esc(t.dist(rows.length))}">${rows.map(role => role[axis.key]).map(v => `<span class="l${v}" title="${esc(LEVELS[l][v])}">${v}</span>`).join("")}</div>`;
-    const postings = `
-      <p class="who-line"><span class="sw sw-market"></span>${esc(t.series.market)}</p>
-      <p>${esc(axis.note ? axis.note(l) : describe(ROLES, axis.key, l))}</p>${dist(ROLES, "market")}
-      <p class="who-line"><span class="sw sw-fde"></span>${esc(t.series.fde)}</p>
-      <p>${esc(describe(ENGINEERS, axis.key, l))}</p>${dist(ENGINEERS, "fde")}
-      <p class="who-line"><span class="sw sw-delivery"></span>${esc(t.series.delivery)}</p>
-      <p>${esc(describe(DELIVERY, axis.key, l))}</p>${dist(DELIVERY, "delivery")}`;
+    const verdict = verdictOf(axis);
     const doubt = DEPENDS_ON_READING.includes(axis.key) ? `<p class="verdict-text doubt">${esc(t.doubt[axis.key])}</p>` : "";
+    const bandKey = verdict === "gap" ? `<span class="key"><i class="k-band"></i>${esc(t.keyGap)}</span>`
+      : verdict === "over" ? `<span class="key"><i class="k-band over"></i>${esc(t.keyOver)}</span>` : "";
     const host = $(targetId);
     host.innerHTML = `
       ${stepper(t)}
       <h2>${esc(label(axis, l))}</h2>
       <span class="pays">${esc(t.pays)}: ${esc(axis.pays)}</span>
       <div><span class="verdict ${verdict}">${esc(t.verdict[verdict])}</span></div>
+      <div class="block"><h3>${esc(t.what)}</h3><p class="what">${esc(RUBRIC[axis.key].what[l])}</p></div>
+      <div class="block"><h3>${esc(t.lands(N + M + D))}</h3>
+        <svg class="hand" viewBox="-8 14 456 236" role="img"></svg>
+        <div class="hand-key">${GROUPS.map(([key, rows]) => `<span class="g-${key}"><i></i>${esc(t.series[key])} · ${rows.length}</span>`).join("")}</div>
+        <p class="hand-notes"><span class="key"><span class="sw sw-tailor"></span>${esc(t.keyBar)}</span><span class="key"><i class="k-mid"></i>${esc(t.keyMid)}</span>${bandKey}</p></div>
+      <div class="block"><h3>${esc(t.ladder)}</h3>${ladder(axis)}
+        ${axis.note ? `<p class="who-line"><span class="sw sw-market"></span>${esc(t.series.market)}</p><p>${esc(axis.note(l))}</p>` : ""}
+        <p class="after">${esc(t.verdictText[verdict])}</p>${doubt}</div>
       <div class="block"><h3>${esc(t.why)}</h3><p>${esc(axis.why[l])}</p></div>
-      <div class="block"><h3>${esc(t.levels)}</h3><div class="rows">
-        ${row("fde", fdeLevel(axis), t.tags.codedFde)}
-        ${row("market", market, t.tags.codedDs)}
-        ${row("pair", pair, t.tags.pair)}
-        ${row("delivery", deliveryLevel(axis), t.tags.codedDelivery)}
-        ${row("tailor", axis.tailor, t.tags.proposal)}
-      </div><p class="verdict-text">${esc(t.verdictText[verdict])}</p>${doubt}</div>
-      <div class="block"><h3>${esc(t.own)}</h3><p>${esc(axis.own[l])}</p></div>
-      <details class="block evidence"${state.evidence ? " open" : ""}><summary>${esc(t.market)}</summary>${postings}</details>`;
-    // The postings stay one click away, and the panel remembers the choice from one scenario to the next.
-    host.querySelector("details").addEventListener("toggle", event => { state.evidence = event.target.open; });
+      <div class="block"><h3>${esc(t.own)}</h3><p>${esc(axis.own[l])}</p></div>`;
+    const hand = host.querySelector(".hand");
+    handFan(hand, axis);
+    hand.setAttribute("aria-label", t.chartHand(label(axis, l), GROUPS.map(([key, rows]) => `${t.series[key]}: ${describe(rows, axis.key, l)}`).join(" ")));
+    // The fan opens when the reader changes axis. Not on load, where the page has to be complete at rest, and not
+    // on a redraw of the same axis or a change of view.
+    hand.classList.toggle("opening", openedHand !== "" && openedHand !== axis.key);
+    openedHand = axis.key;
+    // A level in the list lights up its ribs in the fan, under the pointer or under keyboard focus. A tap gives
+    // focus too, and that focus must not leave the fan dimmed after the finger is gone.
+    for (const rung of host.querySelectorAll(".rung")) {
+      const on = () => { hand.dataset.level = rung.dataset.level; };
+      const off = () => { delete hand.dataset.level; };
+      rung.addEventListener("pointerenter", on);
+      rung.addEventListener("pointerleave", off);
+      rung.addEventListener("focus", () => { if (rung.matches(":focus-visible")) on(); });
+      rung.addEventListener("blur", off);
+    }
   }
 
   function inspectMe() {
@@ -851,6 +1066,7 @@ footer p { margin: 0; }
     $("ins-me").innerHTML = `
       ${stepper(t)}
       <h2>${esc(label(axis, l))}</h2>
+      <div class="block"><h3>${esc(t.what)}</h3><p class="what">${esc(RUBRIC[axis.key].what[l])}</p></div>
       <div class="block"><h3>${esc(t.bar)}</h3>${levelLine(axis.tailor, "c-tailor")}<p>${esc(axis.own[l])}</p></div>
       <div class="block"><h3>${esc(t.me)}</h3>${placed
         ? `${levelLine(axis.me, "c-tailor")}<p>${esc(axis.mine[l])}</p><span class="tag">${esc(GRADE[axis.grade][l])}</span>`
@@ -1237,7 +1453,15 @@ footer p { margin: 0; }
     if (state.view === "fde") drawLanes();
     if (state.view === "fan") drawFan();
   }
-  function pickAxis(i) { state.axis = i; render(); }
+  // Below 980px the panel sits under the chart (the breakpoint of the .view grid), so a click on the chart scrolls
+  // to the explanation: without that, nothing seems to happen.
+  const STACKED = window.matchMedia("(max-width: 980px)");
+  const CALM = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function pickAxis(i, fromChart = false) {
+    state.axis = i;
+    render();
+    if (fromChart && STACKED.matches) $(`ins-${state.view}`).scrollIntoView({ behavior: CALM.matches ? "auto" : "smooth", block: "start" });
+  }
 
   // The arrows beside "Scenario n of 14": the panel is redrawn on every step, so the focus goes back to the same arrow.
   for (const id of ["ins-bar", "ins-me", "ins-fan"]) {
@@ -1254,8 +1478,12 @@ footer p { margin: 0; }
   NARROW_LANES.addEventListener("change", render);
   document.addEventListener("keydown", event => {
     if (state.view === "fde" || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const rung = event.target instanceof Element ? event.target.closest(".rung") : null;
+    const panel = rung && rung.closest(".ins");
     state.axis = (state.axis + (event.key === "ArrowRight" ? 1 : AXES.length - 1)) % AXES.length;
     render();
+    // The panel is redrawn on every step: a reader who walks the axes from a level keeps that level in focus.
+    if (rung) panel.querySelector(`.rung[data-level="${rung.dataset.level}"]`).focus();
   });
   render();
 })();
