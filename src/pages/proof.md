@@ -5,11 +5,11 @@ slug: proof
 title: Proof
 kicker: Proof
 headline: What I changed, checkable before we talk.
-description: Field work from thirteen years in operations, a published audit of 2,708 marketplace claims, and deterministic diagnostic software with 11,147 passing tests.
+description: Field work from thirteen years in operations, a published audit of 2,708 marketplace claims, and deterministic diagnostic software with 11,388 passing tests.
 subject: Question on the proof
 cta: Ask for a walk-through
 published: 2026-11-09
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 <!-- contact -->
 
@@ -17,7 +17,7 @@ updated: 2026-11-28
 <a class="fig" href="#track-record"><span class="fig-g">My field work</span><span class="fig-n">50,000</span><span class="fig-t">SKU warehouse cutover in Melbourne; order processing time fell about 20%</span><span class="fig-go">Field work</span></a>
 <a class="fig" href="#track-record"><span class="fig-g">My field work</span><span class="fig-n">USD 30M</span><span class="fig-t">Cross-border e-commerce P&amp;L; about USD 5M of inventory freed</span><span class="fig-go">Field work</span></a>
 <a class="fig" href="#sample-audit"><span class="fig-g">My analysis</span><span class="fig-n">2,708</span><span class="fig-t">Public marketplace claims audited; 57% written on or before delivery day</span><span class="fig-go">Published audit you can re-run</span></a>
-<a class="fig" href="#built-systems"><span class="fig-g">Tested, private repository</span><span class="fig-n">11,147</span><span class="fig-t">Passing tests on the deterministic replenishment engine (private repository)</span><span class="fig-go">Built systems</span></a>
+<a class="fig" href="#built-systems"><span class="fig-g">Tested, private repository</span><span class="fig-n">11,388</span><span class="fig-t">Passing tests on the deterministic replenishment engine (private repository)</span><span class="fig-go">Built systems</span></a>
 </div>
 
 <section class="band" markdown="1">
@@ -76,8 +76,8 @@ I build diagnostic and planning tools so I do not arrive on a floor with a blank
 
 <div class="rows" markdown="1">
 
-- **Inventory and replenishment engine.** 11,147 passing tests in Python and none failing, clean install on 28 November 2026 (private repository). Decision cards set the engine's recommendation beside the operator's play and the status quo, staging changes behind HMAC-SHA256-signed approval and rollback.
-- **Receiving kit.** Open source under the MIT licence, with 1,197 passing tests (2 skipped on Python 3.13 after adding the Assertion 3 zero/negative baseline guard, vs 1 skipped in prior public CI; plus 35 state-machine property tests, 25 event-envelope tests, and 6 gemba provenance invariants).
+- **Inventory and replenishment engine.** 11,388 passing tests in Python and none failing, clean install on 29 November 2026 (private repository). Decision cards set the engine's recommendation beside the operator's play and the status quo, staging changes behind HMAC-SHA256-signed approval and rollback.
+- **Receiving kit.** Open source under the MIT licence, with 1,197 passing tests locally on Python 3.13 (2 skipped after adding the Assertion 3 zero/negative baseline guard; 1,198 passing tests and 1 skipped in public CI on Python 3.12; plus 35 state-machine property tests, 25 event-envelope tests, and 6 gemba provenance invariants).
 - **Stdlib forensic intake and ablation kit.** Open source under the MIT licence, with 17 passing tests and zero external dependencies. Partitions dirty operational exports into SHA-256-sealed clean and quarantine manifests, checks column semantics before arithmetic runs, seals hypotheses before inspecting model output, audits execution traces, and gates agent complexity with `pass^k` ablation checks.
 - **Weightlifting planning application.** TypeScript monorepo with about 1,332 unit tests, 31 integration tests on embedded PostgreSQL and an adversarial review agent. Building it left a builder-side adoption postmortem: putting a number on what an expert used to judge by eye can still trigger refusal.
 

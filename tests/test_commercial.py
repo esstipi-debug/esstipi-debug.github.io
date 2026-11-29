@@ -95,8 +95,9 @@ FIGURES = {
     "250": "advisory fee in USD per hour (plan C, option A)",
     "370,000": "DeHoratius and Raman 2008, published page why-inventory-records-do-not-match-the-shelf",
     "600": "Australian Visitor visa, subclass 600 (Home Affairs)",
-    "1,197": "receiving-kit passing tests, CLM_TESTS_MELLON_ACTUAL: at commit fffc2bf, public CI on 27 November 2026 "
+    "1,197": "receiving-kit passing tests, CLM_TESTS_MELLON_ACTUAL: local Python 3.13 at 2c63d29 (docs sync over 58d9651) on 29 November 2026 "
              "(HECHOS, mellon)",
+    "1,198": "receiving-kit passing tests in public GitHub Actions CI #46255117496 at 58d9651 on Python 3.12 (HECHOS, mellon)",
     "1,187": "field-kit passing tests (HECHOS, fdekit)",
     "1,200": "on-site day fee in USD (plan C, option A)",
     "1,332": "about 1,332 unit test cases in the weightlifting app (HECHOS, Holy Oly)",
@@ -117,8 +118,8 @@ FIGURES = {
             "scope plate (src/risks.json)",
     "6,000": "fractional lead fee in USD per month (plan C, option A)",
     "8,500": "field audit fee in USD (plan C, option A)",
-    "11,147": "engine passing tests, CLM_TESTS_KERN_ACTUAL: at commit 80da086, clean install on "
-              "28 November 2026 (HECHOS, kern)",
+    "11,388": "engine passing tests, CLM_TESTS_KERN_ACTUAL: at commit dca4e31 (HEAD 4c79195 docs only), clean install on "
+              "29 November 2026 (HECHOS, kern)",
     "15,000": "cutover leadership fee in USD (plan C, option A)",
     "50,000": "50,000-SKU distribution centre (HECHOS, AGCO row)",
     "2M": "about USD 2M a year of savings identified (HECHOS, Trayectoria 2013-2014)",
@@ -147,6 +148,7 @@ SYNTHESIS_FIGURES = {
     "0.2.0": "fieldproof v0.2.0 release tag (fieldproof/README.md, pyproject.toml)",
     "1": "Amendment 1 pre-reg log, 1 skipped prior CI, or 1st rank/order ordinal (prereg.py / mellon)",
     "3": "3-axis dock FSM / Assertion 3 baseline guard / 3 corpora (mellon / operational-record-synthesis)",
+    "3.12": "Python 3.12 runtime in public GitHub Actions CI for mellon (#46255117496)",
     "3.13": "Python 3.13 runtime used to verify mellon and which-record-lies",
     "5": "5-page open synthesis, 5 ChileCompra OCDS API error payloads, or 5-trial pass^5 horizon",
     "6": "6 gemba provenance invariant regression tests in mellon (test_gemba_invariants.py)",
@@ -155,7 +157,7 @@ SYNTHESIS_FIGURES = {
     "17": "17 passing tests in fieldproof v0.2.0 stdlib toolkit (fieldproof/tests)",
     "18": "18 physical multi-GR varying cases in BPI-2019 (pilot_harness/outputs/full_corpus_audit.json)",
     "25": "25 event-envelope verification tests in mellon (contracts/event-envelope)",
-    "29": "29 of 30 blind model cross-audit agreements in Olist labels.csv (which-record-lies)",
+    "29": "29 November 2026 clean-install/sync date for kern and mellon (HECHOS); 29 of 30 blind model cross-audit agreements in Olist labels.csv (which-record-lies)",
     "32": "32 valid OCDS JSON envelopes in ChileCompra sample (pilot_harness/outputs/full_corpus_audit.json)",
     "33": "33 SQLite metamorphic tests on Assertion scripts in mellon (tests/test_sql_guardrails_metamorphic.py)",
     "35": "35 property/state-machine tests in mellon probes/ directory",
