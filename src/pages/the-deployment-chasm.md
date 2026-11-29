@@ -14,4 +14,4 @@ It runs to 551 pages: fourteen chapters, five appendices and a bibliography of 1
 
 The sample above (also available to download as a [7-page PDF](../files/the-deployment-chasm-sample.pdf)) contains the cover, the contents and an excerpt from chapter 1: the three seams between the system and the floor, and how to measure the pressure to work around the system in one week.
 
-The full text is not public. Some of its pieces appear, one mechanism at a time, in the field notes on this site.
+The full 551-page text is not public and is not required to evaluate the open empirical work. A self-contained five-page technical synthesis is open on [Operational record synthesis](../operational-record-synthesis/), and individual mechanisms appear in the field notes on this site.

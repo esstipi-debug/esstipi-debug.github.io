@@ -77,8 +77,8 @@ I build diagnostic and planning tools so I do not arrive on a floor with a blank
 <div class="rows" markdown="1">
 
 - **Inventory and replenishment engine.** 11,147 passing tests in Python and none failing, clean install on 28 November 2026 (private repository). Decision cards set the engine's recommendation beside the operator's play and the status quo, staging changes behind HMAC-SHA256-signed approval and rollback.
-- **Receiving kit.** Open source under the MIT licence, with 1,197 passing tests and none failing in its public CI run on 27 November 2026.
-- **Field kit.** 1,187 passing tests on 20 October 2026. Checks an event log against the five-column contract (case, activity, timestamp, who, where) before analysis runs; integrity guards catch one-to-many join fanout, unbalanced blocked stock and negative stock against planted defects.
+- **Receiving kit.** Open source under the MIT licence, with 1,197 passing tests (2 skipped on Python 3.13 after adding the Assertion 3 zero/negative baseline guard, vs 1 skipped in prior public CI; plus 35 state-machine property tests, 25 event-envelope tests, and 6 gemba provenance invariants).
+- **Stdlib forensic intake and ablation kit.** Open source under the MIT licence, with 17 passing tests and zero external dependencies. Partitions dirty operational exports into SHA-256-sealed clean and quarantine manifests, checks column semantics before arithmetic runs, seals hypotheses before inspecting model output, audits execution traces, and gates agent complexity with `pass^k` ablation checks.
 - **Weightlifting planning application.** TypeScript monorepo with about 1,332 unit tests, 31 integration tests on embedded PostgreSQL and an adversarial review agent. Building it left a builder-side adoption postmortem: putting a number on what an expert used to judge by eye can still trigger refusal.
 
 </div>
@@ -172,9 +172,9 @@ The code is on [GitHub](https://github.com/esstipi-debug).
 Eleven field notes, among them [*The Smith and the Tailor*](../the-smith-and-the-tailor/) and [*Nobody Pays for Being Wrong*](../nobody-pays-for-being-wrong/), and ten short answers, among them [why inventory records do not match the shelf](../why-inventory-records-do-not-match-the-shelf/) and [why people follow the system when it is wrong](../why-people-follow-the-system-when-it-is-wrong/).
 </div>
 <div class="writing-card" markdown="1">
-[*The Deployment Chasm*](../the-deployment-chasm/), a manuscript on why enterprise and supply-chain systems fail between the contract and the floor. Leaf through the sample as a book or read it full screen.
+[Operational record synthesis](../operational-record-synthesis/), a self-contained five-page empirical summary across BPI-2019, Olist, and ChileCompra 2025, plus [*The Deployment Chasm*](../the-deployment-chasm/) manuscript sample.
 
-<a class="btn btn-ghost" href="../the-deployment-chasm/">Open sample book</a>
+<a class="btn btn-ghost" href="../operational-record-synthesis/">Open five-page synthesis</a>
 </div>
 </div>
 

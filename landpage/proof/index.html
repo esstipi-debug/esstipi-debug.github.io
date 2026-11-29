@@ -147,8 +147,8 @@
 <p>I build diagnostic and planning tools so I do not arrive on a floor with a blank spreadsheet. None is in commercial production at a client yet; they show how operational physics becomes tested software before touching a live system.</p>
 <ul class="rows">
 <li><details class="row" open><summary><strong>Inventory and replenishment engine.</strong></summary><p>11,147 passing tests in Python and none failing, clean install on 28 November 2026 (private repository). Decision cards set the engine&rsquo;s recommendation beside the operator&rsquo;s play and the status quo, staging changes behind HMAC-SHA256-signed approval and rollback.</p></details></li>
-<li><details class="row"><summary><strong>Receiving kit.</strong></summary><p>Open source under the MIT licence, with 1,197 passing tests and none failing in its public CI run on 27 November 2026.</p></details></li>
-<li><details class="row"><summary><strong>Field kit.</strong></summary><p>1,187 passing tests on 20 October 2026. Checks an event log against the five-column contract (case, activity, timestamp, who, where) before analysis runs; integrity guards catch one-to-many join fanout, unbalanced blocked stock and negative stock against planted defects.</p></details></li>
+<li><details class="row"><summary><strong>Receiving kit.</strong></summary><p>Open source under the MIT licence, with 1,197 passing tests (2 skipped on Python 3.13 after adding the Assertion 3 zero/negative baseline guard, vs 1 skipped in prior public CI; plus 35 state-machine property tests, 25 event-envelope tests, and 6 gemba provenance invariants).</p></details></li>
+<li><details class="row"><summary><strong>Stdlib forensic intake and ablation kit.</strong></summary><p>Open source under the MIT licence, with 17 passing tests and zero external dependencies. Partitions dirty operational exports into SHA-256-sealed clean and quarantine manifests, checks column semantics before arithmetic runs, seals hypotheses before inspecting model output, audits execution traces, and gates agent complexity with <code>pass^k</code> ablation checks.</p></details></li>
 <li><details class="row"><summary><strong>Weightlifting planning application.</strong></summary><p>TypeScript monorepo with about 1,332 unit tests, 31 integration tests on embedded PostgreSQL and an adversarial review agent. Building it left a builder-side adoption postmortem: putting a number on what an expert used to judge by eye can still trigger refusal.</p></details></li>
 </ul>
 <p>The rule I build to:</p>
@@ -233,8 +233,8 @@
 <p>Eleven field notes, among them <a href="../the-smith-and-the-tailor/"><em>The Smith and the Tailor</em></a> and <a href="../nobody-pays-for-being-wrong/"><em>Nobody Pays for Being Wrong</em></a>, and ten short answers, among them <a href="../why-inventory-records-do-not-match-the-shelf/">why inventory records do not match the shelf</a> and <a href="../why-people-follow-the-system-when-it-is-wrong/">why people follow the system when it is wrong</a>.</p>
 </div>
 <div class="writing-card">
-<p><a href="../the-deployment-chasm/"><em>The Deployment Chasm</em></a>, a manuscript on why enterprise and supply-chain systems fail between the contract and the floor. Leaf through the sample as a book or read it full screen.</p>
-<p><a class="btn btn-ghost" href="../the-deployment-chasm/">Open sample book</a></p>
+<p><a href="../operational-record-synthesis/">Operational record synthesis</a>, a self-contained five-page empirical summary across BPI-2019, Olist, and ChileCompra 2025, plus <a href="../the-deployment-chasm/"><em>The Deployment Chasm</em></a> manuscript sample.</p>
+<p><a class="btn btn-ghost" href="../operational-record-synthesis/">Open five-page synthesis</a></p>
 </div>
 </div>
 </section>
