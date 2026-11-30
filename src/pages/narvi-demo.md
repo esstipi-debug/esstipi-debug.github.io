@@ -70,8 +70,13 @@ Switch on the supplier's delay below and see which answer changes, and which one
 </section>
 
 <div class="radar-bar">
-<p>Prefer a three-dimensional warehouse view showing excess boxes on the aisle, empty shelves and slow supplier lead times?</p>
+<p>Prefer a three-dimensional warehouse view showing excess boxes on the aisle, empty shelves and slow supplier lead times, or the <a href="https://esstipi-debug.github.io/narvi-demo-3d/slides.pdf">illustrated slides (PDF)</a>?</p>
 <a class="btn btn-ghost" href="https://esstipi-debug.github.io/narvi-demo-3d/">Open the visual floor studio</a>
+</div>
+
+<div class="radar-bar">
+<p>Prefer a short illustrated guide in plain Spanish explaining the record gap, deterministic math and human sign-off through a nautical chart and harbor lock?</p>
+<a class="btn btn-ghost" href="https://esstipi-debug.github.io/narvi-demo-guide/">Open the illustrated visual guide (ES)</a>
 </div>
 
 This is the sequence I set up when I deploy: inventory has its say before the promise goes out, not after the shortfall shows up.
