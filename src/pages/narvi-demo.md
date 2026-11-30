@@ -9,7 +9,7 @@ description: A promotion and a purchase ahead, answered by the engine on a simul
 subject: Question on the demo
 cta: Ask for a walk-through
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-30
 ---
 
 Marketing wants a promotion. A buyer wants to buy ahead. Both make sense on their own desk, and inventory hears about them last, when the promise is already out.
@@ -68,5 +68,10 @@ Switch on the supplier's delay below and see which answer changes, and which one
 <p class="demo-sign">A person signs. The brake does not block, and this demo signs nothing.</p>
 <p class="demo-rule">A fixed rule picks each item. The promotion: the best seller among the items that stop fitting when the delay is on. The purchase: the item with the most cover, counting what is on its way.</p>
 </section>
+
+<div class="radar-bar">
+<p>Prefer a three-dimensional warehouse view showing excess boxes on the aisle, empty shelves and slow supplier lead times?</p>
+<a class="btn btn-ghost" href="https://esstipi-debug.github.io/narvi-demo-3d/">Open the visual floor studio</a>
+</div>
 
 This is the sequence I set up when I deploy: inventory has its say before the promise goes out, not after the shortfall shows up.
