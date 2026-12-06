@@ -118,7 +118,8 @@ def render_reader_shell(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="only dark">
+  <meta name="darkreader-lock">
   <title>{esc_title} | Marcos Stipicich</title>
   <meta name="description" content="{esc_desc}">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -546,74 +547,53 @@ def _reject_floats(value: Any, path: str) -> None:
         )
 
 
-def render_svg_control_plane(ui_en: dict[str, str]) -> str:
-    """Render the interactive desktop SVG schematic with wired arrowheads and compact labels."""
-    nodes = [
-        (14, "cp-1", "true", "cpStep1", "cpStep1Sub", "cpStep1Tag"),
-        (246, "cp-2", "false", "cpStep2", "cpStep2Sub", "cpStep2Tag"),
-        (478, "cp-3", "false", "cpStep3", "cpStep3Sub", "cpStep3Tag"),
-        (710, "cp-4", "false", "cpStep4", "cpStep4Sub", "cpStep4Tag"),
-        (942, "cp-5", "false", "cpStep5", "cpStep5Sub", "cpStep5Tag"),
+def render_control_plane_diagram(ui_en: dict[str, str]) -> str:
+    """Render the interactive desktop 5-stage HTML/CSS control plane schematic (immune to SVG force-dark inversion)."""
+    stages = [
+        (1, "cp-1", "true", "cpStep1", "cpStep1Sub", "cpStep1Tag"),
+        (2, "cp-2", "false", "cpStep2", "cpStep2Sub", "cpStep2Tag"),
+        (3, "cp-3", "false", "cpStep3", "cpStep3Sub", "cpStep3Tag"),
+        (4, "cp-4", "false", "cpStep4", "cpStep4Sub", "cpStep4Tag"),
+        (5, "cp-5", "false", "cpStep5", "cpStep5Sub", "cpStep5Tag"),
     ]
-    node_markup = []
-    for x, cid, pressed, k_step, k_sub, k_tag in nodes:
-        tx = x + 12
-        node_markup.append(
-            f"""              <g class="cp-node" data-cp="{cid}" tabindex="0" role="button" aria-pressed="{pressed}">
-                <rect x="{x}" y="30" width="204" height="92" rx="2" class="cp-node-box"></rect>
-                <text x="{tx}" y="54" class="cp-node-step" data-i18n="{k_step}">{html.escape(ui_en[k_step])}</text>
-                <text x="{tx}" y="80" class="cp-node-title" data-i18n="{k_sub}">{html.escape(ui_en[k_sub])}</text>
-                <text x="{tx}" y="104" class="cp-node-sub" data-i18n="{k_tag}">{html.escape(ui_en[k_tag])}</text>
-              </g>"""
+    flow_parts: list[str] = []
+    for idx, cid, pressed, k_step, k_sub, k_tag in stages:
+        if idx > 1:
+            flow_parts.append('              <span class="cp-connector" aria-hidden="true">&#8594;</span>')
+        flow_parts.append(
+            f"""              <button type="button" class="cp-node cp-stage-{idx}" data-cp="{cid}" aria-pressed="{pressed}">
+                <span class="cp-node-step" data-i18n="{k_step}">{html.escape(ui_en[k_step])}</span>
+                <span class="cp-node-title" data-i18n="{k_sub}">{html.escape(ui_en[k_sub])}</span>
+                <span class="cp-node-sub" data-i18n="{k_tag}">{html.escape(ui_en[k_tag])}</span>
+              </button>"""
         )
-    edges = [
-        (218, 246),
-        (450, 478),
-        (682, 710),
-        (914, 942),
-    ]
-    edge_markup = "\n".join(
-        f'              <line x1="{x1}" y1="76" x2="{x2}" y2="76" class="cp-edge" marker-end="url(#arrow-line)"></line>'
-        for x1, x2 in edges
-    )
-    return f"""          <div class="cp-svg-wrap">
-            <svg class="cp-svg" viewBox="0 0 1160 216" role="img" aria-label="Five-stage deterministic control plane diagram" data-i18n-aria="ariaCpDiagram">
-              <defs>
-                <marker id="arrow-line" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#dbe5f3"></path>
-                </marker>
-                <marker id="arrow-reject" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#e06c64"></path>
-                </marker>
-              </defs>
-
-{edge_markup}
-
-              <path d="M 348 122 L 348 171" class="cp-edge-reject" marker-end="url(#arrow-reject)"></path>
-              <path d="M 580 122 L 580 171" class="cp-edge-reject" marker-end="url(#arrow-reject)"></path>
-              <path d="M 812 122 L 812 171" class="cp-edge-reject" marker-end="url(#arrow-reject)"></path>
-              <line x1="348" y1="175" x2="812" y2="175" class="cp-edge-reject"></line>
-
-              <text x="580" y="199" text-anchor="middle" class="cp-node-step" data-i18n="cpRejectLabel">{html.escape(ui_en["cpRejectLabel"])}</text>
-
-{chr(10).join(node_markup)}
-            </svg>
+    return f"""          <div class="cp-diagram" id="cp-diagram" role="region" aria-label="Five-stage deterministic control plane diagram" data-i18n-aria="ariaCpDiagram">
+            <div class="cp-flow-row">
+{chr(10).join(flow_parts)}
+            </div>
+            <div class="cp-veto-rail" aria-hidden="true">
+              <span class="cp-veto-stem cp-veto-s2"></span>
+              <span class="cp-veto-stem cp-veto-s3"></span>
+              <span class="cp-veto-stem cp-veto-s4"></span>
+              <span class="cp-veto-bar"></span>
+            </div>
+            <p class="cp-veto-label" data-i18n="cpRejectLabel">{html.escape(ui_en["cpRejectLabel"])}</p>
           </div>"""
 
 
 def render_mobile_cp_stepper(ui_en: dict[str, str]) -> str:
     """Pre-render accessible vertical 5-stage stepper for < 48rem mobile viewports."""
     items = [
-        ("cp-1", "true", "cpStep1", "cpStep1Sub", "cpStep1Tag"),
-        ("cp-2", "false", "cpStep2", "cpStep2Sub", "cpStep2Tag"),
-        ("cp-3", "false", "cpStep3", "cpStep3Sub", "cpStep3Tag"),
-        ("cp-4", "false", "cpStep4", "cpStep4Sub", "cpStep4Tag"),
-        ("cp-5", "false", "cpStep5", "cpStep5Sub", "cpStep5Tag"),
+        (1, "cp-1", "true", "cpStep1", "cpStep1Sub", "cpStep1Tag"),
+        (2, "cp-2", "false", "cpStep2", "cpStep2Sub", "cpStep2Tag"),
+        (3, "cp-3", "false", "cpStep3", "cpStep3Sub", "cpStep3Tag"),
+        (4, "cp-4", "false", "cpStep4", "cpStep4Sub", "cpStep4Tag"),
+        (5, "cp-5", "false", "cpStep5", "cpStep5Sub", "cpStep5Tag"),
     ]
     out = []
-    for cid, pressed, k_step, k_sub, k_tag in items:
+    for idx, cid, pressed, k_step, k_sub, k_tag in items:
         out.append(
-            f"""            <button type="button" class="cp-step-btn" data-cp="{cid}" aria-pressed="{pressed}">
+            f"""            <button type="button" class="cp-step-btn cp-stage-{idx}" data-cp="{cid}" aria-pressed="{pressed}">
               <span class="cp-step-btn-k" data-i18n="{k_step}">{html.escape(ui_en[k_step])}</span>
               <span class="cp-step-btn-title" data-i18n="{k_sub}">{html.escape(ui_en[k_sub])}</span>
               <span class="cp-step-btn-tag" data-i18n="{k_tag}">{html.escape(ui_en[k_tag])}</span>
@@ -815,35 +795,44 @@ def build_json_ld(data: dict[str, Any]) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2)
 
 
-def render_empirical_svg(ui_en: dict[str, str]) -> str:
-    """Render a bilingual-tagged 16:10 dark SVG chart separating ratio multiples from % shares."""
+def render_empirical_chart(ui_en: dict[str, str]) -> str:
+    """Render a bilingual-tagged dark HTML/CSS bar chart separating ratio multiples from % shares."""
     def esc(k: str) -> str:
         return html.escape(ui_en[k])
 
-    return f"""            <svg class="emp-chart" viewBox="0 0 400 250" role="img" aria-label="Measured distortion across three public operational corpora">
-              <text x="12" y="20" class="emp-scale" data-i18n="empScaleRatio">{esc("empScaleRatio")}</text>
+    return f"""            <div class="emp-chart" role="img" aria-label="Measured distortion across three public operational corpora">
+              <div class="emp-scale" data-i18n="empScaleRatio">{esc("empScaleRatio")}</div>
 
-              <text x="12" y="42" class="emp-lbl" data-i18n="empBpiLbl">{esc("empBpiLbl")}</text>
-              <text x="388" y="42" text-anchor="end" class="emp-val" data-i18n="empBpiVal">{esc("empBpiVal")}</text>
-              <rect x="12" y="50" width="376" height="11" rx="1" class="emp-track"></rect>
-              <rect x="12" y="50" width="349" height="11" rx="1" class="emp-bar-accent"></rect>
-              <text x="12" y="76" class="emp-sub" data-i18n="empBpiSub">{esc("empBpiSub")}</text>
+              <div class="emp-item">
+                <div class="emp-row">
+                  <span class="emp-lbl" data-i18n="empBpiLbl">{esc("empBpiLbl")}</span>
+                  <span class="emp-val" data-i18n="empBpiVal">{esc("empBpiVal")}</span>
+                </div>
+                <div class="emp-track" aria-hidden="true"><span class="emp-bar emp-bar-accent emp-bar-bpi"></span></div>
+                <div class="emp-sub" data-i18n="empBpiSub">{esc("empBpiSub")}</div>
+              </div>
 
-              <text x="12" y="102" class="emp-lbl" data-i18n="empChileLbl">{esc("empChileLbl")}</text>
-              <text x="388" y="102" text-anchor="end" class="emp-val" data-i18n="empChileVal">{esc("empChileVal")}</text>
-              <rect x="12" y="110" width="376" height="11" rx="1" class="emp-track"></rect>
-              <rect x="12" y="110" width="105" height="11" rx="1" class="emp-bar-warn"></rect>
-              <text x="12" y="136" class="emp-sub" data-i18n="empChileSub">{esc("empChileSub")}</text>
+              <div class="emp-item">
+                <div class="emp-row">
+                  <span class="emp-lbl" data-i18n="empChileLbl">{esc("empChileLbl")}</span>
+                  <span class="emp-val" data-i18n="empChileVal">{esc("empChileVal")}</span>
+                </div>
+                <div class="emp-track" aria-hidden="true"><span class="emp-bar emp-bar-warn emp-bar-chile"></span></div>
+                <div class="emp-sub" data-i18n="empChileSub">{esc("empChileSub")}</div>
+              </div>
 
-              <line x1="12" y1="154" x2="388" y2="154" class="emp-divider"></line>
-              <text x="12" y="174" class="emp-scale" data-i18n="empScaleShare">{esc("empScaleShare")}</text>
+              <div class="emp-divider" aria-hidden="true"></div>
+              <div class="emp-scale" data-i18n="empScaleShare">{esc("empScaleShare")}</div>
 
-              <text x="12" y="196" class="emp-lbl" data-i18n="empOlistLbl">{esc("empOlistLbl")}</text>
-              <text x="388" y="196" text-anchor="end" class="emp-val" data-i18n="empOlistVal">{esc("empOlistVal")}</text>
-              <rect x="12" y="204" width="376" height="11" rx="1" class="emp-track"></rect>
-              <rect x="12" y="204" width="214" height="11" rx="1" class="emp-bar-ok"></rect>
-              <text x="12" y="232" class="emp-sub" data-i18n="empOlistSub">{esc("empOlistSub")}</text>
-            </svg>"""
+              <div class="emp-item">
+                <div class="emp-row">
+                  <span class="emp-lbl" data-i18n="empOlistLbl">{esc("empOlistLbl")}</span>
+                  <span class="emp-val" data-i18n="empOlistVal">{esc("empOlistVal")}</span>
+                </div>
+                <div class="emp-track" aria-hidden="true"><span class="emp-bar emp-bar-ok emp-bar-olist"></span></div>
+                <div class="emp-sub" data-i18n="empOlistSub">{esc("empOlistSub")}</div>
+              </div>
+            </div>"""
 
 
 def build_index_html(data: dict[str, Any]) -> str:
@@ -860,12 +849,12 @@ def build_index_html(data: dict[str, Any]) -> str:
     timeline_html = render_static_timeline(data)
     claims_yes_html = render_static_claims(data["claimsYes"])
     claims_no_html = render_static_claims(data["claimsNo"])
-    cp_svg_html = render_svg_control_plane(t)
+    cp_diagram_html = render_control_plane_diagram(t)
     cp_mobile_html = render_mobile_cp_stepper(t)
     cp1 = data["controlPlane"][0]["en"]
     cp1_href = data["controlPlane"][0]["linkHrefEn"]
     json_ld = build_json_ld(data)
-    emp_svg = render_empirical_svg(t)
+    emp_chart_html = render_empirical_chart(t)
 
     def e(key: str) -> str:
         return html.escape(t[key])
@@ -876,7 +865,8 @@ def build_index_html(data: dict[str, Any]) -> str:
   <script>document.documentElement.classList.remove("no-js");</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="only dark">
+  <meta name="darkreader-lock">
   <meta name="theme-color" content="#08111e">
   <title>{e("pageTitle")}</title>
   <meta name="description" content="{e("pageDescription")}">
@@ -1062,7 +1052,7 @@ def build_index_html(data: dict[str, Any]) -> str:
             <span class="cp-hint" data-i18n="cpHint">{e("cpHint")}</span>
           </div>
 
-{cp_svg_html}
+{cp_diagram_html}
 
           <div class="cp-mobile-stepper" id="cp-mobile-stepper" role="group" aria-label="Control plane stages" data-i18n-aria="ariaCpStepper">
 {cp_mobile_html}
@@ -1154,7 +1144,7 @@ def build_index_html(data: dict[str, Any]) -> str:
         <div class="visual-proof-grid" aria-label="Visual proof plates and audited metrics">
           <article class="visual-card">
             <div class="visual-frame visual-frame-chart">
-{emp_svg}
+{emp_chart_html}
             </div>
             <h3 data-i18n="vizChartTitle">{e("vizChartTitle")}</h3>
             <p class="visual-desc" data-i18n="vizChartDesc">{e("vizChartDesc")}</p>

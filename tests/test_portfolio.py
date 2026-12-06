@@ -172,7 +172,8 @@ def test_portfolio_core_files_and_dark_theme_enforced() -> None:
 
     html_txt = INDEX_HTML.read_text(encoding="utf-8")
     assert '<html lang="en" class="no-js">' in html_txt
-    assert '<meta name="color-scheme" content="dark">' in html_txt
+    assert '<meta name="color-scheme" content="only dark">' in html_txt
+    assert '<meta name="darkreader-lock">' in html_txt
     assert "prefers-color-scheme" not in html_txt
     assert '<script src="i18n.js" defer></script>' in html_txt
     assert '<script src="app.js" defer></script>' in html_txt
@@ -181,7 +182,7 @@ def test_portfolio_core_files_and_dark_theme_enforced() -> None:
     first_line = next(line.strip() for line in css_raw.splitlines() if line.strip())
     assert first_line.startswith("/* Hallmark"), "CSS line 1 must carry Hallmark stamp"
     css_no_comments = re.sub(r"/\*.*?\*/", "", css_raw, flags=re.S)
-    assert "color-scheme: dark" in css_no_comments
+    assert "color-scheme: only dark" in css_no_comments
     assert "prefers-color-scheme" not in css_no_comments
     assert "overflow-x: clip" in css_no_comments
     assert ":focus-visible" in css_no_comments
@@ -242,17 +243,18 @@ def test_static_no_js_prerender_and_media_assets() -> None:
     assert len(soup.select("#claims-no-list li")) == 4
     assert len(soup.select("#cp-mobile-stepper button.cp-step-btn")) == 5
 
-    # Control Plane arrows wired cleanly in static SVG
-    svg_edges = soup.select(".cp-svg line.cp-edge")
-    assert len(svg_edges) == 4
-    for edge in svg_edges:
-        assert edge.get("marker-end") == "url(#arrow-line)"
+    # Control Plane uses semantic HTML cards & CSS connectors (zero SVG rect force-dark traps)
+    assert not soup.select("svg rect"), "SVG <rect> elements risk Dark Reader background inversion"
+    cp_nodes = soup.select("#cp-diagram button.cp-node[data-cp]")
+    assert len(cp_nodes) == 5
+    assert len(soup.select("#cp-diagram .cp-connector")) == 4
+    assert soup.select_one("#cp-diagram .cp-veto-label") is not None
 
-    # Empirical chart every SVG text localized with data-i18n
-    emp_texts = soup.select(".emp-chart text")
+    # Empirical chart every label/value localized with data-i18n
+    emp_texts = soup.select(".emp-chart [data-i18n]")
     assert len(emp_texts) == 11
     for tnode in emp_texts:
-        assert tnode.get("data-i18n"), f"Missing data-i18n on empirical chart <text>: {tnode.text}"
+        assert tnode.get("data-i18n"), f"Missing data-i18n on empirical chart node: {tnode.text}"
 
     # Dark WebP visual assets verified in media/
     for name in WEBP_MEDIA:
@@ -507,7 +509,8 @@ def test_compiled_readers_clean_and_dark() -> None:
         path = PAPERS_DIR / name
         assert path.is_file(), f"Missing reader HTML: {name}"
         raw = path.read_text(encoding="utf-8")
-        assert '<meta name="color-scheme" content="dark">' in raw
+        assert '<meta name="color-scheme" content="only dark">' in raw
+        assert '<meta name="darkreader-lock">' in raw
         assert "file:///" not in raw
         assert "../index.html#library" in raw
         assert "../landpage/" not in raw

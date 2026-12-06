@@ -4,7 +4,8 @@
   <script>document.documentElement.classList.remove("no-js");</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="only dark">
+  <meta name="darkreader-lock">
   <meta name="theme-color" content="#08111e">
   <title>Marcos Stipicich | Deployment Strategist &amp; Supply Chain AI Systems</title>
   <meta name="description" content="13 years owning physical distribution, USD 30M P&amp;L, and a 50,000+ SKU WMS cutover, plus deterministic AI guardrails, open-source field kits, and reproducible empirical audits.">
@@ -289,84 +290,69 @@
             <span class="cp-hint" data-i18n="cpHint">Select any stage to inspect invariants, blocked failure modes, and verifiable proof.</span>
           </div>
 
-          <div class="cp-svg-wrap">
-            <svg class="cp-svg" viewBox="0 0 1160 216" role="img" aria-label="Five-stage deterministic control plane diagram" data-i18n-aria="ariaCpDiagram">
-              <defs>
-                <marker id="arrow-line" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#dbe5f3"></path>
-                </marker>
-                <marker id="arrow-reject" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#e06c64"></path>
-                </marker>
-              </defs>
-
-              <line x1="218" y1="76" x2="246" y2="76" class="cp-edge" marker-end="url(#arrow-line)"></line>
-              <line x1="450" y1="76" x2="478" y2="76" class="cp-edge" marker-end="url(#arrow-line)"></line>
-              <line x1="682" y1="76" x2="710" y2="76" class="cp-edge" marker-end="url(#arrow-line)"></line>
-              <line x1="914" y1="76" x2="942" y2="76" class="cp-edge" marker-end="url(#arrow-line)"></line>
-
-              <path d="M 348 122 L 348 171" class="cp-edge-reject" marker-end="url(#arrow-reject)"></path>
-              <path d="M 580 122 L 580 171" class="cp-edge-reject" marker-end="url(#arrow-reject)"></path>
-              <path d="M 812 122 L 812 171" class="cp-edge-reject" marker-end="url(#arrow-reject)"></path>
-              <line x1="348" y1="175" x2="812" y2="175" class="cp-edge-reject"></line>
-
-              <text x="580" y="199" text-anchor="middle" class="cp-node-step" data-i18n="cpRejectLabel">Stages 02 to 04 Fail-Closed Veto -&gt; Quarantine (no unverified ledger writes)</text>
-
-              <g class="cp-node" data-cp="cp-1" tabindex="0" role="button" aria-pressed="true">
-                <rect x="14" y="30" width="204" height="92" rx="2" class="cp-node-box"></rect>
-                <text x="26" y="54" class="cp-node-step" data-i18n="cpStep1">01 Floor &amp; Extract</text>
-                <text x="26" y="80" class="cp-node-title" data-i18n="cpStep1Sub">Raw CSV / Dock / API</text>
-                <text x="26" y="104" class="cp-node-sub" data-i18n="cpStep1Tag">SHA-256 intake</text>
-              </g>
-              <g class="cp-node" data-cp="cp-2" tabindex="0" role="button" aria-pressed="false">
-                <rect x="246" y="30" width="204" height="92" rx="2" class="cp-node-box"></rect>
-                <text x="258" y="54" class="cp-node-step" data-i18n="cpStep2">02 Integrity Gate</text>
-                <text x="258" y="80" class="cp-node-title" data-i18n="cpStep2Sub">Taint, Joins &amp; Schema</text>
-                <text x="258" y="104" class="cp-node-sub" data-i18n="cpStep2Tag">IFC / CaMeL + SQL</text>
-              </g>
-              <g class="cp-node" data-cp="cp-3" tabindex="0" role="button" aria-pressed="false">
-                <rect x="478" y="30" width="204" height="92" rx="2" class="cp-node-box"></rect>
-                <text x="490" y="54" class="cp-node-step" data-i18n="cpStep3">03 Deterministic Math</text>
-                <text x="490" y="80" class="cp-node-title" data-i18n="cpStep3Sub">Zero-LLM Conservation</text>
-                <text x="490" y="104" class="cp-node-sub" data-i18n="cpStep3Tag">3-axis FSM / SciPy</text>
-              </g>
-              <g class="cp-node" data-cp="cp-4" tabindex="0" role="button" aria-pressed="false">
-                <rect x="710" y="30" width="204" height="92" rx="2" class="cp-node-box"></rect>
-                <text x="722" y="54" class="cp-node-step" data-i18n="cpStep4">04 Signed Staging</text>
-                <text x="722" y="80" class="cp-node-title" data-i18n="cpStep4Sub">Ed25519 / HMAC TTL</text>
-                <text x="722" y="104" class="cp-node-sub" data-i18n="cpStep4Tag">CAS + lease fencing</text>
-              </g>
-              <g class="cp-node" data-cp="cp-5" tabindex="0" role="button" aria-pressed="false">
-                <rect x="942" y="30" width="204" height="92" rx="2" class="cp-node-box"></rect>
-                <text x="954" y="54" class="cp-node-step" data-i18n="cpStep5">05 Rollback &amp; 90d</text>
-                <text x="954" y="80" class="cp-node-title" data-i18n="cpStep5Sub">Undo &amp; Floor Check</text>
-                <text x="954" y="104" class="cp-node-sub" data-i18n="cpStep5Tag">event-envelope/1</text>
-              </g>
-            </svg>
+          <div class="cp-diagram" id="cp-diagram" role="region" aria-label="Five-stage deterministic control plane diagram" data-i18n-aria="ariaCpDiagram">
+            <div class="cp-flow-row">
+              <button type="button" class="cp-node cp-stage-1" data-cp="cp-1" aria-pressed="true">
+                <span class="cp-node-step" data-i18n="cpStep1">01 Floor &amp; Extract</span>
+                <span class="cp-node-title" data-i18n="cpStep1Sub">Raw CSV / Dock / API</span>
+                <span class="cp-node-sub" data-i18n="cpStep1Tag">SHA-256 intake</span>
+              </button>
+              <span class="cp-connector" aria-hidden="true">&#8594;</span>
+              <button type="button" class="cp-node cp-stage-2" data-cp="cp-2" aria-pressed="false">
+                <span class="cp-node-step" data-i18n="cpStep2">02 Integrity Gate</span>
+                <span class="cp-node-title" data-i18n="cpStep2Sub">Taint, Joins &amp; Schema</span>
+                <span class="cp-node-sub" data-i18n="cpStep2Tag">IFC / CaMeL + SQL</span>
+              </button>
+              <span class="cp-connector" aria-hidden="true">&#8594;</span>
+              <button type="button" class="cp-node cp-stage-3" data-cp="cp-3" aria-pressed="false">
+                <span class="cp-node-step" data-i18n="cpStep3">03 Deterministic Math</span>
+                <span class="cp-node-title" data-i18n="cpStep3Sub">Zero-LLM Conservation</span>
+                <span class="cp-node-sub" data-i18n="cpStep3Tag">3-axis FSM / SciPy</span>
+              </button>
+              <span class="cp-connector" aria-hidden="true">&#8594;</span>
+              <button type="button" class="cp-node cp-stage-4" data-cp="cp-4" aria-pressed="false">
+                <span class="cp-node-step" data-i18n="cpStep4">04 Signed Staging</span>
+                <span class="cp-node-title" data-i18n="cpStep4Sub">Ed25519 / HMAC TTL</span>
+                <span class="cp-node-sub" data-i18n="cpStep4Tag">CAS + lease fencing</span>
+              </button>
+              <span class="cp-connector" aria-hidden="true">&#8594;</span>
+              <button type="button" class="cp-node cp-stage-5" data-cp="cp-5" aria-pressed="false">
+                <span class="cp-node-step" data-i18n="cpStep5">05 Rollback &amp; 90d</span>
+                <span class="cp-node-title" data-i18n="cpStep5Sub">Undo &amp; Floor Check</span>
+                <span class="cp-node-sub" data-i18n="cpStep5Tag">event-envelope/1</span>
+              </button>
+            </div>
+            <div class="cp-veto-rail" aria-hidden="true">
+              <span class="cp-veto-stem cp-veto-s2"></span>
+              <span class="cp-veto-stem cp-veto-s3"></span>
+              <span class="cp-veto-stem cp-veto-s4"></span>
+              <span class="cp-veto-bar"></span>
+            </div>
+            <p class="cp-veto-label" data-i18n="cpRejectLabel">Stages 02 to 04 Fail-Closed Veto -&gt; Quarantine (no unverified ledger writes)</p>
           </div>
 
           <div class="cp-mobile-stepper" id="cp-mobile-stepper" role="group" aria-label="Control plane stages" data-i18n-aria="ariaCpStepper">
-            <button type="button" class="cp-step-btn" data-cp="cp-1" aria-pressed="true">
+            <button type="button" class="cp-step-btn cp-stage-1" data-cp="cp-1" aria-pressed="true">
               <span class="cp-step-btn-k" data-i18n="cpStep1">01 Floor &amp; Extract</span>
               <span class="cp-step-btn-title" data-i18n="cpStep1Sub">Raw CSV / Dock / API</span>
               <span class="cp-step-btn-tag" data-i18n="cpStep1Tag">SHA-256 intake</span>
             </button>
-            <button type="button" class="cp-step-btn" data-cp="cp-2" aria-pressed="false">
+            <button type="button" class="cp-step-btn cp-stage-2" data-cp="cp-2" aria-pressed="false">
               <span class="cp-step-btn-k" data-i18n="cpStep2">02 Integrity Gate</span>
               <span class="cp-step-btn-title" data-i18n="cpStep2Sub">Taint, Joins &amp; Schema</span>
               <span class="cp-step-btn-tag" data-i18n="cpStep2Tag">IFC / CaMeL + SQL</span>
             </button>
-            <button type="button" class="cp-step-btn" data-cp="cp-3" aria-pressed="false">
+            <button type="button" class="cp-step-btn cp-stage-3" data-cp="cp-3" aria-pressed="false">
               <span class="cp-step-btn-k" data-i18n="cpStep3">03 Deterministic Math</span>
               <span class="cp-step-btn-title" data-i18n="cpStep3Sub">Zero-LLM Conservation</span>
               <span class="cp-step-btn-tag" data-i18n="cpStep3Tag">3-axis FSM / SciPy</span>
             </button>
-            <button type="button" class="cp-step-btn" data-cp="cp-4" aria-pressed="false">
+            <button type="button" class="cp-step-btn cp-stage-4" data-cp="cp-4" aria-pressed="false">
               <span class="cp-step-btn-k" data-i18n="cpStep4">04 Signed Staging</span>
               <span class="cp-step-btn-title" data-i18n="cpStep4Sub">Ed25519 / HMAC TTL</span>
               <span class="cp-step-btn-tag" data-i18n="cpStep4Tag">CAS + lease fencing</span>
             </button>
-            <button type="button" class="cp-step-btn" data-cp="cp-5" aria-pressed="false">
+            <button type="button" class="cp-step-btn cp-stage-5" data-cp="cp-5" aria-pressed="false">
               <span class="cp-step-btn-k" data-i18n="cpStep5">05 Rollback &amp; 90d</span>
               <span class="cp-step-btn-title" data-i18n="cpStep5Sub">Undo &amp; Floor Check</span>
               <span class="cp-step-btn-tag" data-i18n="cpStep5Tag">event-envelope/1</span>
@@ -485,30 +471,39 @@
         <div class="visual-proof-grid" aria-label="Visual proof plates and audited metrics">
           <article class="visual-card">
             <div class="visual-frame visual-frame-chart">
-            <svg class="emp-chart" viewBox="0 0 400 250" role="img" aria-label="Measured distortion across three public operational corpora">
-              <text x="12" y="20" class="emp-scale" data-i18n="empScaleRatio">Inflation multiplier (0x-8x scale)</text>
+            <div class="emp-chart" role="img" aria-label="Measured distortion across three public operational corpora">
+              <div class="emp-scale" data-i18n="empScaleRatio">Inflation multiplier (0x-8x scale)</div>
 
-              <text x="12" y="42" class="emp-lbl" data-i18n="empBpiLbl">BPI-2019 POs (251.7k)</text>
-              <text x="388" y="42" text-anchor="end" class="emp-val" data-i18n="empBpiVal">7.42x sum</text>
-              <rect x="12" y="50" width="376" height="11" rx="1" class="emp-track"></rect>
-              <rect x="12" y="50" width="349" height="11" rx="1" class="emp-bar-accent"></rect>
-              <text x="12" y="76" class="emp-sub" data-i18n="empBpiSub">7.39B EUR naive GR sum vs. 0.997B EUR PO</text>
+              <div class="emp-item">
+                <div class="emp-row">
+                  <span class="emp-lbl" data-i18n="empBpiLbl">BPI-2019 POs (251.7k)</span>
+                  <span class="emp-val" data-i18n="empBpiVal">7.42x sum</span>
+                </div>
+                <div class="emp-track" aria-hidden="true"><span class="emp-bar emp-bar-accent emp-bar-bpi"></span></div>
+                <div class="emp-sub" data-i18n="empBpiSub">7.39B EUR naive GR sum vs. 0.997B EUR PO</div>
+              </div>
 
-              <text x="12" y="102" class="emp-lbl" data-i18n="empChileLbl">ChileCompra 2025 (5.14M)</text>
-              <text x="388" y="102" text-anchor="end" class="emp-val" data-i18n="empChileVal">2.24x repeat</text>
-              <rect x="12" y="110" width="376" height="11" rx="1" class="emp-track"></rect>
-              <rect x="12" y="110" width="105" height="11" rx="1" class="emp-bar-warn"></rect>
-              <text x="12" y="136" class="emp-sub" data-i18n="empChileSub">605,852 multi-line POs repeat header total</text>
+              <div class="emp-item">
+                <div class="emp-row">
+                  <span class="emp-lbl" data-i18n="empChileLbl">ChileCompra 2025 (5.14M)</span>
+                  <span class="emp-val" data-i18n="empChileVal">2.24x repeat</span>
+                </div>
+                <div class="emp-track" aria-hidden="true"><span class="emp-bar emp-bar-warn emp-bar-chile"></span></div>
+                <div class="emp-sub" data-i18n="empChileSub">605,852 multi-line POs repeat header total</div>
+              </div>
 
-              <line x1="12" y1="154" x2="388" y2="154" class="emp-divider"></line>
-              <text x="12" y="174" class="emp-scale" data-i18n="empScaleShare">Share of 2,708 claims (0%-100%)</text>
+              <div class="emp-divider" aria-hidden="true"></div>
+              <div class="emp-scale" data-i18n="empScaleShare">Share of 2,708 claims (0%-100%)</div>
 
-              <text x="12" y="196" class="emp-lbl" data-i18n="empOlistLbl">Olist Marketplace (95.8k)</text>
-              <text x="388" y="196" text-anchor="end" class="emp-val" data-i18n="empOlistVal">56.9% pre-delivery</text>
-              <rect x="12" y="204" width="376" height="11" rx="1" class="emp-track"></rect>
-              <rect x="12" y="204" width="214" height="11" rx="1" class="emp-bar-ok"></rect>
-              <text x="12" y="232" class="emp-sub" data-i18n="empOlistSub">1,542 written pre-delivery (43.1% post)</text>
-            </svg>
+              <div class="emp-item">
+                <div class="emp-row">
+                  <span class="emp-lbl" data-i18n="empOlistLbl">Olist Marketplace (95.8k)</span>
+                  <span class="emp-val" data-i18n="empOlistVal">56.9% pre-delivery</span>
+                </div>
+                <div class="emp-track" aria-hidden="true"><span class="emp-bar emp-bar-ok emp-bar-olist"></span></div>
+                <div class="emp-sub" data-i18n="empOlistSub">1,542 written pre-delivery (43.1% post)</div>
+              </div>
+            </div>
             </div>
             <h3 data-i18n="vizChartTitle">Where Unfiltered ERP Tables Break</h3>
             <p class="visual-desc" data-i18n="vizChartDesc">Measured distortion prior to upstream SQL/Python gating across 5.49M public records.</p>
