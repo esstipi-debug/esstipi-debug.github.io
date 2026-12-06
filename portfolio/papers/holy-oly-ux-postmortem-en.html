@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Holy Oly: Full-Stack Architecture &amp; UX Adoption Postmortem | Marcos Stipicich</title>
+  <meta name="description" content="Postmortem of a ~44.8k LOC TypeScript/PostgreSQL platform built directing AI coding agents: pure domain engines, offline status, and expert-adoption failure.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../portfolio.css">
+</head>
+<body class="reader-body">
+  <a class="skip" href="#reader-main">Skip to content</a>
+  <header class="site-header reader-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Marcos Stipicich</a>
+      <nav class="reader-nav" aria-label="Reader navigation">
+        <a class="btn btn-ghost reader-btn" href="../index.html#projects">Back to Systems</a>
+        <a class="btn btn-ghost reader-btn" href="../index.html#library">Technical Library</a>
+        
+        <a class="btn btn-ghost reader-btn" href="../index.html">Portfolio Home</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap reader-shell">
+    <aside class="reader-toc" aria-label="Contents">
+      <div class="reader-toc-box">
+        <p class="reader-toc-title">Contents</p>
+        <div class="toc">
+<ul>
+<li><a href="#1-architecture-verified-in-source">1. Architecture Verified in Source</a></li>
+<li><a href="#2-builder-side-ux-adoption-postmortem">2. Builder-Side UX Adoption Postmortem</a></li>
+<li><a href="#3-explicit-boundaries-honest-limits">3. Explicit Boundaries &amp; Honest Limits</a></li>
+</ul>
+</div>
+
+      </div>
+    </aside>
+    <main id="reader-main" class="reader-main">
+      <aside class="reader-banner" role="note">
+        <strong>Honest Engineering &amp; Product Postmortem:</strong> Built solo directing AI coding agents (<code>~44.8k</code> TS LOC, <code>1,332</code> unit + <code>31</code> PG integration tests). Ships <strong>zero runtime AI</strong>, sits <strong>offline today</strong>, and holds <strong>0 paying customers</strong>.
+      </aside>
+      <article class="reader-article">
+        <h1>Holy Oly: Full-Stack Architecture &amp; UX Adoption Postmortem</h1>
+        <blockquote>
+<p><strong>Scope Notice:</strong> Full-stack TypeScript &amp; PostgreSQL coaching platform built across 567 commits (~44.8k LOC) directing AI coding agents. <strong>Zero runtime AI or LLM calls</strong> ship inside the product. Currently <strong>offline</strong> (<code>0</code> paying customers).</p>
+</blockquote>
+<h2 id="1-architecture-verified-in-source">1. Architecture Verified in Source</h2>
+<ul>
+<li><strong>Monorepo Scale:</strong> <code>508</code> TypeScript files (<code>~44.8k</code> lines across <code>packages/core</code>, <code>apps/api</code>, and <code>apps/web</code>), <code>27</code> Prisma migrations, <code>76</code> HTTP routes, and <code>217</code> test files (<code>~1,332</code> unit tests + <code>31</code> PostgreSQL integration tests).</li>
+<li><strong>Pure I/O-Free Domain (<code>packages/core</code>):</strong> <code>34</code> deterministic modules (Prilepin tables, competition countdown anchoring in <code>phasePlan</code>, and <code>reinstantiableWeeks</code> re-periodization guards preventing historical ledger rewrites) with <code>zod</code> schemas shared end-to-end.</li>
+<li><strong>Repository Decoupling:</strong> Frontend talks exclusively to one <code>Repository</code> interface (<code>30+</code> methods) backed by HTTP, browser-local, or standalone single-file implementations.</li>
+<li><strong>Multi-Tenant Access &amp; Health Privacy:</strong> Revocable <code>Vinculo</code> join enforces per-athlete data ownership; health-cycle columns use AES-256-GCM (<code>enc:v1:</code>) encryption at rest with server-computed view redaction.</li>
+<li><strong>Missing Data Invariant:</strong> Degenerate telemetry returns <code>NaN</code> rather than zero, mapping non-finite signals explicitly to <code>none</code> via a rank table so missing recovery weeks never render false green.</li>
+<li><strong>AI-Directed Build &amp; Review Workflow:</strong> Built by directing AI coding agents (<code>Claude Code</code>) paired with a read-only adversarial diff-reviewer tuned on coach, athlete, and methodology rules (<code>el-carnicero</code> subagent, credited in source comments with catching a high-severity phase-sequencing bug).</li>
+</ul>
+<h2 id="2-builder-side-ux-adoption-postmortem">2. Builder-Side UX Adoption Postmortem</h2>
+<p>A weightlifting coach originally requested the system to eliminate repetitive programming spreadsheets while computing an internal central-nervous-system load estimate (an unvalidated Banister-style placeholder scoring <code>0</code> to <code>100</code> from indirect session signals).</p>
+<p>Even after preserving explicit manual editing across programs and framing the score strictly as mechanical preparation freeing the coach for live biomechanics supervision, inspecting the finished tool triggered immediate refusal behind a face-saving explanation (<em>“not all athletes have smartphones”</em>).</p>
+<p><strong>Deployment Lesson:</strong> Placing a quantitative score on intuition an experienced domain expert previously guarded by eye triggers status threat and fear of exposure, regardless of how cleanly engineering preserves override controls. Technical readiness without pre-locked distribution and incentives does not yield floor adoption.</p>
+<h2 id="3-explicit-boundaries-honest-limits">3. Explicit Boundaries &amp; Honest Limits</h2>
+<table>
+<thead>
+<tr>
+<th>Claim Boundary</th>
+<th>Verified Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Runtime Product AI</strong></td>
+<td>Zero model calls, prompts, retrieval pipelines, or LLM dependencies inside shipped app code.</td>
+</tr>
+<tr>
+<td><strong>Commercial Traction</strong></td>
+<td><code>0</code> paying users or active deployments; currently offline after free-tier hosting sunset.</td>
+</tr>
+<tr>
+<td><strong>CI Health at Last Commit</strong></td>
+<td>Typecheck, lint, unit, build, and <code>gitleaks</code> passed; integration and dependency audit checks were failing on last <code>main</code> commit (<code>9202ef6</code>).</td>
+</tr>
+<tr>
+<td><strong>Sports-Science Score</strong></td>
+<td>Recovery and CNS score explicitly documented in source comments as an unvalidated placeholder formula.</td>
+</tr>
+<tr>
+<td><strong>Delivery Ownership</strong></td>
+<td>Solo-built across <code>567</code> commits prior to distribution validation.</td>
+</tr>
+</tbody>
+</table>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

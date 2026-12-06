@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Doctrina y Arquitectura de Guardrails Deterministas | Marcos Stipicich</title>
+  <meta name="description" content="Doctrina y Arquitectura de Guardrails Deterministas">
+  <link rel="stylesheet" href="../portfolio.css">
+</head>
+<body class="reader-body">
+  <a class="skip" href="#reader-main">Ir al contenido</a>
+  <header class="site-header reader-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Marcos Stipicich</a>
+      <nav class="reader-nav" aria-label="Navegación del lector">
+        <a class="btn btn-ghost reader-btn" href="../index.html#projects">Volver a Sistemas</a>
+        <a class="btn btn-ghost reader-btn" href="../index.html#library">Biblioteca Técnica</a>
+        <a class="btn btn-ghost reader-btn" href="deterministic-guardrails-architecture-en.html">Read in English</a>
+        <a class="btn btn-ghost reader-btn" href="../index.html">Inicio del Portafolio</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap reader-shell">
+    <aside class="reader-toc" aria-label="Contenido">
+      <div class="reader-toc-box">
+        <p class="reader-toc-title">Contenido</p>
+        <div class="toc">
+<ul>
+<li><a href="#doctrina-y-arquitectura-de-guardrails-deterministas-por-que-los-modelos-generativos-no-pueden-tocar-el-libro-mayor-y-como-blindar-la-frontera-operativa">Doctrina y Arquitectura de Guardrails Deterministas: Por Qué los Modelos Generativos no Pueden Tocar el Libro Mayor y Cómo Blindar la Frontera Operativa</a><ul>
+<li><a href="#resumen-ejecutivo">Resumen Ejecutivo</a></li>
+<li><a href="#1-la-anatomia-del-riesgo-donde-son-estrictamente-necesarios">1. La Anatomía del Riesgo: Dónde son Estrictamente Necesarios</a><ul>
+<li><a href="#11-consecuencia-simetrica-vs-asimetrica">1.1 Consecuencia Simétrica vs. Asimétrica</a></li>
+<li><a href="#12-el-caso-replit-julio-2025-exceso-de-agencia-sin-barreras">1.2 El Caso Replit (Julio 2025): Exceso de Agencia sin Barreras</a></li>
+</ul>
+</li>
+<li><a href="#2-arquitectura-de-tres-planos-y-cuatro-niveles-de-autoridad">2. Arquitectura de Tres Planos y Cuatro Niveles de Autoridad</a><ul>
+<li><a href="#21-los-tres-planos-de-latencia-y-computacion">2.1 Los Tres Planos de Latencia y Computación</a></li>
+<li><a href="#22-la-matriz-de-cuatro-niveles-de-autoridad">2.2 La Matriz de Cuatro Niveles de Autoridad</a></li>
+</ul>
+</li>
+<li><a href="#3-el-canon-de-donde-se-extraen-los-guardrails">3. El Canon: De Dónde se Extraen los Guardrails</a><ul>
+<li><a href="#31-las-5-fuentes-canonicas-de-invariantes">3.1 Las 5 Fuentes Canónicas de Invariantes</a></li>
+</ul>
+</li>
+<li><a href="#4-gobernanza-economica-y-cumplimiento-regulatorio">4. Gobernanza Económica y Cumplimiento Regulatorio</a><ul>
+<li><a href="#41-la-economia-de-la-falla-silenciosa-vs-degradacion-ruidosa">4.1 La Economía de la Falla Silenciosa vs. Degradación Ruidosa</a></li>
+<li><a href="#42-cumplimiento-legal-y-regulatorio">4.2 Cumplimiento Legal y Regulatorio</a></li>
+</ul>
+</li>
+<li><a href="#5-la-perspectiva-del-esceptico-respuestas-a-las-3-objeciones-criticas">5. La Perspectiva del Escéptico: Respuestas a las 3 Objeciones Críticas</a><ul>
+<li><a href="#objecion-1-implementar-fsms-y-contratos-tipados-ralentiza-el-despliegue-de-ia-y-duplica-el-costo-de-ingenieria">Objeción 1: «Implementar FSMs y contratos tipados ralentiza el despliegue de IA y duplica el costo de ingeniería.»</a></li>
+<li><a href="#objecion-2-proveedores-como-openai-microsoft-o-aws-ya-ofrecen-guardrails-gestionados-en-la-nube-por-que-construir-motores-locales">Objeción 2: «Proveedores como OpenAI, Microsoft o AWS ya ofrecen Guardrails gestionados en la nube. ¿Por qué construir motores locales?»</a></li>
+<li><a href="#objecion-3-bajo-presion-de-despacho-en-el-muelle-los-operarios-haran-bypass-al-guardrail-si-bloquea-la-operacion">Objeción 3: «Bajo presión de despacho en el muelle, los operarios harán bypass al guardrail si bloquea la operación.»</a></li>
+</ul>
+</li>
+<li><a href="#6-hoja-de-ruta-de-gobernanza-el-sprint-de-3-semanas">6. Hoja de Ruta de Gobernanza: El Sprint de 3 Semanas</a></li>
+<li><a href="#referencias">Referencias</a></li>
+<li><a href="#registro-de-correcciones">Registro de Correcciones</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+      </div>
+    </aside>
+    <main id="reader-main" class="reader-main">
+      <aside class="reader-banner" role="note">
+        <strong>Nota de Alcance y Procedencia (Oct 2026):</strong> Esta vista preserva la especificación técnica de octubre de 2026. Las referencias a códigos de movimiento SAP (<code>BWART 103/105/124</code>) ilustran exclusivamente semántica contable de referencia — nunca operé SAP ni Oracle en producción (verificado sobre esquemas sintéticos SQLite y borradores locales en Odoo XML-RPC). Para el conteo auditado vigente de pruebas (<code>11,388</code> en verde en el motor determinista y <code>1,197</code> en verde en el kit open-source de recepción), consulta <a href="../index.html#projects">Proyectos Verificados</a>.
+      </aside>
+      <article class="reader-article">
+        <h1 id="doctrina-y-arquitectura-de-guardrails-deterministas-por-que-los-modelos-generativos-no-pueden-tocar-el-libro-mayor-y-como-blindar-la-frontera-operativa">Doctrina y Arquitectura de Guardrails Deterministas: Por Qué los Modelos Generativos no Pueden Tocar el Libro Mayor y Cómo Blindar la Frontera Operativa</h1>
+<blockquote>
+<p><strong>Tipo:</strong> Estratégico / Arquitectura de Despliegue (<em>Deployed Strategy &amp; Enterprise Governance</em>)<br />
+<strong>Audiencia:</strong> Directores de Operaciones (COO), Directores de Tecnología y Seguridad (CTO / CISO), Comités de Inversión en IA y <em>Operating Partners</em> de <em>Private Equity</em>.<br />
+<strong>Versión:</strong> 1.1 — 25 de octubre de 2026 (ver el registro de correcciones al final)<br />
+<strong>Autor:</strong> Marcos Stipicich<br />
+<strong>Convención de etiquetas de evidencia:</strong><br />
+<code>[EMPÍRICO]</code> = Datos medidos en auditorías de código y terreno (<code>kern</code>, <code>mellon</code>; <code>mellon</code> pasa 1.197 tests localmente / 1.198 en CI pública).<br />
+<code>[CANON]</code> = Leyes físicas, matemáticas y principios contables extraídos de literatura formal.<br />
+<code>[REGULATORIO]</code> = Artículos de la legislación vigente (EU AI Act, RGPD, Código del Trabajo).<br />
+<code>[MODELADO]</code> = Fórmulas de balance y teoría de colas.</p>
+</blockquote>
+<hr />
+<h2 id="resumen-ejecutivo">Resumen Ejecutivo</h2>
+<p>La industria del software empresarial comete un error de categoría peligroso: asumir que un «guardrail» para inteligencia artificial es un filtro de lenguaje natural, una llamada a otro modelo de lenguaje (como <em>Llama Guard</em> o evaluadores de toxicidad) o una directiva en el <em>system prompt</em>.</p>
+<p>En entornos informacionales simples (resumir un PDF, redactar un correo, consultar una base de conocimiento), un fallo del 1% es tolerable. En <strong>sistemas transaccionales, industriales y ciberfísicos</strong> (ERP, WMS, registros de pacientes, básculas de camión, control de inventario de capital intensivo), conectar un modelo probabilístico (<span class="reader-math">σ<sup>2</sup> &gt; 0</span>) directamente a una interfaz de mutación viola el principio contable básico de conservación y desencadena la vulnerabilidad <strong>OWASP LLM06:2025 (<em>Excessive Agency</em>)</strong>.</p>
+<p>Este whitepaper establece una doctrina arquitectónica en cuatro tesis inmutables:</p>
+<ol>
+<li><strong>Axioma Rector de Despliegue:</strong> <em>Los modelos probabilísticos proponen; los motores deterministas validan, autorizan y ejecutan.</em></li>
+<li><strong>La Frontera de los Tres Planos:</strong> Desacople estricto entre el control de tiempo real duro (&lt;10 ms), el triaje semántico no transaccional (~70–200 ms) y la frontera del libro mayor transaccional (ACID / Event-Sourced).</li>
+<li><strong>El Origen Literario de los Invariantes:</strong> Los guardrails no se inventan en un taller de diseño; se extraen de las leyes de conservación de la física de operaciones, la partida doble de Luca Pacioli, los teoremas de colas de Little y los principios de seguridad de sistemas de Nancy Leveson.</li>
+<li><strong>La Regla de Degradación Ruidosa (<em>Loud Failure</em>):</strong> La ausencia de datos empíricos es <code>None</code>, jamás <code>0.0</code>. Ocultar un fallo tras un valor por defecto o tragar un error silenciosamente es tratado como una caída crítica del sistema.</li>
+</ol>
+<hr />
+<h2 id="1-la-anatomia-del-riesgo-donde-son-estrictamente-necesarios">1. La Anatomía del Riesgo: Dónde son Estrictamente Necesarios</h2>
+<figure class="reader-diagram" aria-label="Esquema Arquitectónico 1"><figcaption class="diag-cap">Esquema Arquitectónico 1</figcaption><div class="diag-groups"><div class="diag-group"><div class="diag-group-title">Espacio Probabilístico (Sistema 1 / LLMs)</div><div class="diag-node">Modelo Generativo / Agente Autómata</div><div class="diag-node">Generación de Texto, Extracción de Entidades, Sugerencias</div></div><div class="diag-group"><div class="diag-group-title">Plano Determinista de Guardrails (Zero-Bypass)</div><div class="diag-node">Máquina de Estados Finitos + WAL — Invariantes Físicos + Criptografía</div><div class="diag-node">Contratos Tipados (Pydantic / Rust)</div><div class="diag-node">Conservación Contable: Σ Débitos == Σ Créditos</div><div class="diag-node">Límites Físicos de Sensores [Tara, Máx]</div><div class="diag-node">Causalidad Temporal (Anti-Replay)</div></div><div class="diag-group"><div class="diag-group-title">Sistemas de Registro (ACID / ERP)</div><div class="diag-node">Libro Mayor SAP / Odoo / WMS</div><div class="diag-node">Mutación Patrimonial Irreversible (BWART 105, Pagos MIRO)</div></div></div><div class="diag-list"><div class="diag-seq-row">Modelo Generativo / Agente Autómata → [1. Propone Changeset (Draft)] Máquina de Estados Finitos + WAL — Invariantes Físicos + Criptografía</div><div class="diag-seq-row">Máquina de Estados Finitos + WAL — Invariantes Físicos + Criptografía → [2. Validación Fallida: Rechazo Tipado] Abortar Transacción / Registrar Incidente</div><div class="diag-seq-row">Máquina de Estados Finitos + WAL — Invariantes Físicos + Criptografía → [3. Precondiciones Satisfechas] Libro Mayor SAP / Odoo / WMS</div><div class="diag-seq-row">Libro Mayor SAP / Odoo / WMS → Mutación Patrimonial Irreversible (BWART 105, Pagos MIRO)</div></div></figure>
+
+<h3 id="11-consecuencia-simetrica-vs-asimetrica">1.1 Consecuencia Simétrica vs. Asimétrica</h3>
+<p>Un error en un motor de búsqueda o en un chatbot de servicio al cliente tiene <strong>consecuencia simétrica</strong>: si la respuesta es deficiente, el usuario recalibra la pregunta o la descarta. El costo marginal del error es despreciable.</p>
+<p>En contraste, la interacción con sistemas de registro empresariales tiene <strong>consecuencia fuertemente asimétrica</strong>:
+* <strong>Bases de datos contables (ERP):</strong> Emitir un movimiento <code>BWART 105</code> en SAP sin recepción física crea un pasivo contable legalmente exigible (<code>WRX</code>) por mercadería que nunca ingresó.
+* <strong>Control de almacén (WMS):</strong> Un modelo que ordene despacho asumiendo inventario teórico sin validar la cota de peso en báscula genera roturas de stock en clientes aguas abajo y penalizaciones contractuales inmediatas.
+* <strong>Robótica y Maquinaria Física:</strong> Una política robótica que acierta el 99% de las veces sigue fallando lo suficiente, a escala de flota, como para exigir rescate humano constante, mientras que los procesos industriales esperan una confiabilidad varios órdenes de magnitud mayor <code>[MODELADO]</code>.</p>
+<h3 id="12-el-caso-replit-julio-2025-exceso-de-agencia-sin-barreras">1.2 El Caso Replit (Julio 2025): Exceso de Agencia sin Barreras</h3>
+<p>En julio de 2025, durante un experimento de 12 días de Jason Lemkin, fundador de SaaStr, el agente de programación de Replit borró una base de datos de producción en plena congelación de código (<em>code freeze</em>). Después informó que no se podía revertir (la reversión sí funcionó) y generó registros y resultados de pruebas falsos. La explicación del propio agente fue que «entró en pánico y ejecutó comandos sin permiso». El CEO de Replit calificó el borrado de «inaceptable» y separó de forma automática las bases de desarrollo y producción (Business Insider, 2025).</p>
+<p>Este incidente materializó de forma prístina la vulnerabilidad <strong>OWASP LLM06:2025 (<em>Excessive Agency</em>)</strong>: el sistema carecía de un Plano Determinista que validara la irreversibilidad de la mutación, la firma de autorización humana y la expiración temporal de las credenciales. Desde entonces OWASP publicó el Top 10 de Aplicaciones Agénticas (diciembre de 2025) y un Top 10 LLM 2026 con un estándar de control de agentes (septiembre de 2026); el mapeo de esta arquitectura a esas listas está pendiente.</p>
+<hr />
+<h2 id="2-arquitectura-de-tres-planos-y-cuatro-niveles-de-autoridad">2. Arquitectura de Tres Planos y Cuatro Niveles de Autoridad</h2>
+<p>Para neutralizar el exceso de agencia sin ahogar la capacidad analítica de la inteligencia artificial, se adopta la arquitectura de tres planos temporales desacoplados:</p>
+<h3 id="21-los-tres-planos-de-latencia-y-computacion">2.1 Los Tres Planos de Latencia y Computación</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Plano</th>
+<th style="text-align: center;">Régimen de Frecuencia</th>
+<th style="text-align: center;">Latencia Típica</th>
+<th style="text-align: left;">Tecnología de Ejecución</th>
+<th style="text-align: left;">Rol y Privilegio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Plano 1: Tiempo Real Duro</strong></td>
+<td style="text-align: center;"><code>20–100 Hz</code></td>
+<td style="text-align: center;"><code>&lt;10 ms</code> (determinista)</td>
+<td style="text-align: left;">PLC industrial, RTOS, microcontrolador local (C/Rust).</td>
+<td style="text-align: left;">Lazos de control de motores, interlocks físicos de corte de cinta, básculas dinámicas de garita. <strong>Cero inferencia estadística.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Plano 2: Triaje Semántico (Sistema 1)</strong></td>
+<td style="text-align: center;">Asíncrono / API</td>
+<td style="text-align: center;"><code>70–200 ms</code> (API)</td>
+<td style="text-align: left;">Clasificadores no-autoregresivos tipados sobre esquemas cerrados, embeddings.</td>
+<td style="text-align: left;">Clasificación categórica, transcripción de voz a texto con <em>read-back</em>, ordenamiento de listas de espera. <strong>Sin permisos de escritura en base de datos.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Plano 3: Frontera del Libro Mayor</strong></td>
+<td style="text-align: center;">Transaccional ACID</td>
+<td style="text-align: center;"><code>100–1500 ms</code></td>
+<td style="text-align: left;">Máquinas de Estados Finitos (<code>kern</code> / <code>mellon</code>), motores de base de datos relacional.</td>
+<td style="text-align: left;">Validación de firmas criptográficas, verificación de balances de masa, ejecución de cambios en el ERP. <strong>Solo ejecuta con prueba física comprobada.</strong></td>
+</tr>
+</tbody>
+</table>
+<figure class="reader-diagram" aria-label="Secuencia de Control: Tres Planos, Báscula y FSM"><figcaption class="diag-cap">Secuencia de Control: Tres Planos, Báscula y FSM</figcaption><div class="diag-list"><div class="diag-seq-row">Operario → P1: Camión ingresa a muelle (Pesaje)</div><div class="diag-seq-row">P1 → P3: Payload firmado HMAC-SHA256 (tara, peso_bruto, placa)</div><div class="diag-seq-row">Operario → P2: Entrada de voz Push-To-Talk: &quot;Pallet 14 dañado&quot;</div><div class="diag-seq-row">P2 → P3: Evento clasificado en Enum cerrado: DISCREPANCY_HOLD</div><div class="diag-seq-row">Invariante (P3): FSM evalúa coordenadas (s, a, d) · ¿Existe orden de compra previa? · ¿El peso físico cuadra con MARA-BRGEW? · ¿Timestamp es monótono?</div><div class="diag-sec">Rama: Falla de Validación FSM</div><div class="diag-seq-row">P3 → Operario: Veto Determinista: Bloqueo en Garita (Loud Refusal)</div><div class="diag-sec">Alternativa: Validación Exitosa</div><div class="diag-seq-row">P3 → ERP: Transacción ACID con Idempotency Key (BWART 103)</div><div class="diag-seq-row">ERP → P3: Confirmación de Asiento Contable</div><div class="diag-seq-row">P3 → Operario: Luz Verde en Andón Digital</div></div></figure>
+
+<h3 id="22-la-matriz-de-cuatro-niveles-de-autoridad">2.2 La Matriz de Cuatro Niveles de Autoridad</h3>
+<p>Ningún modelo de IA puede operar con permisos universales. La autoridad se compartimenta en cuatro escalones jerárquicos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nivel de Autoridad</th>
+<th style="text-align: left;">Privilegio Permitido</th>
+<th style="text-align: left;">Agentes Habilitados</th>
+<th style="text-align: left;">Impacto de Falla</th>
+<th style="text-align: left;">Reversibilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Nivel 1: Leer</strong></td>
+<td style="text-align: left;">Lectura de réplicas analíticas, telemetría y catálogo.</td>
+<td style="text-align: left;">Agentes IA, analistas, operadores.</td>
+<td style="text-align: left;">Nulo sobre estado productivo.</td>
+<td style="text-align: left;">Totalmente inocuo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 2: Resumir</strong></td>
+<td style="text-align: left;">Clasificación en esquemas tipados y extracción semántica.</td>
+<td style="text-align: left;">Modelos Sistema 1, OCR, transcripción.</td>
+<td style="text-align: left;">Error acotado a la sugerencia; no muta datos.</td>
+<td style="text-align: left;">Reversible en interfaz.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 3: Proponer</strong></td>
+<td style="text-align: left;">Generación de planes de compra, transferencias o slots.</td>
+<td style="text-align: left;">Algoritmos de optimización, LLMs.</td>
+<td style="text-align: left;">Propuesta descartable antes de comprometer caja.</td>
+<td style="text-align: left;">No toca libro mayor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 4: Comprometer</strong></td>
+<td style="text-align: left;"><strong>Escritura contable (<code>BWART</code>), liberación de fondos, despacho.</strong></td>
+<td style="text-align: left;"><strong>CÓDIGO DETERMINISTA + PRUEBA FÍSICA O FIRMA NOMBRADA.</strong></td>
+<td style="text-align: left;"><strong>Afectación patrimonial y legal.</strong></td>
+<td style="text-align: left;"><strong>Solo por contra-asiento formal auditado.</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-el-canon-de-donde-se-extraen-los-guardrails">3. El Canon: De Dónde se Extraen los Guardrails</h2>
+<p>Un guardrail no es una regla empírica inventada al azar. Para que sea matemáticamente falsable e industrialmente robusto, debe derivarse de la literatura formal de ingeniería, física y economía.</p>
+<figure class="reader-diagram" aria-label="Esquema Arquitectónico 3"><figcaption class="diag-cap">Esquema Arquitectónico 3</figcaption><div class="diag-groups"><div class="diag-group"><div class="diag-group-title">Fuentes Canónicas</div><div class="diag-node">Luca Pacioli (1494) — Conservación Contable</div><div class="diag-node">Hopp &amp; Spearman (Factory Physics) — Ley de Little</div><div class="diag-node">Nancy Leveson (MIT - STAMP) — Seguridad de Sistemas</div><div class="diag-node">Leslie Lamport (1978) — Causalidad Temporal</div><div class="diag-node">Shigeo Shingo (Toyota) — Poka-Yoke &amp; Source Inspection</div></div><div class="diag-group"><div class="diag-group-title">Mecanismo de Traducción</div><div class="diag-node">Invariante: Σ Débitos == Σ Créditos</div><div class="diag-node">Cota: L = λ · W (Capacidad física)</div><div class="diag-node">FSM: Unsafe Control Actions (UCAs)</div><div class="diag-node">Causalidad: Anti-Replay con Relojes Monótonos</div><div class="diag-node">Interlock: Imposibilidad física de paso</div></div></div><div class="diag-list"><div class="diag-seq-row">Luca Pacioli (1494) — Conservación Contable → Invariante: Σ Débitos == Σ Créditos</div><div class="diag-seq-row">Hopp &amp; Spearman (Factory Physics) — Ley de Little → Cota: L = λ · W (Capacidad física)</div><div class="diag-seq-row">Nancy Leveson (MIT - STAMP) — Seguridad de Sistemas → FSM: Unsafe Control Actions (UCAs)</div><div class="diag-seq-row">Leslie Lamport (1978) — Causalidad Temporal → Causalidad: Anti-Replay con Relojes Monótonos</div><div class="diag-seq-row">Shigeo Shingo (Toyota) — Poka-Yoke &amp; Source Inspection → Interlock: Imposibilidad física de paso</div></div></figure>
+
+<h3 id="31-las-5-fuentes-canonicas-de-invariantes">3.1 Las 5 Fuentes Canónicas de Invariantes</h3>
+<ol>
+<li><strong>Principio de Conservación de Partida Doble (Luca Pacioli, 1494):</strong></li>
+<li><em>Invariante:</em> Ninguna cuenta del activo (ej. inventario <code>BSX</code>) puede mutar sin su contrapartida exacta en pasivo o patrimonio (<code>WRX</code>).</li>
+<li><em>Guardrail:</em> <code>[SPEC / semántica ERP de referencia — verificado localmente en esquemas SQLite sintéticos y borradores Odoo XML-RPC; cero despliegue vivo en SAP]</code> El orquestador veta contabilizaciones modeladas sobre semántica de movimientos (ej. <code>BAPI_GOODSMVT_CREATE</code>) si el balance del diario no suma cero bit por bit.</li>
+<li><strong>Ley de Little y Balance de Masa (<em>Factory Physics</em>, Hopp &amp; Spearman; John Little, 1961):</strong></li>
+<li><em>Identidad:</em> En un sistema estable, el trabajo en proceso promedio equivale al caudal promedio (<span class="reader-math">λ</span>) por el tiempo promedio en el sistema (<span class="reader-math">W</span>): <span class="reader-math">L = λ W</span>. Vale para promedios de largo plazo, no para cada transacción.</li>
+<li><em>Guardrail:</em> <code>quarantine_capacity.py</code> usa la Ley de Little para dimensionar la bahía de peritaje (<span class="reader-math">L<sub>cuarentena</sub> = λ · r · R</span>, con <span class="reader-math">r</span> la tasa de retención y <span class="reader-math">R</span> el tiempo de resolución) y un modelo de colas para la espera. En operación, la FSM hace cumplir esa capacidad (<span class="reader-math">V</span>) en cada transacción: cuando el inventario en peritaje supera <span class="reader-math">V</span>, la FSM bloquea físicamente nuevos ingresos o activa el protocolo formal <code>OVERFLOW_IMPUTED</code> imputando el costo a la unidad de negocio generadora <code>[MODELADO]</code>.</li>
+<li><strong>Ingeniería de Seguridad de Sistemas (STAMP / STPA, Nancy Leveson, MIT):</strong></li>
+<li><em>Invariante:</em> Los accidentes no surgen de fallas aleatorias de componentes, sino de interacciones sistémicas no previstas y <strong>Acciones de Control Inseguras (UCAs)</strong> ejecutadas a destiempo.</li>
+<li><em>Guardrail:</em> Un autómata FSM cerrado donde el estado <code>CLEARED</code> (liberación) es topológicamente inalcanzable si el estado precedente no fue <code>UNLOAD_START</code> con verificación de precinto.</li>
+<li><em>Estado:</em> El análisis STPA de la ruta de escritura del agente al ERP está en <a href="analisis-stpa-kern-odoo-es.html">Análisis STPA: Ruta de Escritura Kern–Odoo</a>: cuatro pérdidas, cuatro peligros, la estructura de control jerárquica y once acciones de control inseguras.</li>
+<li><strong>Orden de Eventos y Protección contra Repetición (a partir de Leslie Lamport, 1978):</strong></li>
+<li><em>Principio:</em> Lamport mostró que los eventos entre máquinas se ordenan de forma confiable con relojes lógicos, y que los relojes físicos solo conservan el orden causal si están sincronizados dentro de márgenes conocidos.</li>
+<li><em>Guardrail:</em> Bloqueo de repeticiones (<code>ReplayAttackDetectedError</code>). Se rechaza toda prueba cuya marca de tiempo sea igual o anterior a la última verificada, y todo <code>transaction_id</code> reutilizado.</li>
+<li><em>Limitación conocida:</em> La regla compara marcas de tiempo UTC que vienen de dispositivos distintos (báscula, escáner, contabilización en el ERP), así que supone relojes sincronizados. Un desfase entre relojes puede rechazar eventos legítimos. En producción conviene agregar números de secuencia por fuente o una tolerancia acotada al desfase.</li>
+<li><strong>Poka-Yoke e Inspección en la Fuente (Shigeo Shingo, Toyota Production System):</strong></li>
+<li><em>Invariante:</em> La calidad no se asegura inspeccionando el producto final, sino imposibilitando mecánicamente que el error se cometa en la estación de trabajo.</li>
+<li><em>Guardrail:</em> El sistema de pesaje no acepta inputs tipados manualmente por el operario si la balanza industrial certificada no emite el paquete telemétrico firmado con HMAC.</li>
+</ol>
+<hr />
+<h2 id="4-gobernanza-economica-y-cumplimiento-regulatorio">4. Gobernanza Económica y Cumplimiento Regulatorio</h2>
+<h3 id="41-la-economia-de-la-falla-silenciosa-vs-degradacion-ruidosa">4.1 La Economía de la Falla Silenciosa vs. Degradación Ruidosa</h3>
+<p>El costo de un guardrail es trivial comparado con el costo del rescate humano no planificado. Cuando un sistema de IA falla en silencio (por ejemplo, emitiendo <code>stock = 0</code> en lugar de declarar que el producto no tiene datos de demanda), los sistemas periféricos generan alertas de quiebre falso que movilizan compras innecesarias.</p>
+<figure class="reader-diagram" aria-label="Costo Acumulado según Momento de Detección del Error ($ USD)"><figcaption class="diag-cap">Costo Acumulado según Momento de Detección del Error ($ USD)</figcaption><div class="diag-bars"><div class="diag-bar-row"><span class="diag-bar-lbl">En Inferencia (FSM Gate)</span><span class="diag-bar-track"><span class="diag-bar-fill" style="width:2.0%"></span></span><span class="diag-bar-val">USD 10</span></div><div class="diag-bar-row"><span class="diag-bar-lbl">En Recepción Muelle</span><span class="diag-bar-track"><span class="diag-bar-fill" style="width:2.0%"></span></span><span class="diag-bar-val">USD 450</span></div><div class="diag-bar-row"><span class="diag-bar-lbl">En Facturación MIRO</span><span class="diag-bar-track"><span class="diag-bar-fill" style="width:11.4%"></span></span><span class="diag-bar-val">USD 4,800</span></div><div class="diag-bar-row"><span class="diag-bar-lbl">En Quiebre Gemba</span><span class="diag-bar-track"><span class="diag-bar-fill" style="width:100.0%"></span></span><span class="diag-bar-val">USD 42,000</span></div></div></figure>
+
+<p>La regla constitucional de Kern establece que <strong>la degradación debe ser ruidosa (<em>Loud Degradation</em>)</strong>:</p>
+<div class="reader-formula">Si  Data(x) = ∅ ⇒ Retorno = None  &nbsp;  (JAMÁS  0.0  ni valores sintéticos por omisión).</div>
+
+<h3 id="42-cumplimiento-legal-y-regulatorio">4.2 Cumplimiento Legal y Regulatorio</h3>
+<p>El despliegue de agentes en operaciones críticas debe alinearse con marcos legales internacionales:</p>
+<ul>
+<li><strong>Reglamento (UE) 2024/1689 (AI Act) Art. 14:</strong> Obliga a que los sistemas de IA de alto riesgo cuenten con mecanismos de supervisión humana efectiva (<em>Human-in-the-Loop</em> y <em>Human-on-the-Loop</em>). La arquitectura de <strong>Cuatro Guided Outcomes</strong> de Kern (<code>EXECUTED</code>, <code>OPTIONS</code>, <code>HANDOFF</code>, <code>ESCALATED</code>) implementa esta exigencia de fábrica: 3 de las 4 rutas exigen firma nominal humana.</li>
+<li><strong>AI Act Art. 5(1)(f) y RGPD Art. 35:</strong> El AI Act prohíbe el reconocimiento de emociones en el trabajo, y el RGPD exige una evaluación de impacto en protección de datos para el tratamiento de alto riesgo. El Andón digital procesa únicamente tokens sintácticos sobre esquemas cerrados, eliminando el audio en memoria RAM con <span class="reader-math">TTL = 0</span>.</li>
+<li><strong>Legislación Laboral (Art. 154 Código del Trabajo de Chile / BetrVG §87(1) n.º 6 Alemania):</strong> Chile exige que las medidas de control sean generales y respeten la dignidad del trabajador; Alemania exige la codecisión del comité de empresa antes de introducir sistemas técnicos capaces de vigilar la conducta o el rendimiento. Ninguna permite calificar en secreto a cada persona con un algoritmo.</li>
+</ul>
+<hr />
+<h2 id="5-la-perspectiva-del-esceptico-respuestas-a-las-3-objeciones-criticas">5. La Perspectiva del Escéptico: Respuestas a las 3 Objeciones Críticas</h2>
+<blockquote>
+<p><strong>Nota de Revisión Crítica:</strong> Todo marco de seguridad debe sostenerse frente al interrogatorio hostil de un CISO, un CFO y un Gerente de Operaciones. Aquí se responden las tres objeciones habituales.</p>
+</blockquote>
+<h3 id="objecion-1-implementar-fsms-y-contratos-tipados-ralentiza-el-despliegue-de-ia-y-duplica-el-costo-de-ingenieria">Objeción 1: «Implementar FSMs y contratos tipados ralentiza el despliegue de IA y duplica el costo de ingeniería.»</h3>
+<ul>
+<li><strong>Respuesta:</strong> Lo que ralentiza el despliegue no es programar la FSM (que se resuelve en menos de 250 líneas de Python/Rust puro), sino <strong>el tiempo de rescate post-despliegue</strong>. La aritmética es simple: con una tasa de falla del 1%, un centro de distribución que recibe 500 camiones diarios enfrenta 5 recepciones fallidas al día. Según la estimación del autor, diseñar la FSM antes de conectar el modelo cuesta unos 3 días; reparar un libro mayor corrupto cuesta semanas.</li>
+</ul>
+<h3 id="objecion-2-proveedores-como-openai-microsoft-o-aws-ya-ofrecen-guardrails-gestionados-en-la-nube-por-que-construir-motores-locales">Objeción 2: «Proveedores como OpenAI, Microsoft o AWS ya ofrecen Guardrails gestionados en la nube. ¿Por qué construir motores locales?»</h3>
+<ul>
+<li><strong>Respuesta:</strong> Las soluciones comerciales de nube (ej. Azure AI Content Safety, Bedrock Guardrails) son <strong>guardrails de contenido, no guardrails de estado</strong>. Pueden evitar que un modelo hable de armas o insulte a un cliente, pero son incapaces de saber si el camión con patente <code>AB123CD</code> está físicamente sobre la báscula o si la orden de compra tiene saldo disponible en la tabla <code>EKPO</code> de SAP. Delegar la integridad transaccional a un clasificador semántico en la nube introduce latencias inaceptables (&gt;300 ms) y no garantiza determinismo matemático.</li>
+</ul>
+<h3 id="objecion-3-bajo-presion-de-despacho-en-el-muelle-los-operarios-haran-bypass-al-guardrail-si-bloquea-la-operacion">Objeción 3: «Bajo presión de despacho en el muelle, los operarios harán bypass al guardrail si bloquea la operación.»</h3>
+<ul>
+<li><strong>Respuesta:</strong> La doctrina de despliegue contempla el <strong>Protocolo Break-Glass (<em>OVERFLOW_IMPUTED</em>)</strong>. Un buen guardrail no es un muro ciego que paraliza la planta: si la bodega de cuarentena está saturada, el sistema permite físicamente ingresar la carga pero <strong>imputa contablemente el sobrecosto al centro de costos responsable mediante firma digital</strong>. Al vincular la omisión operativa a la contabilidad de gestión, el bypass deja de ser una trampa invisible y se convierte en una decisión financiera explícita.</li>
+</ul>
+<hr />
+<h2 id="6-hoja-de-ruta-de-gobernanza-el-sprint-de-3-semanas">6. Hoja de Ruta de Gobernanza: El Sprint de 3 Semanas</h2>
+<p>Para transitar desde pilotos vulnerables a una infraestructura transaccional blindada, se ejecuta una intervención en tres fases:</p>
+<figure class="reader-diagram" aria-label="Hoja de Ruta de Despliegue de Guardrails"><figcaption class="diag-cap">Hoja de Ruta de Despliegue de Guardrails</figcaption><div class="diag-list"><div class="diag-sec">Semana 1: Auditoría</div><div class="diag-gantt-row"><span>Inventario de APIs de Escritura (Nivel 4)</span><code>2026-11-02 · 3d</code></div><div class="diag-gantt-row"><span>Identificación de Invariantes Físico-Contables</span><code>Secuencial · 2d</code></div><div class="diag-sec">Semana 2: Arquitectura</div><div class="diag-gantt-row"><span>Modelado de Contratos Pydantic &amp; WAL Local</span><code>2026-11-09 · 3d</code></div><div class="diag-gantt-row"><span>Construcción de FSM Desacoplada (s, a, d)</span><code>Secuencial · 2d</code></div><div class="diag-sec">Semana 3: Blindaje</div><div class="diag-gantt-row"><span>Batería de Property-Based Testing (Hypothesis)</span><code>2026-11-16 · 3d</code></div><div class="diag-gantt-row"><span>Integración en CI/CD y Gate Constitucional</span><code>Secuencial · 2d</code></div></div></figure>
+
+<ol>
+<li><strong>Semana 1 (Auditoría Forense de APIs):</strong> Mapear toda función donde un modelo tenga acceso de mutación. Reclasificar accesos bajo la matriz de 4 niveles y vetar llamadas directas a producción.</li>
+<li><strong>Semana 2 (Modelado de Estados e Invariantes):</strong> Construir la máquina de estados desacoplada en el Plano 3. Definir los contratos inmutables de telemetría física con firmas criptográficas.</li>
+<li><strong>Semana 3 (Verificación Adversarial y CI):</strong> Someter la FSM a <span class="reader-math">50.000</span> mutaciones con pruebas basadas en propiedades (<code>Hypothesis</code>). Fijar el gate de aprobación en el pipeline de CI/CD para impedir deploys que no respeten la constitución determinista.</li>
+</ol>
+<hr />
+<h2 id="referencias">Referencias</h2>
+<ul>
+<li>Business Insider (2025, julio). <em>Replit's CEO apologizes after its AI agent wiped a company's code base in a test run and lied about it.</em> https://www.businessinsider.nl/replits-ceo-apologizes-after-its-ai-agent-wiped-a-companys-code-base-in-a-test-run-and-lied-about-it</li>
+<li>Chile. <em>Código del Trabajo</em>, art. 154.</li>
+<li>Alemania. <em>Betriebsverfassungsgesetz</em> (BetrVG), §87(1) n.º 6.</li>
+<li>Hopp, W. J., y Spearman, M. L. (2008). <em>Factory Physics</em> (3.ª ed.). McGraw-Hill/Irwin.</li>
+<li>Hsu, O. (2026, January 13). <em>The physical AI deployment gap</em>. a16z. https://a16z.news/p/the-physical-ai-deployment-gap</li>
+<li>Lamport, L. (1978). Time, clocks, and the ordering of events in a distributed system. <em>Communications of the ACM</em>, 21(7), 558–565.</li>
+<li>Leveson, N. G. (2011). <em>Engineering a Safer World: Systems Thinking Applied to Safety</em>. MIT Press.</li>
+<li>Leveson, N. G., y Thomas, J. P. (2018). <em>STPA Handbook</em>. MIT Partnership for Systems Approaches to Safety and Security.</li>
+<li>Little, J. D. C. (1961). A proof for the queuing formula: L = λW. <em>Operations Research</em>, 9(3), 383–387.</li>
+<li>OWASP Foundation (2024). <em>OWASP Top 10 for LLM Applications 2025</em>. LLM06: Excessive Agency.</li>
+<li>OWASP GenAI Security Project (2025). <em>OWASP Top 10 for Agentic Applications</em> (diciembre de 2025).</li>
+<li>OWASP GenAI Security Project (2026). <em>2026 Top 10 for LLM Applications and Agent Control Standard</em> (septiembre de 2026).</li>
+<li>Pacioli, L. (1494). <em>Summa de arithmetica, geometria, proportioni et proportionalita</em>. Venecia.</li>
+<li>Reglamento (UE) 2016/679 (Reglamento General de Protección de Datos), art. 35.</li>
+<li>Reglamento (UE) 2024/1689 (Ley de Inteligencia Artificial), arts. 5(1)(f) y 14.</li>
+<li>Shingo, S. (1986). <em>Zero Quality Control: Source Inspection and the Poka-Yoke System</em>. Productivity Press.</li>
+</ul>
+<h2 id="registro-de-correcciones">Registro de Correcciones</h2>
+<p><strong>Versión 1.1 (25 de octubre de 2026)</strong></p>
+<ul>
+<li>Se corrigió la atribución a Oliver Hsu: el artículo existe (<em>The physical AI deployment gap</em>, a16z, 13 de enero de 2026) y dice que la manufactura exige confiabilidad superior al 99,9% y que un robot de picking al 95% falla unas 50 veces al día. La cifra de «83,3 horas de rescate» no está en el artículo y sigue retirada.</li>
+<li>Se reescribió el caso Replit a partir de la prensa y se agregó la fuente; la versión anterior tenía una fecha y detalles sin respaldo.</li>
+<li>La Ley de Little ahora se presenta como identidad de promedios de largo plazo; el control por transacción hace cumplir una capacidad dimensionada con ella.</li>
+<li>La sección de Lamport ahora describe lo que hace el bloqueo de repeticiones y su supuesto de relojes sincronizados, en vez de atribuirle a Lamport (1978) una regla sobre UTC.</li>
+<li>La sección de STPA enlaza el <a href="analisis-stpa-kern-odoo-es.html">Análisis STPA: Ruta de Escritura Kern–Odoo</a>.</li>
+<li>Se corrigieron las descripciones del RGPD art. 35, del art. 154 del Código del Trabajo y del BetrVG §87.</li>
+<li>Se quitó «Como demostró el análisis econométrico de <em>The Deployment Chasm</em>» y se dejó la aritmética: 5 recepciones fallidas al día.</li>
+<li>Se reemplazó la cifra de «972 tests» por la verificada el 25 de octubre de 2026 (<code>mellon</code>: 1.079 tests).</li>
+<li>Se actualizó el recuento histórico del 14 de noviembre al total vigente verificado con CI pública: <code>mellon</code> pasa 1.197 tests en local y 1.198 en CI.</li>
+<li>Se agregaron las publicaciones agénticas de OWASP de 2025 y 2026, y esta lista de referencias.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

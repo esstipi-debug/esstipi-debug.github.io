@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Claim-Provenance Graphs &amp; Deterministic YAML/RDF DAG Validators | Marcos Stipicich</title>
+  <meta name="description" content="Deterministic Pydantic v2 and NetworkX governance tools grounding 2,329 provenance nodes, 57/57 concepts, and R0-R6 DAG validation rules.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../portfolio.css">
+</head>
+<body class="reader-body">
+  <a class="skip" href="#reader-main">Skip to content</a>
+  <header class="site-header reader-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Marcos Stipicich</a>
+      <nav class="reader-nav" aria-label="Reader navigation">
+        <a class="btn btn-ghost reader-btn" href="../index.html#projects">Back to Systems</a>
+        <a class="btn btn-ghost reader-btn" href="../index.html#library">Technical Library</a>
+        
+        <a class="btn btn-ghost reader-btn" href="../index.html">Portfolio Home</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap reader-shell">
+    <aside class="reader-toc" aria-label="Contents">
+      <div class="reader-toc-box">
+        <p class="reader-toc-title">Contents</p>
+        <div class="toc">
+<ul>
+<li><a href="#1-corpus-claim-provenance-graph">1. Corpus Claim-Provenance Graph</a></li>
+<li><a href="#2-deterministic-yamlrdf-dag-validator-r0r6-context-slicer">2. Deterministic YAML/RDF DAG Validator (R0–R6) &amp; Context Slicer</a></li>
+<li><a href="#3-isolated-llm-context-slicer">3. Isolated LLM Context Slicer</a></li>
+</ul>
+</div>
+
+      </div>
+    </aside>
+    <main id="reader-main" class="reader-main">
+      <aside class="reader-banner" role="note">
+        <strong>Private Engineering Infrastructure:</strong> Combines the <code>2,329</code>-node claim-provenance graph (<code>3,464</code> edges, <code>57/57</code> concepts verified) with the <code>R0–R6</code> Pydantic v2 + NetworkX DAG validator (<code>9</code> tests passing covering invariants, slicing &amp; <code>6/6</code> defect checks; <code>18</code> total in repo). Internal tooling with <code>0</code> commercial SaaS clients.
+      </aside>
+      <article class="reader-article">
+        <h1>Claim-Provenance Graphs &amp; Deterministic YAML/RDF DAG Validators</h1>
+        <blockquote>
+<p><strong>Scope Notice:</strong> Internal engineering and governance infrastructure verifying specification fidelity and preventing citation drift across multi-agent drafting workflows. <strong>Private tooling (<code>0</code> SaaS customers).</strong></p>
+</blockquote>
+<h2 id="1-corpus-claim-provenance-graph">1. Corpus Claim-Provenance Graph</h2>
+<ul>
+<li><strong>Scale:</strong> <code>2,329</code> nodes, <code>3,464</code> typed edges, and <code>49</code> semantic relation types grounded across manuscripts, code modules, and primary citations.</li>
+<li><strong>Grounded Coverage:</strong> <code>57/57</code> canonical domain concepts tied directly to source artifacts (<code>1,749</code> main-treatise claims, <code>242</code> clinical-parallel claims, <code>58</code> sector-evidence rows, and <code>36/36</code> verified on-disk modules).</li>
+<li><strong>Automated Drift Detection:</strong> Deterministic build script audits epistemic grades (<code>[D]</code> / <code>[R]</code> / <code>[M]</code> / <code>[I]</code> / <code>[?]</code>), detects overstated confidence across public vs. internal surfaces, and raises open alerts when underlying code changes stale a linked anchor.</li>
+</ul>
+<h2 id="2-deterministic-yamlrdf-dag-validator-r0r6-context-slicer">2. Deterministic YAML/RDF DAG Validator (<code>R0–R6</code>) &amp; Context Slicer</h2>
+<p>Validated using strict extra-forbidding Pydantic v2 schemas (<code>StrictBaseModel</code>), NetworkX topological checks, and a <code>9</code>-test deterministic verification suite (<code>covering real-graph invariants, LLM context slicing, and 6-of-6 synthetic defect injection; 18 total tests across libro-4</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Structural &amp; Epistemic Guarantee Enforced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R0 · Referential Integrity</strong></td>
+<td>Unique node IDs across chapters, units, concepts, claims, evidence, and probes; strictly typed edge endpoints; exact migration-map parity.</td>
+</tr>
+<tr>
+<td><strong>R1 · Topological DAG Acyclicity</strong></td>
+<td>Zero forward concept dependencies across chapters/units (<code>order</code> &amp; <code>rank</code> checks) and zero circular chapter cycles via <code>nx.simple_cycles</code>.</td>
+</tr>
+<tr>
+<td><strong>R2 · Canonical Definitions</strong></td>
+<td>Every referenced concept carries one canonical <code>define_por_primera_vez</code> unit before downstream reliance.</td>
+</tr>
+<tr>
+<td><strong>R3 · Epistemic Floor</strong></td>
+<td>Blocks <code>[D]</code> claim laundering without primary full-text VoR/AAM verification; flags chapters exceeding <code>35%</code> ungrounded <code>[?]</code> sources unless paired with Level-0/1 probes.</td>
+</tr>
+<tr>
+<td><strong>R4 · Tension Resolution &amp; Safety</strong></td>
+<td>Ensures contested claims resolve downstream and hard-blocks any probe targeting excluded live-operation testing (<code>Rechazado_Piso_En_Vivo</code>).</td>
+</tr>
+<tr>
+<td><strong>R5 · Density &amp; Non-Redundancy</strong></td>
+<td>Enforces word budgets (<code>2,500–3,800</code>), citation ceilings (<code>&lt;= 4.00/100w</code>), pruning bounds (<code>&lt;= 10%</code>), and cross-chapter bibliography overlap (<code>&lt;= 0.35</code>).</td>
+</tr>
+<tr>
+<td><strong>R6 · Deprecated Cross-Ref Blocker</strong></td>
+<td>Strips legacy draft artifacts and blocks deprecated structural fossils before drafting (<code>READY_TO_DRAFT</code>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-isolated-llm-context-slicer">3. Isolated LLM Context Slicer</h2>
+<p><code>build_llm_context_slice(graph, unit_id)</code> extracts strictly minimal causal inputs for an LLM drafting agent—passing only prerequisite concepts defined upstream, resolved tensions, falsification criteria, and lexical guardrails—so writing subagents cannot read future chapters or hallucinate ungrounded citations.</p>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

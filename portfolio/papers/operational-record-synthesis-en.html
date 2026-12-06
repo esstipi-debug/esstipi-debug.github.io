@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Why corrupted operational records break multi-step AI coordination. | Marcos Stipicich</title>
+  <meta name="description" content="Self-contained five-page synthesis across 251,734 BPI-2019 POs, 95,824 Olist orders, and 5,141,142 ChileCompra rows, with code and failure modes.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../portfolio.css">
+</head>
+<body class="reader-body">
+  <a class="skip" href="#reader-main">Skip to content</a>
+  <header class="site-header reader-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Marcos Stipicich</a>
+      <nav class="reader-nav" aria-label="Reader navigation">
+        <a class="btn btn-ghost reader-btn" href="../index.html#projects">Back to Systems</a>
+        <a class="btn btn-ghost reader-btn" href="../index.html#library">Technical Library</a>
+        
+        <a class="btn btn-ghost reader-btn" href="../index.html">Portfolio Home</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap reader-shell">
+    <aside class="reader-toc" aria-label="Contents">
+      <div class="reader-toc-box">
+        <p class="reader-toc-title">Contents</p>
+        <div class="toc">
+<ul>
+<li><a href="#1-three-unfiltered-public-corpus-measurements">1. Three Unfiltered Public Corpus Measurements</a><ul>
+<li><a href="#a-4tu-bpi-challenge-2019-cumulative-snapshots-vs-recurring-service-schedules-251734-po-items-1595923-events">A. 4TU BPI Challenge 2019: Cumulative Snapshots vs. Recurring Service Schedules (251,734 PO items, 1,595,923 events)</a></li>
+<li><a href="#b-olist-marketplace-which-record-lies-pre-registered-audit-95824-orders-2708-claims">B. Olist Marketplace which-record-lies Pre-Registered Audit (95,824 orders, 2,708 claims)</a></li>
+<li><a href="#c-chilecompra-2025-full-procurement-header-ocds-scan-5141142-item-rows-37-ocds-files">C. ChileCompra 2025 Full Procurement Header &amp; OCDS Scan (5,141,142 item rows, 37 OCDS files)</a></li>
+</ul>
+</li>
+<li><a href="#2-why-multi-step-agents-fail-without-upstream-deterministic-gates">2. Why Multi-Step Agents Fail Without Upstream Deterministic Gates</a></li>
+<li><a href="#3-open-core-architecture-honest-scope-separation-impl-vs-spec">3. Open-Core Architecture &amp; Honest Scope Separation (IMPL vs. SPEC)</a></li>
+<li><a href="#4-falsifiable-research-benchmark-near-term-falsification-plan">4. Falsifiable Research Benchmark &amp; Near-Term Falsification Plan</a></li>
+<li><a href="#5-sources-reproducibility">5. Sources &amp; Reproducibility</a></li>
+</ul>
+</div>
+
+      </div>
+    </aside>
+    <main id="reader-main" class="reader-main">
+      <aside class="reader-banner" role="note">
+        <strong>Hiring Dossier (Pre-Revenue Empirical Synthesis):</strong> Reproducible audit across <code>251,734</code> BPI-2019 POs, <code>95,824</code> Olist orders, and <code>5,141,142</code> ChileCompra rows. Private engine passes <code>11,388</code> unit tests (<code>0</code> paying clients); public kit <a href="https://github.com/esstipi-debug/mellon" target="_blank" rel="noopener noreferrer">mellon</a> passes <code>1,197</code> local / <code>1,198</code> CI.
+      </aside>
+      <article class="reader-article">
+        <h1>Why corrupted operational records break multi-step AI coordination.</h1>
+        <p>I test one narrow hypothesis before trusting any operational AI agent: before touching model prompts or orchestration graphs, dirty real-world transaction tables silently break financial totals, conflict attribution, and multi-step coordination, while off-the-shelf diagnostic complexity only justifies itself when a deterministic SQL or Python baseline cannot clear the failure mode.</p>
+<p>This synthesis is self-contained. No closed manuscript is required to audit any claim, ratio, or guardrail described here. All software cited operates strictly pre-revenue (<code>0</code> clients in production, <code>0</code> enterprise ERP instances modified, all checks runnable offline on static CSV or SQLite extracts). Implemented code (<code>IMPL</code>) is explicitly separated from unimplemented specifications (<code>MS-SPEC</code> with <code>0</code> lines of code).</p>
+<h2 id="1-three-unfiltered-public-corpus-measurements">1. Three Unfiltered Public Corpus Measurements</h2>
+<p>Instead of extrapolating from toy CSVs or cherry-picked workflow demos, I audited three unfiltered public operational corpora end to end with deterministic Python and DuckDB scripts.</p>
+<h3 id="a-4tu-bpi-challenge-2019-cumulative-snapshots-vs-recurring-service-schedules-251734-po-items-1595923-events">A. 4TU BPI Challenge 2019: Cumulative Snapshots vs. Recurring Service Schedules (<code>251,734</code> PO items, <code>1,595,923</code> events)</h3>
+<p>Summing <code>Cumulative net worth</code> across <code>Record Goods Receipt</code> events on this European procure-to-pay event log inflates nominal goods-receipt value <strong><code>7.4163x</code></strong> (<code>7,392,672,417</code> euro vs <code>996,818,747</code> euro at PO creation, triggering <code>11,945</code> naive over-receipt flags). Wait: full-corpus decomposition reveals a critical confounding trap that invalidates simplistic sample analyses.</p>
+<table>
+<thead>
+<tr>
+<th>Stratum (<code>251,734</code> PO items total)</th>
+<th style="text-align: right;">Cases</th>
+<th style="text-align: right;">Share</th>
+<th style="text-align: right;">GR Events</th>
+<th style="text-align: right;">Service Entry Sheets</th>
+<th style="text-align: right;">PO Value at Create (euro)</th>
+<th style="text-align: right;">Naive GR Sum (euro)</th>
+<th style="text-align: right;">Inflation</th>
+<th style="text-align: right;">Naive Flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>physical_single_gr</code></td>
+<td style="text-align: right;">219,998</td>
+<td style="text-align: right;">87.39%</td>
+<td style="text-align: right;">219,998</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">666,655,502</td>
+<td style="text-align: right;">671,873,518</td>
+<td style="text-align: right;">1.0078x</td>
+<td style="text-align: right;">151</td>
+</tr>
+<tr>
+<td><code>physical_zero_gr</code></td>
+<td style="text-align: right;">17,020</td>
+<td style="text-align: right;">6.76%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">96,858,228</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00x</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>physical_multi_gr_repeated_snapshot</code></td>
+<td style="text-align: right;">8,860</td>
+<td style="text-align: right;">3.52%</td>
+<td style="text-align: right;">28,355</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">69,249,545</td>
+<td style="text-align: right;">311,913,988</td>
+<td style="text-align: right;">4.5042x</td>
+<td style="text-align: right;">7,501</td>
+</tr>
+<tr>
+<td><code>service_multi_2_11</code></td>
+<td style="text-align: right;">2,757</td>
+<td style="text-align: right;">1.10%</td>
+<td style="text-align: right;">14,285</td>
+<td style="text-align: right;">2,757</td>
+<td style="text-align: right;">22,304,441</td>
+<td style="text-align: right;">776,561,219</td>
+<td style="text-align: right;">34.8164x</td>
+<td style="text-align: right;">2,755</td>
+</tr>
+<tr>
+<td><code>service_single_gr</code></td>
+<td style="text-align: right;">1,803</td>
+<td style="text-align: right;">0.72%</td>
+<td style="text-align: right;">1,803</td>
+<td style="text-align: right;">1,803</td>
+<td style="text-align: right;">18,917,088</td>
+<td style="text-align: right;">66,698,111</td>
+<td style="text-align: right;">3.5258x</td>
+<td style="text-align: right;">485</td>
+</tr>
+<tr>
+<td><code>service_recurring_12plus</code></td>
+<td style="text-align: right;">1,043</td>
+<td style="text-align: right;">0.41%</td>
+<td style="text-align: right;">49,543</td>
+<td style="text-align: right;">1,043</td>
+<td style="text-align: right;">99,469,145</td>
+<td style="text-align: right;">5,563,272,093</td>
+<td style="text-align: right;">55.9296x</td>
+<td style="text-align: right;">1,035</td>
+</tr>
+<tr>
+<td><code>service_zero_gr</code></td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">0.09%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">23,049,517</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00x</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>physical_multi_gr_varying</code></td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">315,281</td>
+<td style="text-align: right;">2,353,488</td>
+<td style="text-align: right;">7.4647x</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td><strong>Unfiltered Total</strong></td>
+<td style="text-align: right;"><strong>251,734</strong></td>
+<td style="text-align: right;"><strong>100.00%</strong></td>
+<td style="text-align: right;"><strong>314,097</strong></td>
+<td style="text-align: right;"><strong>5,604</strong></td>
+<td style="text-align: right;"><strong>996,818,747</strong></td>
+<td style="text-align: right;"><strong>7,392,672,417</strong></td>
+<td style="text-align: right;"><strong>7.4163x</strong></td>
+<td style="text-align: right;"><strong>11,945</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two empirical consequences follow directly from scanning all <code>251,734</code> cases:</p>
+<ol>
+<li><strong><code>86.66%</code> of total naive inflation (<code>6,406,531,423</code> vs <code>163,740,191</code> euro, or <code>39.1262x</code>) concentrates inside <code>5,838</code> <code>Service</code> PO items (<code>2.32%</code> of cases)</strong> paired with <code>Record Service Entry Sheet</code>, including <code>1,043</code> recurring <code>12+</code> service call-offs where framework lines start near zero or nominal commitments and accumulate legitimately across service periods. Physical multi-GR items (<code>8,878</code> cases) still inflate <strong><code>4.5176x</code></strong> (<code>314,267,476</code> vs <code>69,564,826</code> euro), with <strong><code>99.80%</code></strong> (<code>8,860</code> of <code>8,878</code>) carrying identical repeated snapshots.</li>
+<li><strong>Sample enrichment bias disclosure:</strong> My small 200-case deterministic regression fixture (<code>bpi2019_sample.csv</code>) contains <code>75.0%</code> multi-GR cases (<code>36.44x</code> inflation), making it <strong><code>13.87x</code></strong> enriched relative to GR-bearing cases (<code>12,678</code> of <code>234,479</code>, or <code>5.41%</code>) and <strong><code>14.89x</code></strong> relative to all cases (<code>5.04%</code>). Any agent benchmark or operational estimate must cite the unfiltered <code>251,734</code>-case baseline rather than extrapolating from the unit-test sample.</li>
+</ol>
+<h3 id="b-olist-marketplace-which-record-lies-pre-registered-audit-95824-orders-2708-claims">B. Olist Marketplace <code>which-record-lies</code> Pre-Registered Audit (<code>95,824</code> orders, <code>2,708</code> claims)</h3>
+<p>I ran a pre-registered timeline triage (<code>PRE-N0-01</code>, <code>110</code> deterministic tests) across <code>95,824</code> delivered Olist orders with written reviews (<code>2,708</code> containing "not received" text):</p>
+<ul>
+<li><strong><code>1,542</code> claims (<code>56.94%</code>)</strong> representing <code>BRL 273,480.76</code> of <code>BRL 538,266.79</code> (<code>50.81%</code>) were written on or before the recorded delivery day: late-delivery timing mismatches, not missing-parcel disputes after delivery.</li>
+<li><strong><code>1,166</code> post-delivery conflicts</strong> remain (<code>73</code> concentrated at <code>8</code> of <code>413</code> assessed sellers exceeding a <code>99%</code> Poisson threshold; <code>1,093</code> spread at baseline rates).</li>
+<li><strong>Costly negative empirical signal (<code>PRE-N0-01 FAIL</code>):</strong> While blind hypothesis <code>H-N1</code> (late-sample accuracy) passed (<code>96</code> of <code>100</code>, lower <code>95%</code> Wilson bound <code>0.9016 &gt;= 0.80</code>), <strong><code>H-N2</code> (conflict sample) failed (<code>42</code> of <code>100</code>, lower <code>95%</code> Wilson bound <code>0.3280 &lt; 0.40</code>)</strong> because <code>48</code> of <code>100</code> post-delivery reviews described partial, wrong, or damaged deliveries rather than missing parcels. Blind Annex B predictions (<code>gestalt_b.py</code>) also scored <strong><code>0</code> of <code>4</code></strong> against owner baselines. Note on provenance: <code>labels.csv</code> was generated and cross-audited on <code>30</code> orders (<code>29</code> of <code>30</code>, <code>96.7%</code>, Cohen kappa <code>0.931</code>) by isolated blind models; <code>prereg.py</code> preserves frozen thresholds untouched while documenting Amendment <code>1</code> and exposing a deterministic <code>30</code>-order <code>owner_audit_draw</code> reserved for domain escalation.</li>
+</ul>
+<h3 id="c-chilecompra-2025-full-procurement-header-ocds-scan-5141142-item-rows-37-ocds-files">C. ChileCompra 2025 Full Procurement Header &amp; OCDS Scan (<code>5,141,142</code> item rows, <code>37</code> OCDS files)</h3>
+<p>Auditing all <code>12</code> monthly 2025 CSV archives (<code>5,141,142</code> item rows representing <code>1,856,017</code> unique purchase orders) plus <code>37</code> OCDS JSON snapshots surfaced schema and aggregation failures rarely tested in clean agent sandboxes:</p>
+<ul>
+<li><strong><code>605,852</code> multi-line POs (<code>32.64%</code>) repeat the order header total (<code>MontoTotalOC</code>) on every item row.</strong> Summing <code>MontoTotalOC</code> ungrouped inflates Peso POs <strong><code>2.2368x</code></strong> (<code>38,337,653,557,609</code> vs <code>17,139,160,487,888</code> deduplicated across <code>1,835,195</code> POs) and USD POs <strong><code>2.5689x</code></strong> (<code>1,182,734,338</code> vs <code>460,401,890</code> across <code>8,805</code> POs), alongside CLF (<code>1.0588x</code>, <code>11,288</code> POs), euro-denominated (<code>1.1641x</code>, <code>52</code> POs), and UTM (<code>1.0015x</code>, <code>677</code> POs) distortion.</li>
+<li><strong><code>257</code> mixed-currency item rows</strong> across <code>170</code> distinct purchase orders, <strong><code>1,390</code> POs with header-vs-line net drift</strong>, <code>758,584</code> missing supplier districts, and <code>744,240</code> missing category tags (<code>0</code> malformed column counts or inverted timestamps across <code>5,141,142</code> rows).</li>
+<li><strong>OCDS physical blind spot (<code>37</code> files):</strong> <code>32</code> valid OCDS records contain <code>tender</code> (<code>32</code>), <code>awards</code> (<code>30</code>), and <code>contracts</code> (<code>2</code>), while <strong><code>0</code> carry <code>implementation</code>, physical goods receipts, or electronic dispatch headers</strong>, and <code>5</code> files returned API error payloads (<code>status</code>/<code>detail</code>). Open contracting schemas stop at contract award and leave physical receiving visibility untouched.</li>
+</ul>
+<h2 id="2-why-multi-step-agents-fail-without-upstream-deterministic-gates">2. Why Multi-Step Agents Fail Without Upstream Deterministic Gates</h2>
+<p>In multi-step procurement and logistics troubleshooting, language models fail systematically across four compounding seams even when each single tool call looks plausible:</p>
+<ol>
+<li><strong>Multi-currency and unit mixing:</strong> Aggregating across mixed-currency POs without per-currency partitioning silently produces meaningless sums (<code>0</code> valid cross-currency totals without FX timestamps).</li>
+<li><strong>Repeated header/snapshot summation:</strong> Models read a <code>Cumulative</code> or <code>MontoTotal</code> numeric column literally and double-count <code>2.24x</code> to <code>55.93x</code> when ungrouped by PO or item-category semantics (<code>Service</code> vs physical goods).</li>
+<li><strong>Zero and negative baseline imputation (<code>fail-open</code> math):</strong> Replacing null demand rates via permissive <code>NULLIF(..., 0)</code> defaults or passing negative demand baselines divides by zero or reports fictitious negative inventory-capital destruction instead of refusing computation (<code>NOT_EVALUABLE</code>).</li>
+<li><strong>Prompt injection and split-agent context loss:</strong> Untrusted item descriptions or free-text supplier remarks carry smuggled instructions; meanwhile, passing unverified intermediate numbers from an ingestion agent (<code>Agent A</code>) to a calculation agent (<code>Agent B</code>) and a reporting agent (<code>Agent C</code>) compounds <code>pass^k</code> failure (<code>p^k</code>) whenever silent schema errors pass downstream unchecked.</li>
+</ol>
+<h2 id="3-open-core-architecture-honest-scope-separation-impl-vs-spec">3. Open-Core Architecture &amp; Honest Scope Separation (<code>IMPL</code> vs. <code>SPEC</code>)</h2>
+<p>Every mechanism described above is separated strictly between verified deterministic software (<code>IMPL</code>), isolated test fixtures, and unimplemented specifications (<code>SPEC</code>):</p>
+<ul>
+<li><strong>Inbound dock FSM &amp; SQLite synthetic assertion kit (<code>IMPL</code>, MIT licence):</strong> Enforces a <code>3</code>-axis receiving automaton (<code>12</code> of <code>64</code> reachable safe states), physical hold separation before accounting release, <code>900</code>-second signed <code>HMAC-SHA256</code> draft staging with rollback, and ANSI SQL assertions (<code>examples/sqlite_synthetic/audit_assertions_sap.sql</code>) verified solely against an in-memory synthetic SQLite database (<code>33</code> metamorphic tests including explicit zero/negative demand baseline fail-closed guards; never executed on any live enterprise database). Total suite passes <code>1,197</code> main tests locally on Python <code>3.13</code> (<code>2</code> skipped after adding the Assertion <code>3</code> guard; <code>1,198</code> passed and <code>1</code> skipped in public CI on Python <code>3.12</code>), <code>35</code> finite-state property tests, <code>25</code> hash-chained event-envelope tests, and <code>6</code> provenance invariant tests over <code>50,000</code> deterministic adversarial transitions.</li>
+<li><strong>Zero-dependency forensic intake and ablation kit (<a href="https://github.com/esstipi-debug/fieldproof"><code>fieldproof</code></a>, <code>v0.2.0</code>, <code>IMPL</code>, MIT licence, <code>17</code> passing tests):</strong> Pure Python stdlib CLI providing atomic SHA-256 <code>intake</code> / <code>verify-pack</code> (<code>|raw| = |clean| + |quarantine|</code> and exact per-currency conservation), <code>preflight</code> column-semantics detection, pre-commitment <code>seal</code> / <code>verify-seal</code>, blind <code>canary</code> fatigue injection, <code>audit-trace</code> prose-vs-tool-effect verification, and statistical <code>ablate</code> gating (<code>min-delta</code>) before shipping agent complexity.</li>
+<li><strong>Deterministic replenishment engine (<code>IMPL</code>, private repository):</strong> <code>11,388</code> passing unit tests staging draft purchase orders side by side with operator overrides (<code>0</code> production deployments).</li>
+<li><strong>Unimplemented autonomous specs (<code>MS-SPEC</code>, <code>0</code> lines of code):</strong> Floor mobile/Andon autonomy protocols remain written design notes with zero production deployment or client runtime.</li>
+<li><strong>Operational track record boundary:</strong> Thirteen years leading physical distribution, planning, and a <code>50,000</code>-SKU WMS cutover in Melbourne alongside roles across Chile, Argentina, and Australia (including a <code>USD 30M</code> cross-border P&amp;L), paired with <code>0</code> paying software customers (<code>PRE-REVENUE</code>), <code>0</code> prior enterprise software administration claims, and one 2024 unpaid ERP/WMS floor discovery engagement that ended before measured outcomes.</li>
+</ul>
+<h2 id="4-falsifiable-research-benchmark-near-term-falsification-plan">4. Falsifiable Research Benchmark &amp; Near-Term Falsification Plan</h2>
+<p>The open-source benchmark extends these three audited corpora into a <code>60</code>-task multi-step dirty-record evaluation across <code>&gt;= 2</code> frontier language models under a strict <code>pass^5</code> metric (all <code>5</code> independent trials per task must preserve per-currency numerical invariants, correct PO deduplication, service-vs-physical isolation, missing/null fail-closed behavior, and control-field rejection):</p>
+<ol>
+<li><strong>Ablation thesis:</strong> Compare single-agent zero-gate prompting, deterministic upstream Python/SQL gating (<code>fieldproof</code> + DuckDB), and <code>3</code>-agent handoff (<code>ingestion -&gt; math -&gt; prose</code>) on cost (<code>&lt; USD 100</code> pre-built Batch API matrix estimated at <code>USD 4.69</code> for <code>2,400</code> total requests across two models) and silent error amplification (<code>trial error amplification ratio</code>), with an explicit kill switch (<code>&gt; 95%</code> baseline <code>pass^5</code> without deterministic gating falsifies the defect-fragility hypothesis).</li>
+<li><strong>Trace integrity (<code>audit-trace</code>):</strong> Require <code>100%</code> structural reconciliation between claimed numbers in final narrative output and actual tool execution transcripts, catching upward deception and suppressed errors deterministically.</li>
+<li><strong>14-day public-only fallback:</strong> Any external mid-market CSV cross-validation is strictly bounded to read-only historical extracts (<code>1</code>-page SHA-256 cued-recall LOIs, zero shop-floor video); if fewer than <code>2</code> external partners sign within <code>14</code> days, publication and open-source benchmark delivery proceed strictly on audited public procurement and marketplace datasets.</li>
+</ol>
+<h2 id="5-sources-reproducibility">5. Sources &amp; Reproducibility</h2>
+<p>All deterministic audit counts, scripts, and test suites can be inspected and reproduced on commodity hardware without API credentials or closed enterprise access (<code>code</code> on <a href="https://github.com/esstipi-debug">GitHub</a>):</p>
+<ul>
+<li>Public timeline triage code and pre-registration log (<code>110</code> tests): <a href="https://github.com/esstipi-debug/esstipi-debug/tree/main/demos/which-record-lies">which-record-lies</a> on the Olist Brazilian E-Commerce Dataset (Kaggle, <code>CC BY-NC-SA 4.0</code>).</li>
+<li>Zero-dependency forensic intake and ablation CLI (<code>17</code> tests): <a href="https://github.com/esstipi-debug/fieldproof"><code>fieldproof</code></a> (<code>MIT</code> licence).</li>
+<li>Open <code>4TU BPI Challenge 2019</code> dataset (<code>4TU.ResearchData</code>) and <code>ChileCompra 2025</code> open procurement archives + OCDS API snapshots (audited across all <code>12</code> 2025 monthly releases and <code>37</code> OCDS samples).</li>
+</ul>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

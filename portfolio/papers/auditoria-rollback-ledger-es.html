@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Auditoría, Rollback en Borrador y Verificación a 90 Días | Marcos Stipicich</title>
+  <meta name="description" content="Cómo la cadena SHA-256 event-envelope/1, firmas Ed25519 y reversión en borradores Odoo acotan las escrituras en ERP.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../portfolio.css">
+</head>
+<body class="reader-body">
+  <a class="skip" href="#reader-main">Saltar al contenido</a>
+  <header class="site-header reader-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Marcos Stipicich</a>
+      <nav class="reader-nav" aria-label="Reader navigation">
+        <a class="btn btn-ghost reader-btn" href="../index.html#projects">Volver a Sistemas</a>
+        <a class="btn btn-ghost reader-btn" href="../index.html#library">Biblioteca Técnica</a>
+        <a class="btn btn-ghost reader-btn" href="audit-rollback-ledger-en.html">Read in English</a>
+        <a class="btn btn-ghost reader-btn" href="../index.html">Inicio Portafolio</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap reader-shell">
+    <aside class="reader-toc" aria-label="Contenido">
+      <div class="reader-toc-box">
+        <p class="reader-toc-title">Contenido</p>
+        <div class="toc">
+<ul>
+<li><a href="#1-ledger-publico-encadenado-event-envelope1">1. Ledger Público Encadenado event-envelope/1</a></li>
+<li><a href="#2-reversion-en-borrador-y-protecciones-de-escritura-kern">2. Reversión en Borrador y Protecciones de Escritura (kern)</a></li>
+<li><a href="#3-auditoria-de-deriva-a-90-dias">3. Auditoría de Deriva a 90 Días</a></li>
+<li><a href="#4-fuentes-verificables">4. Fuentes Verificables</a></li>
+</ul>
+</div>
+
+      </div>
+    </aside>
+    <main id="reader-main" class="reader-main">
+      <aside class="reader-banner" role="note">
+        <strong>Especificación Etapa 05 del Plano de Control:</strong> Cadena pública <code>event-envelope/1</code> (<code>25</code> tests MIT en verde) + reversión y leases Ed25519 120s en <code>kern</code> (<code>11,388</code> tests pasando, <code>0</code> clientes pagos).
+      </aside>
+      <article class="reader-article">
+        <h1>Auditoría, Rollback en Borrador y Verificación a 90 Días</h1>
+        <blockquote>
+<p><strong>Nota de Alcance:</strong> Etapa 05 del Plano de Control Determinista combinando sobres públicos encadenados por SHA-256 (<code>esstipi-debug/mellon</code>, MIT, <code>25</code> pruebas en verde) con reversión en borrador y firma Ed25519 (<code>kern</code>, <code>11,388</code> pruebas en verde <code>@ dca4e31</code>, <code>0</code> clientes pagos).</p>
+</blockquote>
+<h2 id="1-ledger-publico-encadenado-event-envelope1">1. Ledger Público Encadenado <code>event-envelope/1</code></h2>
+<p>Implementado en biblioteca estándar Python pura (<code>contracts/event-envelope/envelope.py</code>, verificado con <code>25</code> pruebas de contrato y casos inválidos):</p>
+<pre><code class="language-python">CONTRACT = &quot;event-envelope/1&quot;
+GENESIS = &quot;GENESIS&quot;
+KINDS = (&quot;record&quot;, &quot;alert&quot;, &quot;proposal&quot;, &quot;signature&quot;, &quot;execution&quot;, &quot;undo&quot;)
+SIGNED_KINDS = (&quot;signature&quot;, &quot;execution&quot;, &quot;undo&quot;)
+
+def _reject_floats(value: Any, path: str) -&gt; None:
+    if isinstance(value, float):
+        raise ValueError(f&quot;{path}: floating-point number {value!r}; use an integer or a decimal string&quot;)
+</code></pre>
+<ul>
+<li><strong>Segregación de Firma y Compensación:</strong> Toda mutación (<code>execution</code>) o compensación (<code>undo</code>) exige referencia explícita <code>signature_ref</code> ligada a aprobación nominal.</li>
+<li><strong>Cero Flotantes en Hashing:</strong> La serialización canónica rechaza <code>float</code> binarios para impedir deriva por redondeo antes de calcular SHA-256.</li>
+<li><strong>Cadena Verificable:</strong> Cada registro fija <code>prev_hash</code> (<code>GENESIS</code> en <code>seq=1</code>) y <code>hash</code> canónico auditables mediante <code>verify_stream()</code>.</li>
+</ul>
+<h2 id="2-reversion-en-borrador-y-protecciones-de-escritura-kern">2. Reversión en Borrador y Protecciones de Escritura (<code>kern</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Comportamiento Verificado en Suite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Staging Firmado Ed25519 / HMAC</strong></td>
+<td>Borradores expiran tras ventana de <code>120s</code> (<code>900s</code> en política previa) con bloqueo de repetición <code>NonceReplayDetected</code>.</td>
+</tr>
+<tr>
+<td><strong>CAS + Lease Fencing</strong></td>
+<td>Comparación e intercambio optimista más <em>lease</em> bloquean aprobaciones obsoletas antes del transporte Odoo XML-RPC.</td>
+</tr>
+<tr>
+<td><strong>Ruta <code>undo</code> Odoo en Borrador</strong></td>
+<td>Probado únicamente sobre instancias locales de Odoo en estado <code>draft</code> (<code>0</code> ERPs productivos externos); cada reversión emite un sobre <code>undo</code> firmado.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-auditoria-de-deriva-a-90-dias">3. Auditoría de Deriva a 90 Días</h2>
+<ol>
+<li><strong>Verificación de Cadena:</strong> Ejecutar <code>python contracts/event-envelope/envelope.py verify STREAM.jsonl</code> (<code>0</code> eslabones rotos).</li>
+<li><strong>Chequeo Anti Rubber-Stamp:</strong> Auditar tiempos de firma y rechazos <code>None</code> frente a intentos de aprobación automática sin inspección.</li>
+<li><strong>Recalibración en Terreno:</strong> Contrastar tasa de atajos, pedidos de urgencia y quiebres reales a los 90 días; retirar controles que empujen planillas paralelas.</li>
+</ol>
+<h2 id="4-fuentes-verificables">4. Fuentes Verificables</h2>
+<ul>
+<li>Contrato público y <code>25</code> pruebas: <a href="https://github.com/esstipi-debug/mellon/blob/master/contracts/event-envelope/envelope.py">contracts/event-envelope/envelope.py</a> (<code>MIT</code>).</li>
+<li>Síntesis empírica completa: <a href="operational-record-synthesis-en.html">Operational Record Synthesis</a>.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
