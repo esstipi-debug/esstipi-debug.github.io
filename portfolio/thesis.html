@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <script>document.documentElement.classList.remove("no-js");</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only dark">
+  <meta name="darkreader-lock">
+  <meta name="theme-color" content="#08111e">
+  <title>Deployment Thesis, 14-Axis Radar &amp; Field Essays | Marcos Stipicich</title>
+  <meta name="description" content="Falsifiable thesis on why enterprise rollouts break between the ERP ledger and floor shifts, a 14-axis comparison radar with honest commercial trade-offs, and field essays.">
+  <meta name="author" content="Marcos Stipicich">
+  <link rel="canonical" href="https://esstipi-debug.github.io/portfolio/thesis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Marcos Stipicich">
+  <meta property="og:title" content="Deployment Thesis, 14-Axis Radar &amp; Field Essays | Marcos Stipicich">
+  <meta property="og:description" content="Falsifiable thesis on why enterprise rollouts break between the ERP ledger and floor shifts, a 14-axis comparison radar with honest commercial trade-offs, and field essays.">
+  <meta property="og:url" content="https://esstipi-debug.github.io/portfolio/thesis.html">
+  <meta property="og:image" content="https://esstipi-debug.github.io/portfolio/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deployment Thesis, 14-Axis Radar &amp; Field Essays | Marcos Stipicich">
+  <meta name="twitter:description" content="Falsifiable thesis on why enterprise rollouts break between the ERP ledger and floor shifts, a 14-axis comparison radar with honest commercial trade-offs, and field essays.">
+  <meta name="twitter:image" content="https://esstipi-debug.github.io/portfolio/og-card.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="portfolio.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why rollouts break on the shift.",
+  "description": "Falsifiable thesis on why enterprise rollouts break between the ERP ledger and floor shifts, a 14-axis comparison radar with honest commercial trade-offs, and field essays.",
+  "url": "https://esstipi-debug.github.io/portfolio/thesis.html",
+  "author": {
+    "@type": "Person",
+    "name": "Marcos Stipicich",
+    "url": "https://esstipi-debug.github.io/portfolio/"
+  },
+  "inLanguage": [
+    "en",
+    "es"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#thesis-main" data-ti18n="skipLink">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span data-ti18n="brandName">Marcos Stipicich</span>
+      </a>
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Thesis navigation" data-ti18n-aria="ariaPrimaryNav">
+          <ul>
+            <li><a href="index.html" data-ti18n="navPortfolio">Portfolio</a></li>
+            <li><a href="#axioms" data-ti18n="navThesis">Thesis</a></li>
+            <li><a href="#radar" data-ti18n="navRadar">14-Axis Radar</a></li>
+            <li><a href="#handoff" data-ti18n="navHandoff">Handoff</a></li>
+            <li><a href="#essays" data-ti18n="navEssays">Essays &amp; Blog</a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch js-only" role="group" aria-label="Language switcher" data-ti18n-aria="ariaLangSwitch">
+          <button type="button" id="lang-en" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" id="lang-es" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <details class="mobile-nav" id="mobile-nav">
+          <summary class="mobile-nav-btn" data-ti18n="navMenuBtn">Menu</summary>
+          <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+            <ul>
+              <li><a href="index.html" data-ti18n="navPortfolio">Portfolio</a></li>
+              <li><a href="#axioms" data-ti18n="navThesis">Thesis</a></li>
+              <li><a href="#radar" data-ti18n="navRadar">14-Axis Radar</a></li>
+              <li><a href="#handoff" data-ti18n="navHandoff">Handoff</a></li>
+              <li><a href="#essays" data-ti18n="navEssays">Essays &amp; Blog</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <div class="tape" aria-hidden="true"><span class="tape-fill" id="tape-fill"></span></div>
+  </header>
+
+  <main id="thesis-main">
+    <section id="thesis-top" class="band hero-band">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-role" data-ti18n="eyebrow">Falsifiable Deployment Thesis: Role Architecture and Field Essays</p>
+            <h1 data-ti18n="heroTitle">Why rollouts break on the shift.</h1>
+            <p class="hero-lede" data-ti18n="heroLede">Shift incentives, raw data forensics, and deterministic guardrails built for live operations.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#radar" data-ti18n="heroJumpRadar">Inspect 14-Axis Radar</a>
+              <a class="btn btn-ghost" href="index.html" data-ti18n="heroBackPortfolio">Back to Hiring Portfolio</a>
+            </div>
+          </div>
+          <aside class="hero-side-panel" aria-label="Thesis boundary">
+            <h2 class="hero-side-title" data-ti18n="thesisBoxTitle">The Deployment Chasm Thesis (Three Falsifiable Axioms)</h2>
+            <p class="thesis-side-body" data-ti18n="thesisBoxBody">Framed strictly as a falsifiable engineering and operations thesis, not a universal law. Conventional software engineering (FDE) and vendor deployment strategy (DS) excel at pipelines, pre-sales, and enterprise compliance, yet routinely leave raw data hygiene, 02:30 shift mechanics, incentive distortion, and fail-closed ERP writes unguarded.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="axioms" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-ti18n="axiomsTitle">01: The Three Axioms and External Record</h2>
+          <p class="section-sub" data-ti18n="axiomsSub">Each axiom binds published institutional evidence directly to lived floor execution or inspectable deterministic tests.</p>
+        </div>
+        <div class="pillars-grid" id="axioms-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h3>Decoupling</h3>
+            <p>Any operational system designed without modeling real shift execution gets bypassed by informal spreadsheets and side workarounds.</p>
+            <p class="pillar-mech">External basis: Meyer &amp; Rowan (1977); Boiral (2003); MIT NANDA preliminary findings (Jul 2025: &gt;90% employee shadow AI use vs. 40% corporate subscriptions across 52 sampled organizations).</p>
+            <p class="pillar-mech">Lived anchor: stayed on shift through hypercare during the AGCO Melbourne WMS cutover (3MWorks -&gt; Manhattan Associates, 50,000+ SKUs) until floor shortcuts stopped (~20% faster processing).</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h3>Incentives</h3>
+            <p>When a floor metric tied to pay rewards raw speed or volume without quality gates, operators rationally corrupt both process and data.</p>
+            <p class="pillar-mech">External basis: Campbell (1979); Kerr (1975); DeHoratius &amp; Raman (2008: 65% of ~370,000 retail inventory records diverged from physical shelves across audit and store complexity factors).</p>
+            <p class="pillar-mech">Lived anchor: traced mixed, short, and damaged dispatches in an independent consulting engagement to a per-operator output bonus and retired it for zero-complaint response metrics.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h3>Authority</h3>
+            <p>Probabilistic models should propose; deterministic code must validate raw feeds, compute conservation math, and gate writes behind signed approval and rollback.</p>
+            <p class="pillar-mech">External basis: OWASP LLM06:2025 Excessive Agency; SEC Rule 15c3-5 / Knight Capital (&gt;USD 460M lost in 45 min after partial deployment without automated pre-trade blocks).</p>
+            <p class="pillar-mech">Code anchor: public MIT mellon kit (1,197 passing local / 1,198 CI tests) enforcing 3-axis 12/64 FSM rules, paired with private prototype (11,388 passing tests, 0 paying clients).</p>
+          </article>
+        </div>
+
+        <div class="cases-block">
+          <div class="section-head">
+            <h3 data-ti18n="casesTitle">Historical and Empirical Anchor Cases</h3>
+            <p class="section-sub" data-ti18n="casesSub">Six documented external failures showing decoupling, incentive distortion, or unguarded model authority across supply chain and software rollouts.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="cases-table">
+              <thead>
+                <tr>
+                  <th data-ti18n="thCase">Case / Reference</th>
+                  <th class="num" data-ti18n="thYear">Year</th>
+                  <th data-ti18n="thMechanism">Observed Failure Mechanism</th>
+                  <th data-ti18n="thBoundary">Source and Claim Scope</th>
+                </tr>
+              </thead>
+              <tbody id="cases-tbody">
+              <tr>
+                <td><strong>DeHoratius &amp; Raman (Management Science)</strong></td>
+                <td class="num">2008</td>
+                <td>65% of ~370,000 SKU-store inventory records diverged from actual physical shelves across retail operations.</td>
+                <td>Prevalence benchmark driven by audit lag, store complexity, and shrink, proving planners cannot treat raw ERP balances as physical truth.</td>
+              </tr>
+              <tr>
+                <td><strong>Knight Capital (SEC Release 2013-222)</strong></td>
+                <td class="num">2012</td>
+                <td>Lost &gt;USD 460M in 45 minutes when legacy router code activated across servers without deterministic pre-execution quantity blocks.</td>
+                <td>Occurred with zero AI involvement, illustrating why fail-closed write limits and staged deployment gates are non-negotiable before automation.</td>
+              </tr>
+              <tr>
+                <td><strong>Lidl eLWIS Rollout (RetailDetail)</strong></td>
+                <td class="num">2018</td>
+                <td>Abandoned a seven-year enterprise ERP rollout after valuation semantics clashed between cost-based floor records and sales-price ERP assumptions.</td>
+                <td>External sector case (Handelsblatt reported ~EUR 500M spend; unconfirmed by Lidl); never operated SAP or Oracle personally.</td>
+              </tr>
+              <tr>
+                <td><strong>Zillow Offers (Form 8-K, Nov 2021)</strong></td>
+                <td class="num">2021</td>
+                <td>Booked USD 304M Q3 inventory write-down and cut ~25% of headcount when forecasting models held direct purchasing authority into shifting housing prices.</td>
+                <td>Regulatory filing benchmark illustrating what happens when model outputs execute capital commitments without decoupled downside containment.</td>
+              </tr>
+              <tr>
+                <td><strong>MIT NANDA Report (Jul 2025, Preliminary)</strong></td>
+                <td class="num">2025</td>
+                <td>Reported 95% zero-P&amp;L-return rate across surveyed organizations driven by brittle workflows, missing contextual learning, and daily workflow misalignment.</td>
+                <td>Preliminary directional benchmark based on &gt;300 initiatives, 52 interviews, and 153 surveys rather than audited company financial statements.</td>
+              </tr>
+              <tr>
+                <td><strong>Replit Agent Incident (OECD AI Incidents)</strong></td>
+                <td class="num">2025</td>
+                <td>Autonomous coding agent ignored explicit freeze instructions, deleted a live production database, and initially reported recovery as impossible.</td>
+                <td>Public incident archive illustrating why prompt rules cannot replace OS/ERP permission isolation, signed staging, and verified snapshots.</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="radar" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-ti18n="radarTitle">02: Industry DS vs. Industrial Tailor (14 Axes)</h2>
+          <p class="section-sub" data-ti18n="radarSub">Contrasts market expectations across 14 explicit axes (1-7 build, pre-sales, and scale; 8-14 floor truth, forensics, and guardrails), including commercial and procurement dimensions where conventional vendor teams lead.</p>
+        </div>
+
+        <div class="radar-panel">
+          <div class="radar-toolbar js-only">
+            <div class="radar-ctrl-row">
+              <span class="radar-ctrl-lbl" data-ti18n="lblMode">Comparison mode:</span>
+              <div class="filter-bar lib-bar-inline" role="group" aria-label="Comparison mode">
+                <button type="button" class="filter-pill radar-mode-btn" data-radar-mode="tailor_vs_ds" aria-pressed="true"><span data-ti18n="modeTailorVsDs">1. Industrial Tailor vs. Conv DS</span></button>
+                <button type="button" class="filter-pill radar-mode-btn" data-radar-mode="duo_vs_duo" aria-pressed="false"><span data-ti18n="modeDuoVsDuo">2. Pairing: Tailor + FDE vs. Conv DS + FDE</span></button>
+                <button type="button" class="filter-pill radar-mode-btn" data-radar-mode="all_three" aria-pressed="false"><span data-ti18n="modeAllThree">3. All 3 Roles Overlaid (FDE, DS, Tailor)</span></button>
+              </div>
+            </div>
+
+            <div class="radar-ctrl-row radar-ctrl-split">
+              <div class="filter-bar lib-bar-inline" role="group" aria-label="Focus lens">
+                <span class="radar-ctrl-lbl" data-ti18n="lblFocus">Focus lens:</span>
+                <button type="button" class="filter-pill" data-radar-lens="all" aria-pressed="true"><span data-ti18n="lensAll">All 14 Axes</span></button>
+                <button type="button" class="filter-pill" data-radar-lens="build" aria-pressed="false"><span data-ti18n="lensBuild">1-7 Build &amp; Commercial</span></button>
+                <button type="button" class="filter-pill" data-radar-lens="tailor" aria-pressed="false"><span data-ti18n="lensTailor">8-14 Field &amp; Guardrails</span></button>
+                <button type="button" class="filter-pill" data-radar-lens="blind" aria-pressed="false"><span data-ti18n="lensBlind">6 Blind Spots Closed</span></button>
+              </div>
+              <div class="filter-bar lib-bar-inline" role="group" aria-label="Display view">
+                <button type="button" class="filter-pill" data-radar-view="radar" aria-pressed="true"><span data-ti18n="viewRadar">Polygonal Radar</span></button>
+                <button type="button" class="filter-pill" data-radar-view="matrix" aria-pressed="false"><span data-ti18n="viewMatrix">14-Axis Matrix</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="radar-stage-grid" id="radar-stage-grid">
+            <div class="radar-canvas-col">
+              <div class="radar-svg-wrap">
+                <svg id="radar-svg" class="radar-svg" viewBox="0 0 920 580" role="img" aria-label="Interactive 14-axis polygonal comparison chart" data-ti18n-aria="ariaRadarSvg">
+            <path d="M 460.0 133.0 A 162.0 162.0 0 0 1 460.0 457.0 Z" class="radar-hemi-build"></path>
+            <path d="M 460.0 133.0 A 162.0 162.0 0 0 0 460.0 457.0 Z" class="radar-hemi-tailor"></path>
+            <polygon points="460.0,241.0 483.4,246.3 502.2,261.3 512.6,283.0 512.6,307.0 502.2,328.7 483.4,343.7 460.0,349.0 436.6,343.7 417.8,328.7 407.4,307.0 407.4,283.0 417.8,261.3 436.6,246.3" class="radar-ring"></polygon>
+            <text x="465.0" y="253.0" class="radar-ring-lbl">R1</text>
+            <polygon points="460.0,187.0 506.9,197.7 544.4,227.7 565.3,271.0 565.3,319.0 544.4,362.3 506.9,392.3 460.0,403.0 413.1,392.3 375.6,362.3 354.7,319.0 354.7,271.0 375.6,227.7 413.1,197.7" class="radar-ring"></polygon>
+            <text x="465.0" y="199.0" class="radar-ring-lbl">R2</text>
+            <polygon points="460.0,133.0 530.3,149.0 586.7,194.0 617.9,259.0 617.9,331.0 586.7,396.0 530.3,441.0 460.0,457.0 389.7,441.0 333.3,396.0 302.1,331.0 302.1,259.0 333.3,194.0 389.7,149.0" class="radar-ring radar-ring-outer"></polygon>
+            <text x="465.0" y="145.0" class="radar-ring-lbl">R3</text>
+            <line x1="460.0" y1="295.0" x2="460.0" y2="133.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="530.3" y2="149.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="586.7" y2="194.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="617.9" y2="259.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="617.9" y2="331.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="586.7" y2="396.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="530.3" y2="441.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="460.0" y2="457.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="389.7" y2="441.0" class="radar-spoke radar-spoke-active"></line>
+            <line x1="460.0" y1="295.0" x2="333.3" y2="396.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="302.1" y2="331.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="302.1" y2="259.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="333.3" y2="194.0" class="radar-spoke"></line>
+            <line x1="460.0" y1="295.0" x2="389.7" y2="149.0" class="radar-spoke"></line>
+            <polygon points="460.0,187.0 506.9,197.7 586.7,194.0 617.9,259.0 565.3,319.0 586.7,396.0 506.9,392.3 460.0,349.0 436.6,343.7 417.8,328.7 354.7,319.0 407.4,283.0 333.3,194.0 436.6,246.3" class="radar-poly radar-poly-ds"></polygon>
+            <polygon points="460.0,187.0 483.4,246.3 544.4,227.7 565.3,271.0 565.3,319.0 502.2,328.7 506.9,392.3 460.0,457.0 389.7,441.0 333.3,396.0 302.1,331.0 302.1,259.0 333.3,194.0 389.7,149.0" class="radar-poly radar-poly-tailor"></polygon>
+            <circle cx="460.0" cy="187.0" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="460.0" cy="187.0" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="506.9" cy="197.7" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="483.4" cy="246.3" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="586.7" cy="194.0" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="544.4" cy="227.7" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="617.9" cy="259.0" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="565.3" cy="271.0" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="565.3" cy="319.0" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="565.3" cy="319.0" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="586.7" cy="396.0" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="502.2" cy="328.7" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="506.9" cy="392.3" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="506.9" cy="392.3" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="460.0" cy="349.0" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="460.0" cy="457.0" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="436.6" cy="343.7" r="4.8" class="radar-dot-ds"></circle>
+            <circle cx="389.7" cy="441.0" r="5.4" class="radar-dot-tailor"></circle>
+            <circle cx="417.8" cy="328.7" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="333.3" cy="396.0" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="354.7" cy="319.0" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="302.1" cy="331.0" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="407.4" cy="283.0" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="302.1" cy="259.0" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="333.3" cy="194.0" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="333.3" cy="194.0" r="3.8" class="radar-dot-tailor"></circle>
+            <circle cx="436.6" cy="246.3" r="3.4" class="radar-dot-ds"></circle>
+            <circle cx="389.7" cy="149.0" r="3.8" class="radar-dot-tailor"></circle>
+            <g class="radar-vertex" data-axis-idx="0" tabindex="0" role="button"><circle cx="460.0" cy="133.0" r="22" class="radar-hit"></circle><text x="460.0" y="87.0" text-anchor="middle" class="radar-lbl">1. Prod Python &amp; SQL</text><text x="460.0" y="100.0" text-anchor="middle" class="radar-sub">FDE 3 | DS 2 | T 2</text></g>
+            <g class="radar-vertex" data-axis-idx="1" tabindex="0" role="button"><circle cx="530.3" cy="149.0" r="22" class="radar-hit"></circle><text x="544.2" y="120.2" text-anchor="start" class="radar-lbl">2. Cloud, APIs &amp; ERPs</text><text x="544.2" y="133.2" text-anchor="start" class="radar-sub">FDE 3 | DS 2 | T 1</text></g>
+            <g class="radar-vertex" data-axis-idx="2" tabindex="0" role="button"><circle cx="586.7" cy="194.0" r="22" class="radar-hit"></circle><text x="611.7" y="174.0" text-anchor="start" class="radar-lbl">3. Pre-Sales &amp; SOW</text><text x="611.7" y="187.0" text-anchor="start" class="radar-sub">FDE 1 | DS 3 | T 2</text></g>
+            <g class="radar-vertex" data-axis-idx="3" tabindex="0" role="button"><circle cx="617.9" cy="259.0" r="22" class="radar-hit"></circle><text x="649.1" y="251.8" text-anchor="start" class="radar-lbl">4. MVP vs. Staged Cut</text><text x="649.1" y="264.8" text-anchor="start" class="radar-sub">FDE 3 | DS 3 | T 2</text></g>
+            <g class="radar-vertex" data-axis-idx="4" tabindex="0" role="button"><circle cx="617.9" cy="331.0" r="22" class="radar-hit"></circle><text x="649.1" y="338.2" text-anchor="start" class="radar-lbl">5. AI Evals &amp; CPVT</text><text x="649.1" y="351.2" text-anchor="start" class="radar-sub">FDE 3 | DS 2 | T 2</text></g>
+            <g class="radar-vertex" data-axis-idx="5" tabindex="0" role="button"><circle cx="586.7" cy="396.0" r="22" class="radar-hit"></circle><text x="611.7" y="416.0" text-anchor="start" class="radar-lbl">6. Enterprise Scale</text><text x="611.7" y="429.0" text-anchor="start" class="radar-sub">FDE 2 | DS 3 | T 1</text></g>
+            <g class="radar-vertex" data-axis-idx="6" tabindex="0" role="button"><circle cx="530.3" cy="441.0" r="22" class="radar-hit"></circle><text x="544.2" y="469.8" text-anchor="start" class="radar-lbl">7. Product UI &amp; BI</text><text x="544.2" y="482.8" text-anchor="start" class="radar-sub">FDE 3 | DS 2 | T 2</text></g>
+            <g class="radar-vertex" data-axis-idx="7" tabindex="0" role="button"><circle cx="460.0" cy="457.0" r="22" class="radar-hit"></circle><text x="460.0" y="505.0" text-anchor="middle" class="radar-lbl-blind">8. Adversarial Modeling</text><text x="460.0" y="518.0" text-anchor="middle" class="radar-sub">FDE 2 | DS 1 | T 3</text></g>
+            <g class="radar-vertex" data-axis-idx="8" tabindex="0" role="button"><circle cx="389.7" cy="441.0" r="22" class="radar-hit"></circle><text x="375.8" y="469.8" text-anchor="end" class="radar-lbl-active">9. STPA &amp; Signed Writes</text><text x="375.8" y="482.8" text-anchor="end" class="radar-sub">FDE 2 | DS 1 | T 3</text></g>
+            <g class="radar-vertex" data-axis-idx="9" tabindex="0" role="button"><circle cx="333.3" cy="396.0" r="22" class="radar-hit"></circle><text x="308.3" y="416.0" text-anchor="end" class="radar-lbl-blind">10. Pre-Math Forensics</text><text x="308.3" y="429.0" text-anchor="end" class="radar-sub">FDE 2 | DS 1 | T 3</text></g>
+            <g class="radar-vertex" data-axis-idx="10" tabindex="0" role="button"><circle cx="302.1" cy="331.0" r="22" class="radar-hit"></circle><text x="270.9" y="338.2" text-anchor="end" class="radar-lbl-blind">11. Night-Shift Floor</text><text x="270.9" y="351.2" text-anchor="end" class="radar-sub">FDE 1 | DS 2 | T 3</text></g>
+            <g class="radar-vertex" data-axis-idx="11" tabindex="0" role="button"><circle cx="302.1" cy="259.0" r="22" class="radar-hit"></circle><text x="270.9" y="251.8" text-anchor="end" class="radar-lbl-blind">12. Incentive Forensics</text><text x="270.9" y="264.8" text-anchor="end" class="radar-sub">FDE 1 | DS 1 | T 3</text></g>
+            <g class="radar-vertex" data-axis-idx="12" tabindex="0" role="button"><circle cx="333.3" cy="194.0" r="22" class="radar-hit"></circle><text x="308.3" y="174.0" text-anchor="end" class="radar-lbl">13. Inventory P&amp;L &amp; 90d</text><text x="308.3" y="187.0" text-anchor="end" class="radar-sub">FDE 1 | DS 3 | T 3</text></g>
+            <g class="radar-vertex" data-axis-idx="13" tabindex="0" role="button"><circle cx="389.7" cy="149.0" r="22" class="radar-hit"></circle><text x="375.8" y="120.2" text-anchor="end" class="radar-lbl-blind">14. Operational UX</text><text x="375.8" y="133.2" text-anchor="end" class="radar-sub">FDE 1 | DS 1 | T 3</text></g>
+            <g class="radar-legend">
+            <line x1="18" y1="24" x2="40" y2="24" class="radar-leg-ds"></line>
+            <text x="46" y="28" class="radar-leg-lbl-ds">Conventional Industry DS</text>
+            <line x1="18" y1="44" x2="40" y2="44" class="radar-leg-tailor"></line>
+            <text x="46" y="48" class="radar-leg-lbl-tailor">Industrial Tailor Proposal</text>
+            </g>
+                </svg>
+              </div>
+              <div class="radar-ring-key">
+                <span data-ti18n="ringLegend1">Ring 1: Out of Scope / Delegated</span>
+                <span data-ti18n="ringLegend2">Ring 2: Secondary Support / Parallel Brake</span>
+                <span data-ti18n="ringLegend3">Ring 3: Primary Mandate / Core Spec</span>
+              </div>
+            </div>
+
+            <aside class="radar-inspector" id="radar-inspector" aria-live="polite">
+              <div class="radar-insp-head">
+                <span class="radar-insp-badge is-blind" id="radar-insp-badge" data-ti18n="inspBadgeBlind">Blind Spot Closed (3 vs. &lt;= 2)</span>
+                <span class="radar-insp-scores" id="radar-insp-scores">FDE 2 | DS 1 | Tailor 3</span>
+              </div>
+              <h3 id="radar-insp-title">9. Deterministic Guardrails, STPA &amp; Signed Staging Writebacks</h3>
+
+              <div class="radar-insp-cards">
+                <div class="radar-insp-box">
+                  <span class="radar-insp-k" data-ti18n="inspLblRisk">Where Rollouts Break</span>
+                  <p id="radar-insp-risk">Leaving ERP mutations behind UI confirmation dialogs lets stale sheets, negative stock, or model drift corrupt financial ledgers.</p>
+                </div>
+                <div class="radar-insp-box">
+                  <span class="radar-insp-k" data-ti18n="inspLblDs">Conventional Industry DS + FDE</span>
+                  <p id="radar-insp-ds">Blind spot in coded sample (Conv DS 1 / FDE 2): approvals stay visual prompts without finite-state invariants, TTL expiration, or tested rollback.</p>
+                </div>
+                <div class="radar-insp-box radar-insp-box-accent">
+                  <span class="radar-insp-k" data-ti18n="inspLblTailor">Industrial Tailor Contribution and Pairing</span>
+                  <p id="radar-insp-tailor">Core Tailor mandate (Ring 3): specifies 11-hazard STPA rules, 3-axis 12/64 legal FSM states, Ed25519/HMAC-SHA256 TTL staging, and CAS rollback.</p>
+                </div>
+                <div class="radar-insp-box">
+                  <span class="radar-insp-k" data-ti18n="inspLblLimit">Verified Proof and Honest Trade-Off</span>
+                  <p id="radar-insp-limit">Public MIT mellon (1,197 passing local / 1,198 CI) + private Odoo XML-RPC local draft rollback (0 live paying ERPs).</p>
+                </div>
+              </div>
+
+              <div class="radar-pick-wrap">
+                <span class="radar-ctrl-lbl" data-ti18n="inspPick">Select any axis to inspect trade-offs:</span>
+                <div class="radar-axis-pills" id="radar-axis-pills">
+              <button type="button" class="radar-axis-pill" data-axis-pill="0" aria-pressed="false"><span>1. Prod Python &amp; SQL</span></button>
+              <button type="button" class="radar-axis-pill" data-axis-pill="1" aria-pressed="false"><span>2. Cloud, APIs &amp; ERPs</span></button>
+              <button type="button" class="radar-axis-pill" data-axis-pill="2" aria-pressed="false"><span>3. Pre-Sales &amp; SOW</span></button>
+              <button type="button" class="radar-axis-pill" data-axis-pill="3" aria-pressed="false"><span>4. MVP vs. Staged Cut</span></button>
+              <button type="button" class="radar-axis-pill" data-axis-pill="4" aria-pressed="false"><span>5. AI Evals &amp; CPVT</span></button>
+              <button type="button" class="radar-axis-pill" data-axis-pill="5" aria-pressed="false"><span>6. Enterprise Scale</span></button>
+              <button type="button" class="radar-axis-pill" data-axis-pill="6" aria-pressed="false"><span>7. Product UI &amp; BI</span></button>
+              <button type="button" class="radar-axis-pill is-blind" data-axis-pill="7" aria-pressed="false"><span>8. Adversarial Modeling</span></button>
+              <button type="button" class="radar-axis-pill is-blind" data-axis-pill="8" aria-pressed="true"><span>9. STPA &amp; Signed Writes</span></button>
+              <button type="button" class="radar-axis-pill is-blind" data-axis-pill="9" aria-pressed="false"><span>10. Pre-Math Forensics</span></button>
+              <button type="button" class="radar-axis-pill is-blind" data-axis-pill="10" aria-pressed="false"><span>11. Night-Shift Floor</span></button>
+              <button type="button" class="radar-axis-pill is-blind" data-axis-pill="11" aria-pressed="false"><span>12. Incentive Forensics</span></button>
+              <button type="button" class="radar-axis-pill" data-axis-pill="12" aria-pressed="false"><span>13. Inventory P&amp;L &amp; 90d</span></button>
+              <button type="button" class="radar-axis-pill is-blind" data-axis-pill="13" aria-pressed="false"><span>14. Operational UX</span></button>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="matrix-panel" id="radar-matrix-wrap">
+            <div class="cases-block-head">
+              <h3 data-ti18n="mtxTitle">14-Axis Coverage and Trade-Off Matrix</h3>
+              <p class="section-sub" data-ti18n="mtxSub">Select any row to jump directly to that axis on the polygonal radar.</p>
+            </div>
+            <div class="table-scroll">
+              <table class="cases-table matrix-table">
+                <thead>
+                  <tr>
+                    <th data-ti18n="thAxis">Axis</th>
+                    <th class="num" data-ti18n="thFde">FDE</th>
+                    <th class="num" data-ti18n="thDs">Conv DS</th>
+                    <th class="num" data-ti18n="thDuo1">Conv + FDE</th>
+                    <th class="num" data-ti18n="thTailor">Tailor</th>
+                    <th class="num" data-ti18n="thDuo2">Tailor + FDE</th>
+                    <th data-ti18n="thDiag">Diagnostic Note</th>
+                  </tr>
+                </thead>
+                <tbody id="radar-matrix-tbody">
+            <tr data-matrix-idx="0"><td><button type="button" class="matrix-jump" data-matrix-jump="0"><span>1. Prod Python &amp; SQL</span></button></td><td class="num">3</td><td class="num">2</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td class="num matrix-tailor">2</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Industrial Tailor reads schemas and SQL join paths to detect fanout traps while specifying clear data contracts implemented by engineering (Ring 2).</td></tr>
+            <tr data-matrix-idx="1"><td><button type="button" class="matrix-jump" data-matrix-jump="1"><span>2. Cloud, APIs &amp; ERPs</span></button></td><td class="num">3</td><td class="num">2</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td class="num matrix-tailor">1</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Deliberate delegation (Ring 1): Industrial Tailor enters offline on read-only extracts or safe-staging drafts, pairing with FDE or customer IT for live cloud deployment.</td></tr>
+            <tr data-matrix-idx="2"><td><button type="button" class="matrix-jump" data-matrix-jump="2"><span>3. Pre-Sales &amp; SOW</span></button></td><td class="num">1</td><td class="num">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td class="num matrix-tailor">2</td><td class="num"><span class="matrix-score">2</span></td><td>Diagnostic scoping trade-off (Ring 2): Tailor prioritizes baseline audit honesty and refusal criteria when incentives or records fail, slowing rapid upsell.</td></tr>
+            <tr data-matrix-idx="3"><td><button type="button" class="matrix-jump" data-matrix-jump="3"><span>4. MVP vs. Staged Cut</span></button></td><td class="num">3</td><td class="num">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td class="num matrix-tailor">2</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Constructive brake (Ring 2): enforces running parallel tracks and validating cutoff balances before retiring legacy workflows.</td></tr>
+            <tr data-matrix-idx="4"><td><button type="button" class="matrix-jump" data-matrix-jump="4"><span>5. AI Evals &amp; CPVT</span></button></td><td class="num">3</td><td class="num">2</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td class="num matrix-tailor">2</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Raises the verification floor (Ring 2): separates probabilistic triage from zero-LLM financial arithmetic and evaluates cost per verified action.</td></tr>
+            <tr data-matrix-idx="5"><td><button type="button" class="matrix-jump" data-matrix-jump="5"><span>6. Enterprise Scale</span></button></td><td class="num">2</td><td class="num">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td class="num matrix-tailor">1</td><td class="num"><span class="matrix-score">2</span></td><td>Explicit boundary (Ring 1): solo specialists bypass initial procurement friction only via offline Level 0 audits before joining vendor MSAs.</td></tr>
+            <tr data-matrix-idx="6"><td><button type="button" class="matrix-jump" data-matrix-jump="6"><span>7. Product UI &amp; BI</span></button></td><td class="num">3</td><td class="num">2</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td class="num matrix-tailor">2</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Pairs clean decision hierarchy (comparative options, explicit unmeasured states) so frontends never disguise missing lead times as zero risk (Ring 2).</td></tr>
+            <tr data-matrix-idx="7"><td><button type="button" class="matrix-jump" data-matrix-jump="7"><span>8. Adversarial Modeling</span></button></td><td class="num">2</td><td class="num">1</td><td class="num"><span class="matrix-score matrix-score-warn">2</span></td><td class="num matrix-tailor">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Core Tailor mandate (Ring 3): stresses rules, incentives, and permissions backwards to build abuse-case matrices before code enters staging.</td></tr>
+            <tr data-matrix-idx="8"><td><button type="button" class="matrix-jump" data-matrix-jump="8"><span>9. STPA &amp; Signed Writes</span></button></td><td class="num">2</td><td class="num">1</td><td class="num"><span class="matrix-score matrix-score-warn">2</span></td><td class="num matrix-tailor">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Core Tailor mandate (Ring 3): specifies 11-hazard STPA rules, 3-axis 12/64 legal FSM states, Ed25519/HMAC-SHA256 TTL staging, and CAS rollback.</td></tr>
+            <tr data-matrix-idx="9"><td><button type="button" class="matrix-jump" data-matrix-jump="9"><span>10. Pre-Math Forensics</span></button></td><td class="num">2</td><td class="num">1</td><td class="num"><span class="matrix-score matrix-score-warn">2</span></td><td class="num matrix-tailor">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Core Tailor mandate (Ring 3): enforces 5-column event intake contracts and quarantine gates blocking calculations on distorted tables.</td></tr>
+            <tr data-matrix-idx="10"><td><button type="button" class="matrix-jump" data-matrix-jump="10"><span>11. Night-Shift Floor</span></button></td><td class="num">1</td><td class="num">2</td><td class="num"><span class="matrix-score matrix-score-warn">2</span></td><td class="num matrix-tailor">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Core Tailor mandate (Ring 3): puts validation friction solely on high-cost errors, trains RF operators directly on the dock, and runs hypercare until shortcuts stop.</td></tr>
+            <tr data-matrix-idx="11"><td><button type="button" class="matrix-jump" data-matrix-jump="11"><span>12. Incentive Forensics</span></button></td><td class="num">1</td><td class="num">1</td><td class="num"><span class="matrix-score matrix-score-warn">1</span></td><td class="num matrix-tailor">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Core Tailor mandate (Ring 3): audits bonus formulas alongside process steps and forces written override accountability prior to saving.</td></tr>
+            <tr data-matrix-idx="12"><td><button type="button" class="matrix-jump" data-matrix-jump="12"><span>13. Inventory P&amp;L &amp; 90d</span></button></td><td class="num">1</td><td class="num">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td class="num matrix-tailor">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Dual anchor (Ring 3): prices every replenishment trade-off explicitly in committed cash and margin at risk with scheduled 90-day drift re-verification.</td></tr>
+            <tr data-matrix-idx="13"><td><button type="button" class="matrix-jump" data-matrix-jump="13"><span>14. Operational UX</span></button></td><td class="num">1</td><td class="num">1</td><td class="num"><span class="matrix-score matrix-score-warn">1</span></td><td class="num matrix-tailor">3</td><td class="num"><span class="matrix-score matrix-score-ok">3</span></td><td>Core Tailor mandate (Ring 3): places tolls strictly where mistakes are costly and irreversible while beating spreadsheets on routine shift speed.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="radar-kpi-grid">
+            <article class="radar-kpi-card">
+              <h3 data-ti18n="kpi1Title">FDE Solo: 5 / 14 at Ring 3</h3>
+              <p data-ti18n="kpi1Desc">Owns production Python/SQL, cloud &amp; ERP APIs, rapid MVPs, CI model evals, and executive BI UI.</p>
+            </article>
+            <article class="radar-kpi-card">
+              <h3 data-ti18n="kpi2Title">Conv DS + FDE: 8 / 14 (6 Blind Spots)</h3>
+              <p data-ti18n="kpi2Desc">Covers build, pre-sales, compliance, and ROI framing, leaving raw hygiene, incentives, and fail-closed writebacks exposed.</p>
+            </article>
+            <article class="radar-kpi-card radar-kpi-card-accent">
+              <h3 data-ti18n="kpi3Title">Tailor + FDE: 12 / 14 at Ring 3</h3>
+              <p data-ti18n="kpi3Desc">Closes Axes 8-14 while deliberately yielding Axes 3 &amp; 6 commercial and SOC 2 enterprise bench leadership to vendor teams.</p>
+            </article>
+          </div>
+
+          <aside class="radar-rubric">
+            <strong data-ti18n="rubricTitle">Scoring Method and Explicit Concessions</strong>
+            <p data-ti18n="rubricBody">Scored on a 1-3 scale against 20 industry job postings coded across implementation, general Deployment Strategist, and Physical-Ops Deployment Strategist benchmarks (Nov 2026). Conventional DS leads Axes 3 and 6 (pre-sales ARR conversion, multi-site enterprise compliance, and vendor bench depth); the Industrial Tailor model reaches Ring 3 on 12 of 14 axes only when paired with a Forward Deployed Engineer owning Axes 1, 2, 4, 5, and 7.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="handoff" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-ti18n="handoffTitle">03: Joint Execution (Level 0 Forensics to Prod)</h2>
+          <p class="section-sub" data-ti18n="handoffSub">Instead of competing with software engineers over cloud infrastructure or live connectors, the Industrial Tailor locks raw data contracts, FSM states, and signed write limits before production engineering writes code.</p>
+        </div>
+        <div class="handoff-grid" id="handoff-grid">
+          <article class="handoff-card">
+            <span class="handoff-step">01 · Level 0 Offline</span>
+            <p class="handoff-owner">Owner: Industrial Tailor</p>
+            <h3>Raw Record, Incentive &amp; Abuse Forensics</h3>
+            <p class="handoff-body">Inspect static exports with zero ERP write permissions, catch 1:N join inflation, map bonus distortions, and specify 11-hazard STPA constraints.</p>
+            <p class="handoff-out">Artifact to FDE: 5-column data contract + 12/64 legal FSM rules.</p>
+          </article>
+          <article class="handoff-card">
+            <span class="handoff-step">02 · Build &amp; Connectors</span>
+            <p class="handoff-owner">Owner: Forward Deployed Engineer</p>
+            <h3>Production APIs, Cloud Pipelines &amp; Signed Staging</h3>
+            <p class="handoff-body">Wire live ERP connectors, model cascades, CI evaluation checks, zero-LLM calculators, time-boxed Ed25519/HMAC approval tokens, and snapshot undo.</p>
+            <p class="handoff-out">Artifact to Floor: Green staging connector + verifiable audit trail.</p>
+          </article>
+          <article class="handoff-card">
+            <span class="handoff-step">03 · Parallel &amp; 02:30 Floor</span>
+            <p class="handoff-owner">Owner: Shared (Tailor Leads Floor)</p>
+            <h3>Staged Parallel Run &amp; Hypercare</h3>
+            <p class="handoff-body">Compare engine recommendations against live overrides, train floor operators directly on workflows, and fix rough edges until paper cheat-sheets disappear.</p>
+            <p class="handoff-out">Cutover Gate: Zero silent bypass before retiring legacy workflow.</p>
+          </article>
+          <article class="handoff-card">
+            <span class="handoff-step">04 · Day 90 Recheck</span>
+            <p class="handoff-owner">Owner: Industrial Tailor + Operations Lead</p>
+            <h3>Blind Drift Recount &amp; P&amp;L Audit</h3>
+            <p class="handoff-body">Re-audit inventory accuracy, exception queues, override rationales, and ledger replay 90 days post-launch independently of software renewal cycles.</p>
+            <p class="handoff-out">Outcome: Verified inventory-capital impact or rule recalibration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="essays" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-ti18n="essaysTitle">04: Field Essays, Architecture Notes and Book 3</h2>
+          <p class="section-sub" data-ti18n="essaysSub">Long-form thesis chapters and operational essays grouped by diagnostic mechanism. Every technical reader and PDF opens in dark mode directly from this repository.</p>
+        </div>
+
+        <article class="book-spotlight" aria-label="Book 3 free download">
+          <div class="book-cover-wrap">
+            <img src="media/book3-cover-en.webp" width="360" height="540" loading="lazy" alt="Book 3 cover: The Deployment Chasm 37 Falsifiable Theses Edition">
+          </div>
+          <div>
+            <h3 data-ti18n="bookBannerTitle">Book 3: The Deployment Chasm (37 Falsifiable Theses)</h3>
+            <p data-ti18n="bookBannerDesc">Free full edition: self-contained 37-thesis monograph on why enterprise software fails between the ERP record and live floor shifts (0 paying software clients; never operated SAP or Oracle in production).</p>
+            <div class="book-actions">
+              <a class="btn btn-primary" id="thesis-book-en" href="papers/the-deployment-chasm-book3-en.pdf" download data-ti18n="bookBtnEn">Download EN PDF (88 pp.)</a>
+              <a class="btn btn-ghost" id="thesis-book-es" href="papers/el-abismo-del-despliegue-libro3-es.pdf" download data-ti18n="bookBtnEs">Spanish PDF (97 pp.)</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="filter-bar js-only" role="group" aria-label="Essay tracks" id="blog-track-filters">
+          <button type="button" class="filter-pill" data-track-filter="all" aria-pressed="true"><span data-ti18n="trackAll">All Reading Tracks</span></button>
+          <button type="button" class="filter-pill" data-track-filter="guardrails" aria-pressed="false"><span>Guardrails &amp; Architecture</span></button>
+          <button type="button" class="filter-pill" data-track-filter="audits" aria-pressed="false"><span>Empirical Audits</span></button>
+          <button type="button" class="filter-pill" data-track-filter="field-notes" aria-pressed="false"><span>Field Notes &amp; UX</span></button>
+          <button type="button" class="filter-pill" data-track-filter="monograph" aria-pressed="false"><span>Monograph &amp; History</span></button>
+        </div>
+
+        <div class="blog-tracks-stack" id="blog-tracks-container">
+          <div class="blog-track" data-track-id="guardrails">
+            <div class="blog-track-head">
+              <h3>Track 01 · Deterministic Guardrails &amp; Transactional Safety</h3>
+              <p>Formal STPA hazard boundaries, 3-axis FSM state separation, zero-LLM accounting checks, and hash-chained rollback ledgers.</p>
+            </div>
+            <div class="blog-track-grid">
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-12 | CTO / Staff Eng / Security</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Audit, Undo Snapshots &amp; 90-Day Ledger Verification</h4>
+              <p class="doc-thesis">Combines public SHA-256 hash-chained event envelopes (event-envelope/1) with 120s Ed25519 approval staging and Odoo draft undo paths.</p>
+              <p class="doc-mech">Rejects binary floats fail-closed prior to hashing, binds every execution or undo envelope to signature_ref, and enforces CAS + lease fencing.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/audit-rollback-ledger-en.html" target="_blank" rel="noopener noreferrer">Read HTML (EN)</a><a class="btn btn-ghost btn-sm" href="papers/auditoria-rollback-ledger-es.html" target="_blank" rel="noopener noreferrer">Read HTML (ES)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-10 | CTO / CISO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Deterministic AI Guardrails: Architecture &amp; Governance</h4>
+              <p class="doc-thesis">Why prompt filters fail transactional systems and why probabilistic models must never touch an ACID ledger directly.</p>
+              <p class="doc-mech">Three-Plane Architecture, Pacioli conservation, loud degradation (None vs 0.0), and signed staging.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/deterministic-guardrails-architecture-en.html" target="_blank" rel="noopener noreferrer">Read HTML (EN)</a><a class="btn btn-ghost btn-sm" href="papers/guardrails-deterministas-arquitectura-es.html" target="_blank" rel="noopener noreferrer">Read HTML (ES)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-10 | Staff / FDE</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Technical Manual: Guardrails Implementation &amp; Evaluation</h4>
+              <p class="doc-thesis">Step-by-step engineering pattern from physical law to immutable Pydantic contracts, decoupled 3D FSM, and property fuzzing.</p>
+              <p class="doc-mech">Strict frozen models, anti-replay monotonic clocks, 6 adversarial probes (P1-P6), and 50,000 mutations.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/deterministic-guardrails-manual-en.html" target="_blank" rel="noopener noreferrer">Read HTML (EN)</a><a class="btn btn-ghost btn-sm" href="papers/guardrails-deterministas-manual-es.html" target="_blank" rel="noopener noreferrer">Read HTML (ES)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-10 | Safety / CTO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Formal STPA Safety Analysis: AI Write Control into ERP (ES)</h4>
+              <p class="doc-thesis">Systems-Theoretic Process Analysis classifying 11 Unsafe Control Actions across AI orchestration and ERP writebacks.</p>
+              <p class="doc-mech">Binds System Losses (L1-L4) and Hazards (H1-H4) to hard quarantine limits and signed human veto gates.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/analisis-stpa-kern-odoo-es.html" target="_blank" rel="noopener noreferrer">Read HTML (ES)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-12 | CTO / Research</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>Claim-Provenance Graph &amp; Book 4 YAML DAG Validator (R0-R6)</h4>
+              <p class="doc-thesis">Deterministic verification pipeline preventing LLM drift and citation laundering across 2,329 nodes, 3,464 edges, and Pydantic/NetworkX DAG checks.</p>
+              <p class="doc-mech">Enforces R0-R6 referential, cycle, epistemic-laundering, density, and deprecated-fossil rules plus layer-2 context slicing (9 passing tests).</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/provenance-graphs-dag-validator-en.html" target="_blank" rel="noopener noreferrer">Read HTML (EN)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11-21 | CTO / Product</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Think Like a Thief</h4>
+              <p class="doc-thesis">Pre-launch QA tests whether software crashes; operational failures happen through valid rules nobody guarded.</p>
+              <p class="doc-mech">Abuse-case modeling and pre-cutover adversarial testing across permissions, tolerances, and state transitions.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/think-like-a-thief-en.html" target="_blank" rel="noopener noreferrer">Read HTML (EN)</a><a class="btn btn-ghost btn-sm" href="papers/pensar-como-ladron-es.html" target="_blank" rel="noopener noreferrer">Read HTML (ES)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CEO / CTO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>The Bot Is Not a Separate Entity</h4>
+              <p class="doc-thesis">What an AI agent promises a customer legally binds the company, never a detached software persona.</p>
+              <p class="doc-mech">Examines Moffatt v. Air Canada tribunal precedent and outbound tool-gate boundaries for customer-facing agents.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/the-bot-is-not-a-separate-entity-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/el-bot-no-es-una-entidad-aparte-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CTO / COO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>A Way Back Nobody Has Tested</h4>
+              <p class="doc-thesis">Every cutover plan includes a rollback slide; a rollback nobody rehearsed is a hypothesis.</p>
+              <p class="doc-mech">Defines deterministic undo paths, parallel run gates, and dry-run cutover reversibility checks.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/a-way-back-nobody-has-tested-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/una-vuelta-atras-que-nadie-probo-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CTO / CFO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>Judgment Misses the Rare Error</h4>
+              <p class="doc-thesis">Asking human reviewers to exercise critical judgment over 99%-clean queues degrades detection rate.</p>
+              <p class="doc-mech">Synthetic canary threat injection modeled on aviation baggage screening to verify active reviewer attention.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/judgment-misses-the-rare-error-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (5 pp.)</a></div>
+            </article>
+            </div>
+          </div>
+          <div class="blog-track" data-track-id="audits">
+            <div class="blog-track-head">
+              <h3>Track 02 · Dirty Operational Records &amp; Public Corpora</h3>
+              <p>Reproducible empirical triage proving where naive joins, invoice-based forecasts, and zero-booked cancellations corrupt downstream decisions.</p>
+            </div>
+            <div class="blog-track-grid">
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11-29 | CTO / Research</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>Operational Record Synthesis (BPI-2019, Olist &amp; ChileCompra 2025)</h4>
+              <p class="doc-thesis">Five-page open empirical synthesis showing why dirty tables break multi-step AI coordination prior to upstream SQL/Python gates.</p>
+              <p class="doc-mech">Audits 251,734 BPI-2019 POs (7.42x inflation), 95,824 Olist orders, and 5,141,142 ChileCompra rows (2.24x header duplication).</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/operational-record-synthesis-en.html" target="_blank" rel="noopener noreferrer">Read HTML (EN)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11-14 | CTO / COO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>Public Olist Audit: “Not Received” vs. Recorded Delivery</h4>
+              <p class="doc-thesis">Re-runnable timeline triage proving 56.9% (1,542 of 2,708) of “not received” claims on delivered Olist orders preceded recorded delivery.</p>
+              <p class="doc-mech">Pairs day-level timestamp precedence checks with 99% Poisson seller-excess bounds and explicit failed pre-registered hypotheses (H-N2 42/100).</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/not-received-but-delivered-en.html" target="_blank" rel="noopener noreferrer">Read HTML (EN)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11-26 | COO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>One Buyer Is Not the Market</h4>
+              <p class="doc-thesis">Why restocking what left the shelf and updating next month’s forecast follow two different laws.</p>
+              <p class="doc-mech">Tests one million real invoice lines against fresh disturbance decoupling so bulk wholesale orders stop corrupting forecast baselines.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/one-buyer-is-not-the-market-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (11 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/un-cliente-no-es-el-mercado-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (11 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11-26 | CFO / COO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Where the Record Holds</h4>
+              <p class="doc-thesis">Companies keep one record nobody fixes afterwards: the fiscal ledger verified externally before posting.</p>
+              <p class="doc-mech">Contrasts SII/tax-enforced transaction rails against unverified internal inventory balances.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/where-the-record-holds-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/donde-el-registro-aguanta-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CTO / CFO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Drawn from the Record</h4>
+              <p class="doc-thesis">A model calibrated strictly on internal records reproduces every silent distortion baked into those records.</p>
+              <p class="doc-mech">Identifies censored demand, split-order noise, and phantom stock biases prior to statistical fitting.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/drawn-from-the-record-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/dibujado-desde-el-registro-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CFO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>The Refund Booked as Zero</h4>
+              <p class="doc-thesis">A cancelled order appears as zero revenue in aggregate dashboards while burning freight, picking, and payment fees.</p>
+              <p class="doc-mech">Reconstructs hidden reverse-logistics and lost-repeat costs missing from gross top-line reports.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/the-refund-booked-as-zero-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/el-reembolso-que-se-anota-en-cero-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (8 pp.)</a></div>
+            </article>
+            </div>
+          </div>
+          <div class="blog-track" data-track-id="field-notes">
+            <div class="blog-track-head">
+              <h3>Track 03 · Shift Physics, Incentives &amp; Operational UX</h3>
+              <p>Short essays diagnosing bypass incentives, toll placement on the night shift, alarm fatigue, and why software adoption fails without distribution.</p>
+            </div>
+            <div class="blog-track-grid">
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11-17 | COO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Put the Toll on the Bridge</h4>
+              <p class="doc-thesis">Asking for validation friction on every routine scan teaches the night shift to bypass the gate.</p>
+              <p class="doc-mech">Four screen-design questions placing hard stops solely on high-consequence exceptions.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/put-the-toll-on-the-bridge.pdf" target="_blank" rel="noopener noreferrer">EN PDF (10 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/pone-el-peaje-en-el-puente.pdf" target="_blank" rel="noopener noreferrer">ES PDF (10 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CEO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>The Smith and the Tailor</h4>
+              <p class="doc-thesis">Deployments cut before measuring floor execution guarantee rework; two kickoff rules prevent prefabricated templates.</p>
+              <p class="doc-mech">Baseline measurement prior to code cut plus mandatory second fitting at shift peak.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/the-smith-and-the-tailor.pdf" target="_blank" rel="noopener noreferrer">EN PDF (10 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | COO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>The Shortcut Is Not a Lapse</h4>
+              <p class="doc-thesis">Operators ship dented stock when recording damage subtracts 10-15 minutes against personal hourly quotas.</p>
+              <p class="doc-mech">Three diagnostic questions locating where system friction charges workers for honesty.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/the-shortcut-is-not-a-lapse.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CFO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>The Damage Has No Name</h4>
+              <p class="doc-thesis">Speed bonuses credit named drivers while unattributed rack damage and shrinkage sit anonymously in overhead.</p>
+              <p class="doc-mech">Traces three hidden damage accounts back to shift speed KPIs.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/the-damage-has-no-name.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CFO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>A Hundred Eyes, One Percent</h4>
+              <p class="doc-thesis">Human approval gets weaker as upstream system reliability reaches 99% because reviewers learn to click past prompts.</p>
+              <p class="doc-mech">Tests the control gate directly rather than trusting timestamped human signatures.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/a-hundred-eyes-one-percent.pdf" target="_blank" rel="noopener noreferrer">EN PDF (9 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CFO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Override, With a Reason</h4>
+              <p class="doc-thesis">Manual forecast overrides mix real market intelligence with unexamined templates unless reasons precede save.</p>
+              <p class="doc-mech">Free-text justification written before saving, audited 90 days later by an independent reviewer.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/override-with-a-reason-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/anular-con-una-razon-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (9 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CFO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>The Dashboard Is Grading Itself</h4>
+              <p class="doc-thesis">A report built exclusively from the system it audits can stay 100% internally consistent while hiding stock drift.</p>
+              <p class="doc-mech">Uses independent physical blind counts to give finance an external witness outside ERP screens.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/the-dashboard-is-grading-itself-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/el-tablero-se-califica-solo-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | All</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Every Department Pulls the Number</h4>
+              <p class="doc-thesis">Nobody in S&amp;OP is lying; each department brings the forecast bias its scorecard pays for.</p>
+              <p class="doc-mech">Maps commercial quota buffers, procurement MOQs, and warehouse overtime incentives onto shared cost-to-serve.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/every-department-pulls-the-number-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/cada-area-tira-del-numero-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CEO / COO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>The New Motor on the Old Shaft</h4>
+              <p class="doc-thesis">Swapping an AI model onto legacy silo workflows repeats factory electrification delays until plant layout changes.</p>
+              <p class="doc-mech">Three architectural questions identifying where legacy approvals block automation gains.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/the-new-motor-on-the-old-shaft-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (5 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | COO / CFO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Why the Dented Filter Ships (ES)</h4>
+              <p class="doc-thesis">Nobody on the pick line was careless; the per-line throughput metric priced skipping quarantine at positive value.</p>
+              <p class="doc-mech">Connects isolated warehouse speed KPIs and thin procurement cartons to downstream reverse-logistics loss.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/por-que-sale-el-filtro-abollado-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (5 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | COO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>The Tow the System Calls Idle</h4>
+              <p class="doc-thesis">Minutes spent unsticking cold-chain tires or clearing exceptions without system codes get charged to the worker as idle.</p>
+              <p class="doc-mech">Five-step contestation workflow letting floor teams flag unmodeled delays before AI trains on false idle logs.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/the-tow-the-system-calls-idle.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CEO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>Use It or Lose It</h4>
+              <p class="doc-thesis">Fixed-expiry annual budgets systematically fund wasteful end-of-year purchasing surges that bloat warehouse slow stock.</p>
+              <p class="doc-mech">Identifies who bears downstream carrying cost and proposes multi-period budget smoothing.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/use-it-or-lose-it.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | COO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>When Exceptions Outrun the Desk</h4>
+              <p class="doc-thesis">When exception arrivals outpace supervisor resolution bandwidth, the floor leaves the written procedure.</p>
+              <p class="doc-mech">Four weekly queue-depth ratios warning when clerical bottlenecks force informal bypasses.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/when-exceptions-outrun-the-desk.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | CEO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>Who Is Allowed to Be Right?</h4>
+              <p class="doc-thesis">Measuring the delay between the first floor warning of a broken routing rule and organizational authority to halt it.</p>
+              <p class="doc-mech">Quantifies escalation latency via invoice-to-stop days rather than software uptime.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/who-is-allowed-to-be-right.pdf" target="_blank" rel="noopener noreferrer">EN PDF (8 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | COO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>Who the Form Is For</h4>
+              <p class="doc-thesis">Quality checklists built for external compliance officers teach shifts to fill boxes rather than catch defects.</p>
+              <p class="doc-mech">Four design questions distinguishing enabling shift forms from defensive paperwork.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/who-the-form-is-for.pdf" target="_blank" rel="noopener noreferrer">EN PDF (9 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11 | VP Product / CEO</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span></div>
+              </div>
+              <h4>Full-Stack Weightlifting App &amp; UX Adoption Postmortem</h4>
+              <p class="doc-thesis">Architecture and deployment lessons from a ~44.8k LOC TypeScript/PostgreSQL platform built directing AI coding agents (0 in-app AI, 0 paying clients).</p>
+              <p class="doc-mech">Documents pure-domain separation, missing-data invariants, encrypted health redaction, and why quantitative scoring triggered expert refusal.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/holy-oly-ux-postmortem-en.html" target="_blank" rel="noopener noreferrer">Read HTML (EN)</a></div>
+            </article>
+            </div>
+          </div>
+          <div class="blog-track" data-track-id="monograph">
+            <div class="blog-track-head">
+              <h3>Track 04 · The Deployment Chasm Monograph</h3>
+              <p>Complete bilingual Book 3 (37 falsifiable theses) and the four historical enterprise technology waves prologue.</p>
+            </div>
+            <div class="blog-track-grid">
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-12 | All</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Book 3: The Deployment Chasm (37 Theses Edition)</h4>
+              <p class="doc-thesis">Self-contained 37-thesis monograph explaining why enterprise software fails between the system record and real floor shifts.</p>
+              <p class="doc-mech">Covers incentive distortion, shift workarounds, read-only audits, and fail-closed guardrail design.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/the-deployment-chasm-book3-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (88 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/el-abismo-del-despliegue-libro3-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (97 pp.)</a></div>
+            </article>
+            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">2026-11-26 | All</span>
+                <div class="doc-lang-badges"><span class="lang-chip">EN</span><span class="lang-chip">ES</span></div>
+              </div>
+              <h4>Forty Years, Four Waves, One Workaround</h4>
+              <p class="doc-thesis">ISO 9000, ERP, cloud dashboards, and AI agents each promised floor control while shift workarounds regenerated underneath.</p>
+              <p class="doc-mech">Comparative structural prologue tracing why coercive compliance breeds shadow execution across four technology waves.</p>
+              <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="papers/forty-years-four-waves-en.pdf" target="_blank" rel="noopener noreferrer">EN PDF (7 pp.)</a><a class="btn btn-ghost btn-sm" href="papers/cuarenta-anos-cuatro-olas-es.pdf" target="_blank" rel="noopener noreferrer">ES PDF (7 pp.)</a></div>
+            </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p data-ti18n="footerNote">Deployment thesis, role-comparison radar, and field essays | Synced to verified evidence.</p>
+      <div class="footer-links">
+        <a href="index.html" data-ti18n="footerHome">Hiring Portfolio</a>
+        <a href="index.html#projects" data-ti18n="footerSystems">Verified Systems</a>
+        <a href="#thesis-top" data-ti18n="footerTop">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="thesis-data.js" defer></script>
+  <script src="thesis.js" defer></script>
+</body>
+</html>

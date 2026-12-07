@@ -14,6 +14,10 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 PORTFOLIO_DIR = REPO_ROOT / "portfolio"
 DATA_JSON = PORTFOLIO_DIR / "data.json"
 INDEX_HTML = PORTFOLIO_DIR / "index.html"
+THESIS_DATA_JSON = PORTFOLIO_DIR / "thesis_data.json"
+THESIS_HTML = PORTFOLIO_DIR / "thesis.html"
+THESIS_DATA_JS = PORTFOLIO_DIR / "thesis-data.js"
+THESIS_JS = PORTFOLIO_DIR / "thesis.js"
 PORTFOLIO_CSS = PORTFOLIO_DIR / "portfolio.css"
 I18N_JS = PORTFOLIO_DIR / "i18n.js"
 APP_JS = PORTFOLIO_DIR / "app.js"
@@ -266,7 +270,7 @@ def test_static_no_js_prerender_and_media_assets() -> None:
 
 
 def test_isolation_zero_commercial_or_repo_leakage() -> None:
-    for path in (DATA_JSON, INDEX_HTML, I18N_JS, APP_JS):
+    for path in (DATA_JSON, INDEX_HTML, I18N_JS, APP_JS, THESIS_DATA_JSON, THESIS_HTML, THESIS_DATA_JS, THESIS_JS):
         txt = path.read_text(encoding="utf-8")
         m = COMMERCIAL_BANNED.search(txt)
         assert not m, f"Commercial/external leak in {path.name}: {m.group(0)}"
@@ -609,3 +613,127 @@ def test_all_copied_pdfs_clean_of_creds_and_internal_leaks() -> None:
                     assert mean_luma < 120, (
                         f"Light-theme page leak in {pdf.name} page {pno + 1}: luma={mean_luma:.1f}"
                     )
+
+
+def _load_thesis_js_bundle() -> dict:
+    script = (
+        "const fs=require('fs'), vm=require('vm');"
+        "const code=fs.readFileSync(process.argv[1],'utf8');"
+        "const sandbox={window:{}};"
+        "vm.runInNewContext(code, sandbox);"
+        "process.stdout.write(JSON.stringify(sandbox.window.THESIS_DATA));"
+    )
+    res = subprocess.run(
+        ["node", "-e", script, str(THESIS_DATA_JS)],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+    )
+    return json.loads(res.stdout)
+
+
+def test_thesis_route_radar_and_veracity() -> None:
+    for path in (THESIS_DATA_JSON, THESIS_HTML, THESIS_DATA_JS, THESIS_JS):
+        assert path.is_file() and path.stat().st_size > 0, f"Missing or empty thesis asset: {path}"
+
+    thesis_json = json.loads(THESIS_DATA_JSON.read_text(encoding="utf-8"))
+    portfolio_json = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+    bundle = _load_thesis_js_bundle()
+    expected_bundle = dict(thesis_json)
+    expected_bundle["library"] = portfolio_json["library"]
+    assert bundle == expected_bundle, "thesis-data.js out of sync with thesis_data.json + data.json"
+
+    html_txt = THESIS_HTML.read_text(encoding="utf-8")
+    assert '<html lang="en" class="no-js">' in html_txt
+    assert '<meta name="color-scheme" content="only dark">' in html_txt
+    assert '<meta name="darkreader-lock">' in html_txt
+    assert "prefers-color-scheme" not in html_txt
+    assert '<script src="thesis-data.js" defer></script>' in html_txt
+    assert '<script src="thesis.js" defer></script>' in html_txt
+
+    soup = BeautifulSoup(html_txt, "html.parser")
+    assert not soup.select("svg rect"), "SVG <rect> elements forbidden in thesis.html"
+    for sc in soup.select("script[src]"):
+        assert not sc["src"].startswith(("http://", "https://")), f"External CDN script in thesis.html: {sc['src']}"
+    for lk in soup.select('link[rel="stylesheet"]'):
+        assert not lk["href"].startswith(("http://", "https://")), f"External CDN CSS in thesis.html: {lk['href']}"
+
+    ld_tag = soup.find("script", attrs={"type": "application/ld+json"})
+    assert ld_tag and ld_tag.string
+    ld = json.loads(ld_tag.string)
+    assert ld["@type"] == "Article"
+    assert ld["author"]["name"] == "Marcos Stipicich"
+    assert 'href="thesis.html"' in INDEX_HTML.read_text(encoding="utf-8")
+    assert 'href="index.html"' in html_txt
+
+    # Structural & mathematical parity across EN/ES
+    ui_en, ui_es = thesis_json["ui"]["en"], thesis_json["ui"]["es"]
+    assert set(ui_en.keys()) == set(ui_es.keys())
+    assert len(thesis_json["axioms"]) == 3
+    for ax in thesis_json["axioms"]:
+        assert set(ax["en"].keys()) == set(ax["es"].keys()) == {"title", "claim", "external", "proof"}
+    assert len(thesis_json["cases"]) == 6
+    for c in thesis_json["cases"]:
+        assert set(c["en"].keys()) == set(c["es"].keys()) == {"name", "mechanism", "boundary"}
+
+    axes = thesis_json["radarAxes"]
+    assert len(axes) == 14
+    assert [a["num"] for a in axes] == list(range(1, 15))
+    for a in axes:
+        assert set(a["en"].keys()) == set(a["es"].keys()) == {"short", "title", "risk", "ds", "tailor", "limit"}
+        assert len(a["en"]["short"]) <= 24 and len(a["es"]["short"]) <= 25
+    assert sum(1 for a in axes if a["fde"] == 3) == 5
+    assert sum(1 for a in axes if max(a["fde"], a["ds"]) == 3) == 8
+    assert sum(1 for a in axes if max(a["fde"], a["tailor"]) == 3) == 12
+    assert sum(1 for a in axes if max(a["fde"], a["ds"]) <= 2 and a["tailor"] == 3) == 6
+    assert sum(1 for a in axes if a["ds"] == 3 and max(a["fde"], a["tailor"]) < 3) == 2
+
+    assert len(thesis_json["handoff"]) == 4
+    lib_ids = {d["id"] for d in portfolio_json["library"]}
+    covered_ids = [did for tr in thesis_json["blogTracks"] for did in tr["docIds"]]
+    assert set(covered_ids) == lib_ids, f"Blog tracks diverge from library: {lib_ids ^ set(covered_ids)}"
+
+    # Broken local links in thesis.html
+    for attr in re.findall(r'(?:href|src)="([^"]+)"', html_txt):
+        if attr.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        clean = attr.split("#", 1)[0].split("?", 1)[0]
+        target = (PORTFOLIO_DIR / clean).resolve()
+        assert target.exists(), f"Broken local link in thesis.html: {attr} -> {target}"
+
+    # Strict governance & internal codename scrub
+    vis_txt = _visible_html_text(html_txt)
+    all_strs = [vis_txt] + _collect_strings(thesis_json)
+    comb = "\n".join(all_strs)
+    for name, regex in (
+        ("CREDENCIALES", CREDENCIALES),
+        ("EDUCATION_MENTIONS", EDUCATION_MENTIONS),
+        ("CASOS_INTERNOS_68", CASOS_INTERNOS_68),
+        ("HACK_COLOQUIAL", HACK_COLOQUIAL),
+        ("VETOS_PROSA", VETOS_PROSA),
+        ("INTERNAL_TAGS", INTERNAL_TAGS),
+    ):
+        m = regex.search(comb)
+        assert not m, f"Hit {name} in thesis copy: {m.group(0)!r}"
+    for pat in SOBREDICHOS:
+        m = re.search(pat, comb, re.I)
+        assert not m, f"Hit SOBREDICHOS in thesis ({pat}): {m.group(0)!r}"
+    internal_codenames = re.compile(
+        r"\b(?:LAW_2|PR-1|T_LEON|T_SALTO_OPACO|T_DISPERSION|T_TESTIMONIO|LIMIT_VENDOR_AUTHORITY|DS-1|DS-2|FDE-1)\b|0/8 sin IA|0/8 blind",
+        re.I,
+    )
+    assert not internal_codenames.search(comb), f"Internal codename leak: {internal_codenames.search(comb).group(0)!r}"
+
+    for line in all_strs:
+        for m in re.finditer(r"\b(?:SAP|Oracle)\b", line):
+            clause = re.split(r"[.;|()]", line[: m.start()])[-1][-60:]
+            assert NEGACION.search(clause), f"SAP/Oracle without negation in thesis: {line}"
+    for num in ("11,388", "1,197", "1,187", "11388", "1197", "1187"):
+        for line in all_strs:
+            for m in re.finditer(rf"\b{re.escape(num)}\b", line):
+                tail = line[m.end() : m.end() + 45]
+                assert re.search(r"passing|pasan|verdes?\b|en verde", tail, re.I), (
+                    f"Test count {num} missing qualifier in thesis: {line}"
+                )
+

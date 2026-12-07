@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,9 @@ CV_DOSSIER_DIR = Path(r"C:\Users\Gamer\Documents\cv dossier")
 DATA_PATH = PORTFOLIO_DIR / "data.json"
 I18N_PATH = PORTFOLIO_DIR / "i18n.js"
 INDEX_PATH = PORTFOLIO_DIR / "index.html"
+THESIS_DATA_PATH = PORTFOLIO_DIR / "thesis_data.json"
+THESIS_JS_PATH = PORTFOLIO_DIR / "thesis-data.js"
+THESIS_HTML_PATH = PORTFOLIO_DIR / "thesis.html"
 PAPERS_DIR = PORTFOLIO_DIR / "papers"
 
 
@@ -909,6 +913,7 @@ def build_index_html(data: dict[str, Any]) -> str:
             <li><a href="#method" data-i18n="navMethod">{e("navMethod")}</a></li>
             <li><a href="#projects" data-i18n="navProjects">{e("navProjects")}</a></li>
             <li><a href="#library" data-i18n="navLibrary">{e("navLibrary")}</a></li>
+            <li><a href="thesis.html" data-i18n="navThesis">{e("navThesis")}</a></li>
             <li><a href="#contact" data-i18n="navContact">{e("navContact")}</a></li>
           </ul>
         </nav>
@@ -924,6 +929,7 @@ def build_index_html(data: dict[str, Any]) -> str:
               <li><a href="#method" data-i18n="navMethod">{e("navMethod")}</a></li>
               <li><a href="#projects" data-i18n="navProjects">{e("navProjects")}</a></li>
               <li><a href="#library" data-i18n="navLibrary">{e("navLibrary")}</a></li>
+              <li><a href="thesis.html" data-i18n="navThesis">{e("navThesis")}</a></li>
               <li><a href="#contact" data-i18n="navContact">{e("navContact")}</a></li>
             </ul>
           </nav>
@@ -1210,6 +1216,7 @@ def build_index_html(data: dict[str, Any]) -> str:
             <div class="book-actions">
               <a class="btn btn-primary" id="book-btn-en" href="papers/the-deployment-chasm-book3-en.pdf" download data-i18n="bookBtnEn">{e("bookBtnEn")}</a>
               <a class="btn btn-ghost" id="book-btn-es" href="papers/el-abismo-del-despliegue-libro3-es.pdf" download data-i18n="bookBtnEs">{e("bookBtnEs")}</a>
+              <a class="btn btn-ghost" href="thesis.html" data-i18n="bookBtnThesis">{e("bookBtnThesis")}</a>
             </div>
           </div>
         </article>
@@ -1316,6 +1323,7 @@ def build_index_html(data: dict[str, Any]) -> str:
     <div class="wrap footer-row">
       <p data-i18n="footerScope">{e("footerScope")}</p>
       <div class="footer-links">
+        <a href="thesis.html" data-i18n="footerThesis">{e("footerThesis")}</a>
         <a href="papers/operational-record-synthesis-en.html" target="_blank" rel="noopener noreferrer" data-i18n="footerSynth">{e("footerSynth")}</a>
         <a href="../narvi-demo-3d/index.html#theme=dark" target="_blank" rel="noopener noreferrer" data-i18n="footerDemo">{e("footerDemo")}</a>
         <a href="#top" data-i18n="footerTop">{e("footerTop")}</a>
@@ -1330,8 +1338,555 @@ def build_index_html(data: dict[str, Any]) -> str:
 """
 
 
+def render_static_radar_svg(thesis: dict[str, Any]) -> str:
+    """Render static 14-axis EN SVG radar chart (Industrial Tailor vs. Conv DS, zero <rect> tags)."""
+    axes = thesis["radarAxes"]
+    n = len(axes)
+    cx, cy, max_r, lbl_r = 460.0, 295.0, 162.0, 194.0
+
+    def pt(i: int, lvl: float) -> tuple[float, float]:
+        ang = (-math.pi / 2.0) + (i * 2.0 * math.pi) / n
+        r = (lvl / 3.0) * max_r
+        return cx + r * math.cos(ang), cy + r * math.sin(ang)
+
+    parts: list[str] = [
+        f'<path d="M {cx:.1f} {cy - max_r:.1f} A {max_r:.1f} {max_r:.1f} 0 0 1 {cx:.1f} {cy + max_r:.1f} Z" class="radar-hemi-build"></path>',
+        f'<path d="M {cx:.1f} {cy - max_r:.1f} A {max_r:.1f} {max_r:.1f} 0 0 0 {cx:.1f} {cy + max_r:.1f} Z" class="radar-hemi-tailor"></path>',
+    ]
+    for lvl in (1, 2, 3):
+        ring_pts = " ".join(f"{pt(i, lvl)[0]:.1f},{pt(i, lvl)[1]:.1f}" for i in range(n))
+        cls = "radar-ring radar-ring-outer" if lvl == 3 else "radar-ring"
+        parts.append(f'<polygon points="{ring_pts}" class="{cls}"></polygon>')
+        ry = cy - (lvl / 3.0) * max_r + 12.0
+        parts.append(f'<text x="{cx + 5:.1f}" y="{ry:.1f}" class="radar-ring-lbl">R{lvl}</text>')
+
+    default_idx = 8  # Axis 9: Guardrails & STPA
+    for i in range(n):
+        x2, y2 = pt(i, 3)
+        cls = "radar-spoke radar-spoke-active" if i == default_idx else "radar-spoke"
+        parts.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" class="{cls}"></line>')
+
+    # Series 1: Conventional DS (amber dashed); Series 2: Industrial Tailor (copper solid)
+    ds_pts = " ".join(f"{pt(i, ax['ds'])[0]:.1f},{pt(i, ax['ds'])[1]:.1f}" for i, ax in enumerate(axes))
+    tl_pts = " ".join(f"{pt(i, ax['tailor'])[0]:.1f},{pt(i, ax['tailor'])[1]:.1f}" for i, ax in enumerate(axes))
+    parts.append(f'<polygon points="{ds_pts}" class="radar-poly radar-poly-ds"></polygon>')
+    parts.append(f'<polygon points="{tl_pts}" class="radar-poly radar-poly-tailor"></polygon>')
+
+    for i, ax in enumerate(axes):
+        dx, dy = pt(i, ax["ds"])
+        tx, ty = pt(i, ax["tailor"])
+        parts.append(f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="{4.8 if i == default_idx else 3.4}" class="radar-dot-ds"></circle>')
+        parts.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{5.4 if i == default_idx else 3.8}" class="radar-dot-tailor"></circle>')
+
+    # Vertex labels & clickable targets
+    for i, ax in enumerate(axes):
+        ang = (-math.pi / 2.0) + (i * 2.0 * math.pi) / n
+        cos_a, sin_a = math.cos(ang), math.sin(ang)
+        lx = cx + lbl_r * cos_a
+        ly = cy + lbl_r * sin_a
+        if i == 0:
+            ly -= 14.0
+        elif i == 7:
+            ly += 16.0
+        anchor = "middle" if abs(cos_a) < 0.16 else ("start" if cos_a > 0 else "end")
+        blind = max(ax["fde"], ax["ds"]) <= 2 and ax["tailor"] == 3
+        lbl_cls = "radar-lbl-active" if i == default_idx else ("radar-lbl-blind" if blind else "radar-lbl")
+        parts.append(
+            f'<g class="radar-vertex" data-axis-idx="{i}" tabindex="0" role="button">'
+            f'<circle cx="{pt(i, 3)[0]:.1f}" cy="{pt(i, 3)[1]:.1f}" r="22" class="radar-hit"></circle>'
+            f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" class="{lbl_cls}">{html.escape(ax["en"]["short"])}</text>'
+            f'<text x="{lx:.1f}" y="{ly + 13:.1f}" text-anchor="{anchor}" class="radar-sub">FDE {ax["fde"]} | DS {ax["ds"]} | T {ax["tailor"]}</text>'
+            f'</g>'
+        )
+
+    parts.append('<g class="radar-legend">')
+    parts.append('<line x1="18" y1="24" x2="40" y2="24" class="radar-leg-ds"></line>')
+    parts.append('<text x="46" y="28" class="radar-leg-lbl-ds">Conventional Industry DS</text>')
+    parts.append('<line x1="18" y1="44" x2="40" y2="44" class="radar-leg-tailor"></line>')
+    parts.append('<text x="46" y="48" class="radar-leg-lbl-tailor">Industrial Tailor Proposal</text>')
+    parts.append('</g>')
+    return "\n            ".join(parts)
+
+
+def render_static_radar_pills(thesis: dict[str, Any]) -> str:
+    """Render static pill buttons for selecting each of the 14 radar axes."""
+    pills = []
+    for i, ax in enumerate(thesis["radarAxes"]):
+        pressed = "true" if i == 8 else "false"
+        blind = max(ax["fde"], ax["ds"]) <= 2 and ax["tailor"] == 3
+        cls = "radar-axis-pill is-blind" if blind else "radar-axis-pill"
+        pills.append(
+            f'<button type="button" class="{cls}" data-axis-pill="{i}" aria-pressed="{pressed}">'
+            f'<span>{html.escape(ax["en"]["short"])}</span></button>'
+        )
+    return "\n              ".join(pills)
+
+
+def render_static_radar_matrix(thesis: dict[str, Any]) -> str:
+    """Pre-render the 14-row Coverage Matrix HTML table for EN & No-JS accessibility."""
+    rows = []
+    for i, ax in enumerate(thesis["radarAxes"]):
+        duo1 = max(ax["fde"], ax["ds"])
+        duo2 = max(ax["fde"], ax["tailor"])
+        blind = duo1 <= 2 and ax["tailor"] == 3
+        badge_cls = "matrix-score matrix-score-warn" if blind else "matrix-score matrix-score-ok"
+        badge2_cls = "matrix-score matrix-score-ok" if duo2 == 3 else "matrix-score"
+        rows.append(
+            f'<tr data-matrix-idx="{i}">'
+            f'<td><button type="button" class="matrix-jump" data-matrix-jump="{i}"><span>{html.escape(ax["en"]["short"])}</span></button></td>'
+            f'<td class="num">{ax["fde"]}</td>'
+            f'<td class="num">{ax["ds"]}</td>'
+            f'<td class="num"><span class="{badge_cls}">{duo1}</span></td>'
+            f'<td class="num matrix-tailor">{ax["tailor"]}</td>'
+            f'<td class="num"><span class="{badge2_cls}">{duo2}</span></td>'
+            f'<td>{html.escape(ax["en"]["tailor"])}</td>'
+            f'</tr>'
+        )
+    return "\n            ".join(rows)
+
+
+def render_static_blog_tracks(thesis: dict[str, Any], portfolio: dict[str, Any]) -> str:
+    """Pre-render 4 categorized essay tracks linking all 33 existing PDFs & readers."""
+    by_id = {d["id"]: d for d in portfolio["library"]}
+    ui_en = thesis["ui"]["en"]
+    sections = []
+    for tr in thesis["blogTracks"]:
+        cards = []
+        for did in tr["docIds"]:
+            doc = by_id.get(did)
+            if not doc:
+                continue
+            d = doc["en"]
+            btns = []
+            for lg in ("en", "es"):
+                fobj = doc["files"].get(lg)
+                if not fobj:
+                    continue
+                if fobj["kind"] == "html":
+                    lbl = f"{ui_en['libReadHtml']} ({lg.upper()})"
+                else:
+                    lbl = f"{lg.upper()} {ui_en['libDownloadPdf']} ({fobj['pages']} {ui_en['libPagesSuffix']})"
+                btns.append(
+                    f'<a class="btn btn-ghost btn-sm" href="{html.escape(fobj["href"])}" target="_blank" rel="noopener noreferrer">{html.escape(lbl)}</a>'
+                )
+            cards.append(
+                f"""            <article class="doc-card">
+              <div class="doc-meta-row">
+                <span class="doc-cat">{html.escape(doc["date"])} | {html.escape(doc["audience"])}</span>
+                <div class="doc-lang-badges">{"".join(f'<span class="lang-chip">{lg.upper()}</span>' for lg in doc["langs"])}</div>
+              </div>
+              <h4>{html.escape(d["title"])}</h4>
+              <p class="doc-thesis">{html.escape(d["thesis"])}</p>
+              <p class="doc-mech">{html.escape(d["mechanism"])}</p>
+              <div class="doc-actions">{"".join(btns)}</div>
+            </article>"""
+            )
+        sections.append(
+            f"""          <div class="blog-track" data-track-id="{html.escape(tr["id"])}">
+            <div class="blog-track-head">
+              <h3>{html.escape(tr["en"]["title"])}</h3>
+              <p>{html.escape(tr["en"]["desc"])}</p>
+            </div>
+            <div class="blog-track-grid">
+{chr(10).join(cards)}
+            </div>
+          </div>"""
+        )
+    return "\n".join(sections)
+
+
+def build_thesis_json_ld(thesis: dict[str, Any]) -> str:
+    """Build valid Article JSON-LD for thesis.html strictly compliant with HECHOS.md."""
+    m = thesis["meta"]
+    obj = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": thesis["ui"]["en"]["heroTitle"],
+        "description": thesis["ui"]["en"]["pageDescription"],
+        "url": m["canonicalUrl"],
+        "author": {
+            "@type": "Person",
+            "name": "Marcos Stipicich",
+            "url": m["portfolioUrl"],
+        },
+        "inLanguage": ["en", "es"],
+    }
+    return json.dumps(obj, ensure_ascii=False, indent=2)
+
+
+def build_thesis_html(thesis: dict[str, Any], portfolio: dict[str, Any]) -> str:
+    """Build standalone bilingual dark-mode thesis, 14-axis radar, handoff, and blog HTML page."""
+    m = thesis["meta"]
+    t = thesis["ui"]["en"]
+
+    def e(key: str) -> str:
+        return html.escape(t[key])
+
+    axioms_html = "\n".join(
+        f"""          <article class="pillar-card">
+            <span class="pillar-num">{html.escape(ax["num"])}</span>
+            <h3>{html.escape(ax["en"]["title"])}</h3>
+            <p>{html.escape(ax["en"]["claim"])}</p>
+            <p class="pillar-mech">{html.escape(ax["en"]["external"])}</p>
+            <p class="pillar-mech">{html.escape(ax["en"]["proof"])}</p>
+          </article>"""
+        for ax in thesis["axioms"]
+    )
+    cases_html = "\n".join(
+        f"""              <tr>
+                <td><strong>{html.escape(c["en"]["name"])}</strong></td>
+                <td class="num">{html.escape(c["year"])}</td>
+                <td>{html.escape(c["en"]["mechanism"])}</td>
+                <td>{html.escape(c["en"]["boundary"])}</td>
+              </tr>"""
+        for c in thesis["cases"]
+    )
+    handoff_html = "\n".join(
+        f"""          <article class="handoff-card">
+            <span class="handoff-step">{html.escape(h["stepEn"])}</span>
+            <p class="handoff-owner">{html.escape(h["ownerEn"])}</p>
+            <h3>{html.escape(h["titleEn"])}</h3>
+            <p class="handoff-body">{html.escape(h["bodyEn"])}</p>
+            <p class="handoff-out">{html.escape(h["outEn"])}</p>
+          </article>"""
+        for h in thesis["handoff"]
+    )
+
+    ax9 = thesis["radarAxes"][8]
+    radar_svg_inner = render_static_radar_svg(thesis)
+    axis_pills_html = render_static_radar_pills(thesis)
+    matrix_rows_html = render_static_radar_matrix(thesis)
+    blog_tracks_html = render_static_blog_tracks(thesis, portfolio)
+    track_pills_html = "\n          ".join(
+        f'<button type="button" class="filter-pill" data-track-filter="{html.escape(tr["id"])}" aria-pressed="false"><span>{html.escape(tr["en"]["label"])}</span></button>'
+        for tr in thesis["blogTracks"]
+    )
+    json_ld = build_thesis_json_ld(thesis)
+
+    return f"""<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <script>document.documentElement.classList.remove("no-js");</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only dark">
+  <meta name="darkreader-lock">
+  <meta name="theme-color" content="#08111e">
+  <title>{e("pageTitle")}</title>
+  <meta name="description" content="{e("pageDescription")}">
+  <meta name="author" content="Marcos Stipicich">
+  <link rel="canonical" href="{html.escape(m["canonicalUrl"])}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Marcos Stipicich">
+  <meta property="og:title" content="{e("pageTitle")}">
+  <meta property="og:description" content="{e("pageDescription")}">
+  <meta property="og:url" content="{html.escape(m["canonicalUrl"])}">
+  <meta property="og:image" content="{html.escape(m["ogImage"])}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{e("pageTitle")}">
+  <meta name="twitter:description" content="{e("pageDescription")}">
+  <meta name="twitter:image" content="{html.escape(m["ogImage"])}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="portfolio.css">
+  <script type="application/ld+json">
+{json_ld}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#thesis-main" data-ti18n="skipLink">{e("skipLink")}</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span data-ti18n="brandName">{e("brandName")}</span>
+      </a>
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Thesis navigation" data-ti18n-aria="ariaPrimaryNav">
+          <ul>
+            <li><a href="index.html" data-ti18n="navPortfolio">{e("navPortfolio")}</a></li>
+            <li><a href="#axioms" data-ti18n="navThesis">{e("navThesis")}</a></li>
+            <li><a href="#radar" data-ti18n="navRadar">{e("navRadar")}</a></li>
+            <li><a href="#handoff" data-ti18n="navHandoff">{e("navHandoff")}</a></li>
+            <li><a href="#essays" data-ti18n="navEssays">{e("navEssays")}</a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch js-only" role="group" aria-label="Language switcher" data-ti18n-aria="ariaLangSwitch">
+          <button type="button" id="lang-en" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" id="lang-es" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <details class="mobile-nav" id="mobile-nav">
+          <summary class="mobile-nav-btn" data-ti18n="navMenuBtn">{e("navMenuBtn")}</summary>
+          <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+            <ul>
+              <li><a href="index.html" data-ti18n="navPortfolio">{e("navPortfolio")}</a></li>
+              <li><a href="#axioms" data-ti18n="navThesis">{e("navThesis")}</a></li>
+              <li><a href="#radar" data-ti18n="navRadar">{e("navRadar")}</a></li>
+              <li><a href="#handoff" data-ti18n="navHandoff">{e("navHandoff")}</a></li>
+              <li><a href="#essays" data-ti18n="navEssays">{e("navEssays")}</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <div class="tape" aria-hidden="true"><span class="tape-fill" id="tape-fill"></span></div>
+  </header>
+
+  <main id="thesis-main">
+    <section id="thesis-top" class="band hero-band">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-role" data-ti18n="eyebrow">{e("eyebrow")}</p>
+            <h1 data-ti18n="heroTitle">{e("heroTitle")}</h1>
+            <p class="hero-lede" data-ti18n="heroLede">{e("heroLede")}</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#radar" data-ti18n="heroJumpRadar">{e("heroJumpRadar")}</a>
+              <a class="btn btn-ghost" href="index.html" data-ti18n="heroBackPortfolio">{e("heroBackPortfolio")}</a>
+            </div>
+          </div>
+          <aside class="hero-side-panel" aria-label="Thesis boundary">
+            <h2 class="hero-side-title" data-ti18n="thesisBoxTitle">{e("thesisBoxTitle")}</h2>
+            <p class="thesis-side-body" data-ti18n="thesisBoxBody">{e("thesisBoxBody")}</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="axioms" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-ti18n="axiomsTitle">{e("axiomsTitle")}</h2>
+          <p class="section-sub" data-ti18n="axiomsSub">{e("axiomsSub")}</p>
+        </div>
+        <div class="pillars-grid" id="axioms-grid">
+{axioms_html}
+        </div>
+
+        <div class="cases-block">
+          <div class="section-head">
+            <h3 data-ti18n="casesTitle">{e("casesTitle")}</h3>
+            <p class="section-sub" data-ti18n="casesSub">{e("casesSub")}</p>
+          </div>
+          <div class="table-scroll">
+            <table class="cases-table">
+              <thead>
+                <tr>
+                  <th data-ti18n="thCase">{e("thCase")}</th>
+                  <th class="num" data-ti18n="thYear">{e("thYear")}</th>
+                  <th data-ti18n="thMechanism">{e("thMechanism")}</th>
+                  <th data-ti18n="thBoundary">{e("thBoundary")}</th>
+                </tr>
+              </thead>
+              <tbody id="cases-tbody">
+{cases_html}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="radar" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-ti18n="radarTitle">{e("radarTitle")}</h2>
+          <p class="section-sub" data-ti18n="radarSub">{e("radarSub")}</p>
+        </div>
+
+        <div class="radar-panel">
+          <div class="radar-toolbar js-only">
+            <div class="radar-ctrl-row">
+              <span class="radar-ctrl-lbl" data-ti18n="lblMode">{e("lblMode")}</span>
+              <div class="filter-bar lib-bar-inline" role="group" aria-label="Comparison mode">
+                <button type="button" class="filter-pill radar-mode-btn" data-radar-mode="tailor_vs_ds" aria-pressed="true"><span data-ti18n="modeTailorVsDs">{e("modeTailorVsDs")}</span></button>
+                <button type="button" class="filter-pill radar-mode-btn" data-radar-mode="duo_vs_duo" aria-pressed="false"><span data-ti18n="modeDuoVsDuo">{e("modeDuoVsDuo")}</span></button>
+                <button type="button" class="filter-pill radar-mode-btn" data-radar-mode="all_three" aria-pressed="false"><span data-ti18n="modeAllThree">{e("modeAllThree")}</span></button>
+              </div>
+            </div>
+
+            <div class="radar-ctrl-row radar-ctrl-split">
+              <div class="filter-bar lib-bar-inline" role="group" aria-label="Focus lens">
+                <span class="radar-ctrl-lbl" data-ti18n="lblFocus">{e("lblFocus")}</span>
+                <button type="button" class="filter-pill" data-radar-lens="all" aria-pressed="true"><span data-ti18n="lensAll">{e("lensAll")}</span></button>
+                <button type="button" class="filter-pill" data-radar-lens="build" aria-pressed="false"><span data-ti18n="lensBuild">{e("lensBuild")}</span></button>
+                <button type="button" class="filter-pill" data-radar-lens="tailor" aria-pressed="false"><span data-ti18n="lensTailor">{e("lensTailor")}</span></button>
+                <button type="button" class="filter-pill" data-radar-lens="blind" aria-pressed="false"><span data-ti18n="lensBlind">{e("lensBlind")}</span></button>
+              </div>
+              <div class="filter-bar lib-bar-inline" role="group" aria-label="Display view">
+                <button type="button" class="filter-pill" data-radar-view="radar" aria-pressed="true"><span data-ti18n="viewRadar">{e("viewRadar")}</span></button>
+                <button type="button" class="filter-pill" data-radar-view="matrix" aria-pressed="false"><span data-ti18n="viewMatrix">{e("viewMatrix")}</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="radar-stage-grid" id="radar-stage-grid">
+            <div class="radar-canvas-col">
+              <div class="radar-svg-wrap">
+                <svg id="radar-svg" class="radar-svg" viewBox="0 0 920 580" role="img" aria-label="Interactive 14-axis polygonal comparison chart" data-ti18n-aria="ariaRadarSvg">
+            {radar_svg_inner}
+                </svg>
+              </div>
+              <div class="radar-ring-key">
+                <span data-ti18n="ringLegend1">{e("ringLegend1")}</span>
+                <span data-ti18n="ringLegend2">{e("ringLegend2")}</span>
+                <span data-ti18n="ringLegend3">{e("ringLegend3")}</span>
+              </div>
+            </div>
+
+            <aside class="radar-inspector" id="radar-inspector" aria-live="polite">
+              <div class="radar-insp-head">
+                <span class="radar-insp-badge is-blind" id="radar-insp-badge" data-ti18n="inspBadgeBlind">{e("inspBadgeBlind")}</span>
+                <span class="radar-insp-scores" id="radar-insp-scores">FDE {ax9["fde"]} | DS {ax9["ds"]} | Tailor {ax9["tailor"]}</span>
+              </div>
+              <h3 id="radar-insp-title">{html.escape(ax9["en"]["title"])}</h3>
+
+              <div class="radar-insp-cards">
+                <div class="radar-insp-box">
+                  <span class="radar-insp-k" data-ti18n="inspLblRisk">{e("inspLblRisk")}</span>
+                  <p id="radar-insp-risk">{html.escape(ax9["en"]["risk"])}</p>
+                </div>
+                <div class="radar-insp-box">
+                  <span class="radar-insp-k" data-ti18n="inspLblDs">{e("inspLblDs")}</span>
+                  <p id="radar-insp-ds">{html.escape(ax9["en"]["ds"])}</p>
+                </div>
+                <div class="radar-insp-box radar-insp-box-accent">
+                  <span class="radar-insp-k" data-ti18n="inspLblTailor">{e("inspLblTailor")}</span>
+                  <p id="radar-insp-tailor">{html.escape(ax9["en"]["tailor"])}</p>
+                </div>
+                <div class="radar-insp-box">
+                  <span class="radar-insp-k" data-ti18n="inspLblLimit">{e("inspLblLimit")}</span>
+                  <p id="radar-insp-limit">{html.escape(ax9["en"]["limit"])}</p>
+                </div>
+              </div>
+
+              <div class="radar-pick-wrap">
+                <span class="radar-ctrl-lbl" data-ti18n="inspPick">{e("inspPick")}</span>
+                <div class="radar-axis-pills" id="radar-axis-pills">
+              {axis_pills_html}
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="matrix-panel" id="radar-matrix-wrap">
+            <div class="cases-block-head">
+              <h3 data-ti18n="mtxTitle">{e("mtxTitle")}</h3>
+              <p class="section-sub" data-ti18n="mtxSub">{e("mtxSub")}</p>
+            </div>
+            <div class="table-scroll">
+              <table class="cases-table matrix-table">
+                <thead>
+                  <tr>
+                    <th data-ti18n="thAxis">{e("thAxis")}</th>
+                    <th class="num" data-ti18n="thFde">{e("thFde")}</th>
+                    <th class="num" data-ti18n="thDs">{e("thDs")}</th>
+                    <th class="num" data-ti18n="thDuo1">{e("thDuo1")}</th>
+                    <th class="num" data-ti18n="thTailor">{e("thTailor")}</th>
+                    <th class="num" data-ti18n="thDuo2">{e("thDuo2")}</th>
+                    <th data-ti18n="thDiag">{e("thDiag")}</th>
+                  </tr>
+                </thead>
+                <tbody id="radar-matrix-tbody">
+            {matrix_rows_html}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="radar-kpi-grid">
+            <article class="radar-kpi-card">
+              <h3 data-ti18n="kpi1Title">{e("kpi1Title")}</h3>
+              <p data-ti18n="kpi1Desc">{e("kpi1Desc")}</p>
+            </article>
+            <article class="radar-kpi-card">
+              <h3 data-ti18n="kpi2Title">{e("kpi2Title")}</h3>
+              <p data-ti18n="kpi2Desc">{e("kpi2Desc")}</p>
+            </article>
+            <article class="radar-kpi-card radar-kpi-card-accent">
+              <h3 data-ti18n="kpi3Title">{e("kpi3Title")}</h3>
+              <p data-ti18n="kpi3Desc">{e("kpi3Desc")}</p>
+            </article>
+          </div>
+
+          <aside class="radar-rubric">
+            <strong data-ti18n="rubricTitle">{e("rubricTitle")}</strong>
+            <p data-ti18n="rubricBody">{e("rubricBody")}</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="handoff" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-ti18n="handoffTitle">{e("handoffTitle")}</h2>
+          <p class="section-sub" data-ti18n="handoffSub">{e("handoffSub")}</p>
+        </div>
+        <div class="handoff-grid" id="handoff-grid">
+{handoff_html}
+        </div>
+      </div>
+    </section>
+
+    <section id="essays" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-ti18n="essaysTitle">{e("essaysTitle")}</h2>
+          <p class="section-sub" data-ti18n="essaysSub">{e("essaysSub")}</p>
+        </div>
+
+        <article class="book-spotlight" aria-label="Book 3 free download">
+          <div class="book-cover-wrap">
+            <img src="media/book3-cover-en.webp" width="360" height="540" loading="lazy" alt="Book 3 cover: The Deployment Chasm 37 Falsifiable Theses Edition">
+          </div>
+          <div>
+            <h3 data-ti18n="bookBannerTitle">{e("bookBannerTitle")}</h3>
+            <p data-ti18n="bookBannerDesc">{e("bookBannerDesc")}</p>
+            <div class="book-actions">
+              <a class="btn btn-primary" id="thesis-book-en" href="papers/the-deployment-chasm-book3-en.pdf" download data-ti18n="bookBtnEn">{e("bookBtnEn")}</a>
+              <a class="btn btn-ghost" id="thesis-book-es" href="papers/el-abismo-del-despliegue-libro3-es.pdf" download data-ti18n="bookBtnEs">{e("bookBtnEs")}</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="filter-bar js-only" role="group" aria-label="Essay tracks" id="blog-track-filters">
+          <button type="button" class="filter-pill" data-track-filter="all" aria-pressed="true"><span data-ti18n="trackAll">{e("trackAll")}</span></button>
+          {track_pills_html}
+        </div>
+
+        <div class="blog-tracks-stack" id="blog-tracks-container">
+{blog_tracks_html}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p data-ti18n="footerNote">{e("footerNote")}</p>
+      <div class="footer-links">
+        <a href="index.html" data-ti18n="footerHome">{e("footerHome")}</a>
+        <a href="index.html#projects" data-ti18n="footerSystems">{e("footerSystems")}</a>
+        <a href="#thesis-top" data-ti18n="footerTop">{e("footerTop")}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="thesis-data.js" defer></script>
+  <script src="thesis.js" defer></script>
+</body>
+</html>
+"""
+
+
 def main() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    thesis = json.loads(THESIS_DATA_PATH.read_text(encoding="utf-8"))
     compile_four_dossiers()
     I18N_PATH.write_text(
         "/* Auto-generated from portfolio/data.json — do not edit by hand */\nwindow.PORTFOLIO_DATA = "
@@ -1340,7 +1895,16 @@ def main() -> None:
         encoding="utf-8",
     )
     INDEX_PATH.write_text(build_index_html(data), encoding="utf-8")
-    print(f"Built i18n.js, index.html, and 4 dossiers under {PAPERS_DIR}")
+    thesis_bundle = dict(thesis)
+    thesis_bundle["library"] = data["library"]
+    THESIS_JS_PATH.write_text(
+        "/* Auto-generated from portfolio/thesis_data.json — do not edit by hand */\nwindow.THESIS_DATA = "
+        + json.dumps(thesis_bundle, ensure_ascii=False, indent=2)
+        + ";\n",
+        encoding="utf-8",
+    )
+    THESIS_HTML_PATH.write_text(build_thesis_html(thesis, data), encoding="utf-8")
+    print(f"Built i18n.js, index.html, thesis-data.js, thesis.html, and dossiers under {PAPERS_DIR}")
 
 
 if __name__ == "__main__":
