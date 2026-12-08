@@ -871,7 +871,7 @@ def build_index_html(data: dict[str, Any]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only dark">
   <meta name="darkreader-lock">
-  <meta name="theme-color" content="#08111e">
+  <meta name="theme-color" content="#0a0c10">
   <title>{e("pageTitle")}</title>
   <meta name="description" content="{e("pageDescription")}">
   <meta name="author" content="Marcos Stipicich">
@@ -944,7 +944,6 @@ def build_index_html(data: dict[str, Any]) -> str:
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="hero-role" data-i18n="heroRole">{e("heroRole")}</p>
             <h1>
               <span data-i18n="heroHeadlineMain">{e("heroHeadlineMain")}</span>
               <span class="hero-h1-accent" data-i18n="heroHeadlineAccent">{e("heroHeadlineAccent")}</span>
@@ -953,17 +952,18 @@ def build_index_html(data: dict[str, Any]) -> str:
             <div class="hero-actions">
               <a class="btn btn-primary" href="files/CV-Marcos-Stipicich-Deployment-Strategist-ATS.pdf" download data-i18n="heroDownloadDs">{e("heroDownloadDs")}</a>
               <a class="btn btn-ghost" href="files/CV-Marcos-Stipicich-Operations-Supply-Chain-ATS.pdf" download data-i18n="heroDownloadOps">{e("heroDownloadOps")}</a>
-              <a class="btn btn-ghost" href="https://github.com/esstipi-debug/mellon" target="_blank" rel="noopener noreferrer" data-i18n="heroPublicCode">{e("heroPublicCode")}</a>
             </div>
             <ul class="hero-links-inline" aria-label="Direct profiles">
+              <li><a href="https://github.com/esstipi-debug/mellon" target="_blank" rel="noopener noreferrer" data-i18n="heroPublicCode">{e("heroPublicCode")}</a></li>
               <li><a href="{html.escape(m["githubUrl"])}" target="_blank" rel="noopener noreferrer" data-i18n="heroGithub">{e("heroGithub")}</a></li>
               <li><a href="{html.escape(m["linkedinUrl"])}" target="_blank" rel="noopener noreferrer" data-i18n="heroLinkedin">{e("heroLinkedin")}</a></li>
               <li><a href="mailto:{html.escape(m["email"])}" data-i18n="heroEmailBtn">{e("heroEmailBtn")}</a></li>
             </ul>
+            <p class="hero-role" data-i18n="heroRole">{e("heroRole")}</p>
           </div>
 
           <aside class="hero-side-panel" aria-label="Verified operational baseline">
-            <h2 class="hero-side-title" data-i18n="heroPanelTitle">{e("heroPanelTitle")}</h2>
+            <p class="hero-side-title" data-i18n="heroPanelTitle">{e("heroPanelTitle")}</p>
             <dl class="hero-side-list">
               <div class="hero-side-item">
                 <dt class="hero-side-k" data-i18n="heroPanelK1">{e("heroPanelK1")}</dt>
@@ -1299,9 +1299,11 @@ def build_index_html(data: dict[str, Any]) -> str:
             <div class="contact-actions">
               <button type="button" id="copy-email-btn" class="btn btn-primary js-only" data-i18n="copyEmailBtn">{e("copyEmailBtn")}</button>
               <a class="btn btn-ghost" href="mailto:{html.escape(m["email"])}" data-i18n="sendEmailBtn">{e("sendEmailBtn")}</a>
-              <a class="btn btn-ghost" href="{html.escape(m["linkedinUrl"])}" target="_blank" rel="noopener noreferrer" data-i18n="heroLinkedin">{e("heroLinkedin")}</a>
-              <a class="btn btn-ghost" href="{html.escape(m["githubUrl"])}" target="_blank" rel="noopener noreferrer" data-i18n="heroGithub">{e("heroGithub")}</a>
             </div>
+            <ul class="hero-links-inline" aria-label="Direct profiles">
+              <li><a href="{html.escape(m["linkedinUrl"])}" target="_blank" rel="noopener noreferrer" data-i18n="heroLinkedin">{e("heroLinkedin")}</a></li>
+              <li><a href="{html.escape(m["githubUrl"])}" target="_blank" rel="noopener noreferrer" data-i18n="heroGithub">{e("heroGithub")}</a></li>
+            </ul>
             <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
           </div>
 
@@ -1571,7 +1573,7 @@ def build_thesis_html(thesis: dict[str, Any], portfolio: dict[str, Any]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only dark">
   <meta name="darkreader-lock">
-  <meta name="theme-color" content="#08111e">
+  <meta name="theme-color" content="#0a0c10">
   <title>{e("pageTitle")}</title>
   <meta name="description" content="{e("pageDescription")}">
   <meta name="author" content="Marcos Stipicich">
@@ -1641,16 +1643,16 @@ def build_thesis_html(thesis: dict[str, Any], portfolio: dict[str, Any]) -> str:
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="hero-role" data-ti18n="eyebrow">{e("eyebrow")}</p>
             <h1 data-ti18n="heroTitle">{e("heroTitle")}</h1>
             <p class="hero-lede" data-ti18n="heroLede">{e("heroLede")}</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#radar" data-ti18n="heroJumpRadar">{e("heroJumpRadar")}</a>
               <a class="btn btn-ghost" href="index.html" data-ti18n="heroBackPortfolio">{e("heroBackPortfolio")}</a>
             </div>
+            <p class="hero-role" data-ti18n="eyebrow">{e("eyebrow")}</p>
           </div>
           <aside class="hero-side-panel" aria-label="Thesis boundary">
-            <h2 class="hero-side-title" data-ti18n="thesisBoxTitle">{e("thesisBoxTitle")}</h2>
+            <p class="hero-side-title" data-ti18n="thesisBoxTitle">{e("thesisBoxTitle")}</p>
             <p class="thesis-side-body" data-ti18n="thesisBoxBody">{e("thesisBoxBody")}</p>
           </aside>
         </div>

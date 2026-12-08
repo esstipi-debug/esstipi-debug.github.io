@@ -11,7 +11,7 @@ window.THESIS_DATA = {
   "ui": {
     "en": {
       "pageTitle": "Deployment Thesis, 14-Axis Radar & Field Essays | Marcos Stipicich",
-      "pageDescription": "Falsifiable thesis on why enterprise rollouts break between the ERP ledger and floor shifts, a 14-axis comparison radar with honest commercial trade-offs, and field essays.",
+      "pageDescription": "Falsifiable thesis on why enterprise rollouts break between the ERP ledger and floor shifts, a 14-axis comparison radar with explicit commercial concessions, and field essays.",
       "skipLink": "Skip to main content",
       "brandName": "Marcos Stipicich",
       "navPortfolio": "Portfolio",
@@ -28,7 +28,7 @@ window.THESIS_DATA = {
       "heroBackPortfolio": "Back to Hiring Portfolio",
       "heroJumpRadar": "Inspect 14-Axis Radar",
       "thesisBoxTitle": "The Deployment Chasm Thesis (Three Falsifiable Axioms)",
-      "thesisBoxBody": "Framed strictly as a falsifiable engineering and operations thesis, not a universal law. Conventional software engineering (FDE) and vendor deployment strategy (DS) excel at pipelines, pre-sales, and enterprise compliance, yet routinely leave raw data hygiene, 02:30 shift mechanics, incentive distortion, and fail-closed ERP writes unguarded.",
+      "thesisBoxBody": "Framed strictly as a falsifiable engineering and operations thesis within bounded domains. Conventional software engineering (FDE) and vendor deployment strategy (DS) excel at pipelines, pre-sales, and enterprise compliance, yet routinely leave raw data hygiene, 02:30 shift mechanics, incentive distortion, and fail-closed ERP writes unguarded.",
       "axiomsTitle": "01: The Three Axioms and External Record",
       "axiomsSub": "Each axiom binds published institutional evidence directly to lived floor execution or inspectable deterministic tests.",
       "casesTitle": "Historical and Empirical Anchor Cases",
@@ -62,7 +62,7 @@ window.THESIS_DATA = {
       "inspLblRisk": "Where Rollouts Break",
       "inspLblDs": "Conventional Industry DS + FDE",
       "inspLblTailor": "Industrial Tailor Contribution and Pairing",
-      "inspLblLimit": "Verified Proof and Honest Trade-Off",
+      "inspLblLimit": "Verified Proof & Explicit Trade-Off",
       "rubricTitle": "Scoring Method and Explicit Concessions",
       "rubricBody": "Scored on a 1-3 scale against 20 industry job postings coded across implementation, general Deployment Strategist, and Physical-Ops Deployment Strategist benchmarks (Nov 2026). Conventional DS leads Axes 3 and 6 (pre-sales ARR conversion, multi-site enterprise compliance, and vendor bench depth); the Industrial Tailor model reaches Ring 3 on 12 of 14 axes only when paired with a Forward Deployed Engineer owning Axes 1, 2, 4, 5, and 7.",
       "kpi1Title": "FDE Solo: 5 / 14 at Ring 3",
@@ -81,7 +81,7 @@ window.THESIS_DATA = {
       "thDuo2": "Tailor + FDE",
       "thDiag": "Diagnostic Note",
       "handoffTitle": "03: Joint Execution (Level 0 Forensics to Prod)",
-      "handoffSub": "Instead of competing with software engineers over cloud infrastructure or live connectors, the Industrial Tailor locks raw data contracts, FSM states, and signed write limits before production engineering writes code.",
+      "handoffSub": "Alongside software engineers owning cloud infrastructure and live connectors, the Industrial Tailor locks raw data contracts, FSM states, and signed write limits before production engineering writes code.",
       "essaysTitle": "04: Field Essays, Architecture Notes and Book 3",
       "essaysSub": "Long-form thesis chapters and operational essays grouped by diagnostic mechanism. Every technical reader and PDF opens in dark mode directly from this repository.",
       "bookBannerKicker": "Free Complete Monograph",
@@ -100,7 +100,7 @@ window.THESIS_DATA = {
     },
     "es": {
       "pageTitle": "Tesis de Despliegue, Radar 14 Aristas y Ensayos | Marcos Stipicich",
-      "pageDescription": "Tesis falsable sobre por qué fallan los despliegues entre el registro ERP y el turno real, radar poligonal de 14 aristas con concesiones honestas y ensayos de campo.",
+      "pageDescription": "Tesis falsable sobre por qué fallan los despliegues entre el registro ERP y el turno real, radar poligonal de 14 aristas con concesiones explícitas y ensayos de campo.",
       "skipLink": "Ir al contenido principal",
       "brandName": "Marcos Stipicich",
       "navPortfolio": "Portafolio",
@@ -117,7 +117,7 @@ window.THESIS_DATA = {
       "heroBackPortfolio": "Volver al Portafolio",
       "heroJumpRadar": "Explorar Radar 14 Aristas",
       "thesisBoxTitle": "Tesis de la Brecha de Despliegue (Tres Axiomas Falsables)",
-      "thesisBoxBody": "Planteada estrictamente como tesis falsable de ingeniería y operación, no como ley universal. Tanto el ingeniero de despliegue (FDE) como el estratega convencional (DS) lideran pipelines, preventa y cumplimiento corporativo, pero suelen dejar sin resguardo la higiene cruda del dato, la física del turno 02:30, los incentivos y las escrituras al ERP.",
+      "thesisBoxBody": "Planteada estrictamente como tesis falsable de ingeniería y operación dentro de dominios acotados. Tanto el ingeniero de despliegue (FDE) como el estratega convencional (DS) lideran pipelines, preventa y cumplimiento corporativo, pero suelen dejar sin resguardo la higiene cruda del dato, la física del turno 02:30, los incentivos y las escrituras al ERP.",
       "axiomsTitle": "01: Los Tres Axiomas y Respaldo Externo",
       "axiomsSub": "Cada axioma une evidencia publicada verificable con experiencia directa de piso o suites deterministas inspeccionables.",
       "casesTitle": "Casos Históricos y Anclas Empíricas",
@@ -151,7 +151,7 @@ window.THESIS_DATA = {
       "inspLblRisk": "Dónde Quiebra el Despliegue",
       "inspLblDs": "Qué Cubre DS Convencional + FDE",
       "inspLblTailor": "Aporte del Industrial Tailor en Dupla",
-      "inspLblLimit": "Evidencia Verificada y Límite Honesto",
+      "inspLblLimit": "Evidencia Verificada y Límite Explícito",
       "rubricTitle": "Método de Puntuación y Concesiones Explícitas",
       "rubricBody": "Puntuación en escala 1-3 sobre 20 avisos de industria codificados entre implementación, DS general y DS de operaciones físicas (nov 2026). El DS convencional lidera las aristas 3 y 6 (conversión comercial ARR, cumplimiento multi-sitio y estructura de proveedor); el modelo Industrial Tailor llega al Anillo 3 en 12 de 14 ejes solo cuando opera en dupla junto a un FDE dueño de las aristas 1, 2, 4, 5 y 7.",
       "kpi1Title": "FDE Solo: 5 / 14 en Anillo 3",
@@ -170,7 +170,7 @@ window.THESIS_DATA = {
       "thDuo2": "Tailor + FDE",
       "thDiag": "Diagnóstico Operativo",
       "handoffTitle": "03: Operación Conjunta (Forense Nivel 0 a Prod)",
-      "handoffSub": "En lugar de competir con ingeniería por infraestructura cloud o conectores vivos, el Industrial Tailor fija contratos de registro crudo, estados finitos y límites de firma antes de que se escriba código productivo.",
+      "handoffSub": "En complemento al equipo de ingeniería sobre infraestructura cloud y conectores vivos, el Industrial Tailor fija contratos de registro crudo, estados finitos y límites de firma antes de que se escriba código productivo.",
       "essaysTitle": "04: Ensayos de Campo, Notas y Libro 3 Gratis",
       "essaysSub": "Capítulos del tratado y notas operativas ordenadas por mecanismo de falla. Todos los lectores técnicos y PDFs abren directamente en modo oscuro.",
       "bookBannerKicker": "Monografía Completa Gratuita",
@@ -298,12 +298,12 @@ window.THESIS_DATA = {
       "en": {
         "name": "MIT NANDA Report (Jul 2025, Preliminary)",
         "mechanism": "Reported 95% zero-P&L-return rate across surveyed organizations driven by brittle workflows, missing contextual learning, and daily workflow misalignment.",
-        "boundary": "Preliminary directional benchmark based on >300 initiatives, 52 interviews, and 153 surveys rather than audited company financial statements."
+        "boundary": "Preliminary directional benchmark based on >300 initiatives, 52 interviews, and 153 surveys outside audited corporate filings."
       },
       "es": {
         "name": "Informe MIT NANDA (jul 2025, Preliminar)",
         "mechanism": "Reportó 95% de organizaciones con retorno cero en P&L por flujos frágiles, falta de aprendizaje contextual y desalineación con el trabajo diario.",
-        "boundary": "Hallazgo preliminar direccional basado en >300 iniciativas, 52 entrevistas y 153 encuestas, no en balances financieros auditados."
+        "boundary": "Hallazgo preliminar direccional basado en >300 iniciativas, 52 entrevistas y 153 encuestas, fuera de balances financieros auditados."
       }
     },
     {
@@ -390,7 +390,7 @@ window.THESIS_DATA = {
         "title": "3. Preventa Comercial, SOW y Expansión de Cuenta",
         "risk": "Si los pilotos no se estructuran en acuerdos claros con metas verificables y expansión ordenada, la implementación pierde respaldo.",
         "ds": "Ventaja clara del modelo convencional (Anillo 3): el DS lidera preventa, alcances SOW y expansión de cuenta junto a demos del FDE.",
-        "tailor": "Intercambio honesto (Anillo 2): el Tailor prioriza verdad diagnóstica y criterios de freno cuando incentivos o datos están rotos, cediendo velocidad comercial.",
+        "tailor": "Intercambio explícito (Anillo 2): el Tailor prioriza verdad diagnóstica y criterios de freno cuando incentivos o datos están rotos, cediendo velocidad comercial.",
         "limit": "Concesión explícita: el DS convencional lidera expansión comercial; el Tailor aporta prueba sólida para sostener renovación en ahorro real."
       }
     },
@@ -1701,7 +1701,7 @@ window.THESIS_DATA = {
       "en": {
         "title": "A Hundred Eyes, One Percent",
         "thesis": "Human approval gets weaker as upstream system reliability reaches 99% because reviewers learn to click past prompts.",
-        "mechanism": "Tests the control gate directly rather than trusting timestamped human signatures.",
+        "mechanism": "Probes live control gates directly to verify detection beyond timestamped human signatures.",
         "format": "Field Note PDF"
       },
       "es": {
@@ -1817,7 +1817,7 @@ window.THESIS_DATA = {
       "en": {
         "title": "Who Is Allowed to Be Right?",
         "thesis": "Measuring the delay between the first floor warning of a broken routing rule and organizational authority to halt it.",
-        "mechanism": "Quantifies escalation latency via invoice-to-stop days rather than software uptime.",
+        "mechanism": "Quantifies escalation latency via invoice-to-stop days alongside operational uptime.",
         "format": "Field Note PDF"
       },
       "es": {
@@ -1845,13 +1845,13 @@ window.THESIS_DATA = {
       ],
       "en": {
         "title": "Who the Form Is For",
-        "thesis": "Quality checklists built for external compliance officers teach shifts to fill boxes rather than catch defects.",
+        "thesis": "Quality checklists built for external compliance officers train shifts to tick boxes and miss physical defects.",
         "mechanism": "Four design questions distinguishing enabling shift forms from defensive paperwork.",
         "format": "Field Note PDF"
       },
       "es": {
         "title": "Para Quién Es el Formulario",
-        "thesis": "Los registros diseñados para el revisor externo enseñan al turno a completar casillas en vez de detectar fallas.",
+        "thesis": "Los registros diseñados para el revisor externo entrenan al turno para llenar casillas y pasar por alto fallas.",
         "mechanism": "Cuatro preguntas para distinguir formularios habilitantes de burocracia defensiva.",
         "format": "Nota de Campo PDF (EN)"
       },
