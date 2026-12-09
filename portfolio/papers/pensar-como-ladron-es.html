@@ -1,97 +1,24 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="only dark">
-  <meta name="darkreader-lock">
-  <title>Pensar como ladrón | Marcos Stipicich</title>
-  <meta name="description" content="Por qué probar solo si el software se cae deja abiertas pantallas que delatan topes y auditorías de dos partes que pactan qué firmar.">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../portfolio.css">
+  <title>Redirecting · Marcos Stipicich</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://esstipi-debug.github.io/landpage/">
+  <meta http-equiv="refresh" content="0; url=https://esstipi-debug.github.io/landpage/">
+  <script>window.location.replace("https://esstipi-debug.github.io/landpage/");</script>
+  <style>
+    body { margin: 0; background: #ffffff; color: #111827; font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+    main { max-width: 36rem; margin: 16vh auto 0; padding: 0 1.25rem; }
+    h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    a { color: #1d4ed8; }
+  </style>
 </head>
-<body class="reader-body">
-  <a class="skip" href="#reader-main">Saltar al contenido</a>
-  <header class="site-header reader-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../index.html">Marcos Stipicich</a>
-      <nav class="reader-nav" aria-label="Reader navigation">
-        <a class="btn btn-ghost reader-btn" href="../index.html#projects">Volver a Sistemas</a>
-        <a class="btn btn-ghost reader-btn" href="../index.html#library">Biblioteca Técnica</a>
-        <a class="btn btn-ghost reader-btn" href="think-like-a-thief-en.html">Read in English</a>
-        <a class="btn btn-ghost reader-btn" href="../index.html">Inicio Portafolio</a>
-      </nav>
-    </div>
-  </header>
-  <div class="wrap reader-shell">
-    <aside class="reader-toc" aria-label="Contenido">
-      <div class="reader-toc-box">
-        <p class="reader-toc-title">Contenido</p>
-        <div class="toc">
-<ul>
-<li><a href="#dos-puertas-en-el-entorno-de-prueba">Dos puertas en el entorno de prueba</a></li>
-<li><a href="#de-romper-el-codigo-a-desafiar-el-plan">De romper el código a desafiar el plan</a></li>
-<li><a href="#de-la-corte-imperial-a-las-fabricas-de-gujarat">De la corte imperial a las fábricas de Gujarat</a></li>
-<li><a href="#dos-sillas-contra-tres-sillas">Dos sillas contra tres sillas</a></li>
-<li><a href="#por-que-duplicar-controles-no-alcanza">Por qué duplicar controles no alcanza</a></li>
-<li><a href="#instalar-pruebas-previas-de-estres-en-entorno-aislado">Instalar pruebas previas de estrés en entorno aislado</a></li>
-<li><a href="#lo-que-esto-no-prueba">Lo que esto no prueba</a></li>
-</ul>
-</div>
-
-      </div>
-    </aside>
-    <main id="reader-main" class="reader-main">
-      <aside class="reader-banner" role="note">
-        <strong>Capítulo de Terreno (ES):</strong> Mecánica de atajos previos al corte y auditoría de tres sillas basada en NIST AI 600-1, UK MoD, experimento de Gujarat y Rahman (2012).
-      </aside>
-      <article class="reader-article">
-        <h1>Pensar como ladrón</h1>
-        <p>Casi todas las pruebas previas preguntan si el software se cuelga. En la práctica, un despliegue suele fracasar por las reglas que nadie rompió.</p>
-<h2 id="dos-puertas-en-el-entorno-de-prueba">Dos puertas en el entorno de prueba</h2>
-<p>Imaginate una revisión previa al cambio de sistema en un entorno aislado con datos sintéticos. Este recorrido es una escena compuesta armada a partir de revisiones de pre-arranque, no un sitio puntual. El software pasa todos sus guiones de prueba.</p>
-<p>Se sientan dos revisores que no diseñaron el flujo: una supervisora del turno contrario y una analista de finanzas. La consigna es simple: operar roles normales y doblegar el flujo sin tocar una sola línea de código.</p>
-<p>En la pantalla ciega de recepción —hecha para exigir el conteo físico de cajas— la supervisora tipea una cantidad absurda, 9.999 bultos. La pantalla contesta con cortesía: el máximo por pallet es 240 bultos. En diez segundos, cualquier operario apurado ya sabe el techo que debe escribir. Acto seguido, la analista lee la cláusula mensual de auditoría de mermas de inventario y detecta una línea del contrato: la propia planta evaluada elige a su verificador y negocia el honorario. Si eso sale sin cambios a producción, en un trimestre los evaluadores exigentes dejan de ser llamados y las actas llegan impecables mientras el andén sigue igual.</p>
-<p><strong>Probar solo si el software corre deja intactas dos salidas silenciosas sin romper ninguna regla: la pantalla que delata su propio umbral y la auditoría de dos partes donde el evaluado paga a quien lo verifica.</strong></p>
-<h2 id="de-romper-el-codigo-a-desafiar-el-plan">De romper el código a desafiar el plan</h2>
-<p>Los marcos modernos de gobernanza para inteligencia artificial generativa, como NIST AI 600-1, enfocan los equipos rojos en probar modelos y riesgos de despliegue antes de lanzar. Una tradición de planificación anterior documentada por el Ministerio de Defensa británico usa un equipo rojo independiente —o hábitos estructurados de desafío— para atacar los planes y supuestos propios antes de ejecutar. Ese esquema mantiene separados a quien evalúa y a quien construyó el sistema.</p>
-<p>En un cambio de sistema empresarial, la resistencia operativa rara vez fuerza un cortafuegos. Se parece a personal de lunes a viernes cumpliendo cláusulas escritas mientras se protege. Al revisar 153 acciones en prensa de Estados Unidos sobre dos gigantes tecnológicos, Mohamed Abdalla halló cero notas sobre cumplimiento malicioso literal. Entre 37 tácticas evaluadas por cinco activistas anotadores, esa familia figuró cerca del menor riesgo junto con el menor impacto percibido. En despliegues reales, cumplir el manual al pie de la letra no arma huelgas ni rompe cláusulas.</p>
-<p>Preguntar en voz alta en una reunión de lanzamiento si el flujo tiene huecos falla de manera parecida. En Daihatsu en Japón, un comité independiente que examinó 174 irregularidades de certificación en 25 categorías de ensayo revisó 1.968 envíos del buzón interno. Ninguno denunció fraude de ensayos: cerca del 60 % se derivó de vuelta al área de origen, y quienes reportaron en forma anónima no recibieron respuesta. Confrontar a jefes en grupo invita al silencio, mientras que rondas donde los líderes hablan al final —junto a un canal externo— protegen las alertas del piso.</p>
-<h2 id="de-la-corte-imperial-a-las-fabricas-de-gujarat">De la corte imperial a las fábricas de Gujarat</h2>
-<p>Diseñar controles suponiendo autoprotección racional no es cinismo moderno. Hace más de dos mil años en China, el pensador legalista Han Feizi advirtió contra confiar solo en funcionarios virtuosos y combinó reglas públicas claras con controles cruzados entre deberes declarados y resultados físicos. Pero el castigo vertical rígido también falla cuando la cadena de supervisión se alarga sin ojos independientes. Al comparar el control fiscal premoderno, Tuan-Hwee Sng y Chiaki Moriguchi citaron estimaciones superiores a 20 % de corrupción sobre el producto agrícola en condados chinos de cuatro niveles bajo Qing. En los dominios de dos niveles de Tokugawa en Japón, el soborno habitual fue de 1,0 % a 1,6 %, con un pico de 12,8 % en Osaka en 1794.</p>
-<p>Más cerca en el tiempo, Esther Duflo, Michael Greenstone, Rohini Pande y Nicholas Ryan condujeron un experimento aleatorio de dos años en 473 plantas industriales de Gujarat, India, en su mayoría textiles. Bajo el esquema estándar, las fábricas del grupo de control elegían y pagaban directamente a sus auditores ambientales. La competencia de precios bajó los aranceles por debajo del costo real de muestreo, los auditores honestos salieron del mercado y el grupo de control informó 68 % de cumplimiento cuando verificaciones independientes medían 49 %. Un brazo paralelo que duplicó las inspecciones estatales sin corregir incentivos ni sanciones no redujo la contaminación en forma significativa.</p>
-<p>El equipo investigador cortó ese lazo económico con asignación central aleatoria, presupuesto fijo central en el primer año antes de escalas por precisión en el segundo y contrachequeos independientes en 20 % de las lecturas. El exceso de reportes falsos de cumplimiento bajó 81 % frente a los controles independientes, y las plantas tratadas redujeron la contaminación medida.</p>
-<h2 id="dos-sillas-contra-tres-sillas">Dos sillas contra tres sillas</h2>
-<figure class="reader-diagram" aria-label="Dos sillas contra tres sillas"><figcaption class="diag-cap">Comparación Estructural: Dos Sillas vs. Tres Sillas</figcaption><div class="diag-list"><div class="diag-seq-row"><strong>Dos sillas (circuito cerrado):</strong> Área evaluada → [Elige y paga] Verificador firma limpio (tregua de honorarios).</div><div class="diag-seq-row"><strong>Tres sillas (tercera parte):</strong> Área evaluada → [Asignación aleatoria] Verificador (fondo central) ← [Contrachequeo ciego] Verificador independiente.</div></div></figure>
-
-<p>Antes, el economista David Rahman modeló por qué toda auditoría privada de dos partes tiende a una tregua silenciosa. En su teoría de contratos, quebrar esa colusión usa una tercera parte y casos trampa secretos —fallas conocidas sembradas al azar— pagando a quien verifica solo cuando coincide con un control independiente. En Gujarat, separar el pago y sumar 20 % de contrachequeos aleatorios funcionó como pariente empírico de esa tercera silla. Los síndicos de los pañeros de Rembrandt en la lámina de apertura —reunidos sobre un libro de muestras abierto— retratan el principio visual: la inspección permanece a la vista para que ningún sello se cierre en privado.</p>
-<h2 id="por-que-duplicar-controles-no-alcanza">Por qué duplicar controles no alcanza</h2>
-<p>Cuando la dirección sospecha desvíos, el reflejo es sumar carteles de alerta o duplicar auditorías internas. Más avisos con rechazos que filtran datos enseñan antes el atajo más rápido, y más visitas bajo el mismo lazo económico solo ensayan la firma limpia el doble de veces.</p>
-<blockquote>
-<p><strong>La jugada del lunes.</strong> Antes de aprobar el próximo cambio de sistema en tu entorno sintético de pruebas, corré tres ensayos con alguien ajeno al proyecto. Primero, ingresá conteos imposibles en cada pantalla ciega y borrá todo rechazo que insinúe el tope real. Segundo, mapeá quién elige y paga cada rol auditor, y separá el honorario del presupuesto directo del área. Tercero, escondé tres errores sintéticos en el lote de pruebas y medí si los detecta la regla o un revisor independiente antes de explicarlos.</p>
-</blockquote>
-<h2 id="instalar-pruebas-previas-de-estres-en-entorno-aislado">Instalar pruebas previas de estrés en entorno aislado</h2>
-<p>Para atajar estas brechas antes de salir en vivo, mi propuesta trata la prueba previa al cambio de sistema como una prueba previa en entorno aislado y no como una autopsia. Aislá cada ensayo sobre datos sintéticos sin tocar legajos reales ni tablas vivas del registro central. Quitá cifras objetivo en los rechazos, llevá el pago del auditor a un fondo central separado y evaluá a los revisores con lotes trampa ciegos antes del corte.</p>
-<h2 id="lo-que-esto-no-prueba">Lo que esto no prueba</h2>
-<ul>
-<li><strong>El experimento de Gujarat estudió plantas industriales en India</strong> durante dos años, en su mayoría textiles, no despliegues de software ni tu marco laboral.</li>
-<li><strong>El mecanismo de tres partes de Rahman es un modelo analítico</strong> cuyo alineamiento se quiebra si el tercer verificador también es capturado o ignorado.</li>
-<li><strong>Este control previo falla</strong> si los flujos probados en entorno aislado con rechazos opacos, presupuesto independiente y casos trampa ciegos sufren los mismos atajos tras salir en vivo que las pruebas funcionales estándar.</li>
-</ul>
-<p><strong>Una pregunta para tu firma previa al arranque.</strong> Si alguien de tu propia empresa pasara medio día intentando burlar el flujo nuevo sin romper una sola regla escrita, ¿qué pantalla o contrato cedería primero?</p>
-<p><strong>Notas</strong></p>
-<ul>
-<li>Escena compuesta de entorno de pruebas: armada a partir de los criterios de desafío previo del autor; no describe un establecimiento puntual.</li>
-<li>Dos equipos rojos: gobernanza de riesgos en IA generativa en NIST AI 600-1, 2024, MP-5.1-005 y MS-1.3-003; desafío independiente al plan y regla de «los superiores hablan al final» en UK Ministry of Defence, Development, Concepts and Doctrine Centre, <em>Red Teaming Handbook</em>, 3.ª ed., 2021, párrs. 1.9–1.10 y 3.10–3.12.</li>
-<li>Tácticas de resistencia: Abdalla, M. 2025. "$100,000 or the Robot Gets it! Tech Workers' Resistance Guide: Tech Worker Actions, History, Risks, Impacts, and the Case for a Radical Flank." <em>AAAI/ACM Conference on AI, Ethics, and Society</em> / arXiv:2508.08084 (auditoría de autor único sobre 153 acciones de Google y Microsoft en diarios de EE. UU. —cero casos de cumplimiento malicioso— y escalamiento <em>Best-Worst</em> sobre 37 tácticas evaluadas por cinco activistas anotadores).</li>
-<li>Buzón e irregularidades en Daihatsu: Informe Ejecutivo del Comité Tercero Independiente (20 de diciembre de 2023) y comunicado oficial de investigación de Daihatsu Motor Co., Ltd. (20 de diciembre de 2023): 174 irregularidades en 25 categorías de ensayo y 64 modelos más 3 motores; 1.968 reportes en el buzón <em>Internal voices</em> (ene. 2011–jun. 2023) sin denuncias de fraude de ensayos, cerca de 60 % remitidos de vuelta al área de origen y sin respuesta a reportantes anónimos.</li>
-<li>Legalismo y Qing frente a Tokugawa: Pines, Y. "Legalism in Chinese Philosophy." <em>Stanford Encyclopedia of Philosophy</em>, rev. 2023; Sng, T.-H., y C. Moriguchi. 2014. "Asia's Little Divergence: State Capacity in China and Japan before 1850." <em>Journal of Economic Growth</em> 19: 439–470. DOI 10.1007/s10887-014-9108-6 (citando a Ni y Van, 2006, para &gt;20 % en Qing frente a 1,0 %–1,6 % de soborno rutinario y pico de 12,8 % en Osaka en 1794).</li>
-<li>Experimento de Gujarat: Duflo, E., M. Greenstone, R. Pande y N. Ryan. 2013. "Truth-telling by third-party audits and the response of polluting firms: Experimental evidence from India." <em>3ie Impact Evaluation Report 10</em>, oct. 2013, DOI 10.23846/ow2094 (versión abierta del estudio publicado en <em>Quarterly Journal of Economics</em>: 473 plantas, 91 % textiles; fondo fijo de INR 45.000 en el año 1 y terciles por precisión en el año 2; reportes falsos reducidos 81 % vía <code>-0,234***</code> sobre exceso de <code>0,288***</code> en Tabla A5 Panel B).</li>
-<li>Mecanismo tripartito: Rahman, D. 2010/2012. "But Who Will Monitor the Monitor?" Manuscrito de trabajo de la <em>University of Minnesota</em>, 6 de septiembre de 2010 (versión revisada en notas del proyecto; publicado luego en <em>American Economic Review</em>).</li>
-</ul>
-<p><strong>Imagen.</strong> Dominio público: Rembrandt van Rijn, <em>Los síndicos de los pañeros</em> (<em>De Staalmeesters</em>), 1662. Rijksmuseum, Ámsterdam, SK-C-6, préstamo de la ciudad de Ámsterdam, vía Wikimedia Commons.</p>
-      </article>
-    </main>
-  </div>
+<body>
+  <main>
+    <h1>Page moved</h1>
+    <p>This page now redirects to <a href="https://esstipi-debug.github.io/landpage/">https://esstipi-debug.github.io/landpage/</a>.</p>
+  </main>
 </body>
 </html>

@@ -1,177 +1,24 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="only dark">
-  <meta name="darkreader-lock">
-  <title>Análisis STPA Formal: Control Seguro de Escritura de Agentes de IA en ERP | Marcos Stipicich</title>
-  <meta name="description" content="Análisis STPA Formal: Control Seguro de Escritura de Agentes de IA en ERP">
-  <link rel="stylesheet" href="../portfolio.css">
+  <title>Redirecting · Marcos Stipicich</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://esstipi-debug.github.io/landpage/">
+  <meta http-equiv="refresh" content="0; url=https://esstipi-debug.github.io/landpage/">
+  <script>window.location.replace("https://esstipi-debug.github.io/landpage/");</script>
+  <style>
+    body { margin: 0; background: #ffffff; color: #111827; font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+    main { max-width: 36rem; margin: 16vh auto 0; padding: 0 1.25rem; }
+    h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    a { color: #1d4ed8; }
+  </style>
 </head>
-<body class="reader-body">
-  <a class="skip" href="#reader-main">Ir al contenido</a>
-  <header class="site-header reader-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../index.html">Marcos Stipicich</a>
-      <nav class="reader-nav" aria-label="Navegación del lector">
-        <a class="btn btn-ghost reader-btn" href="../index.html#projects">Volver a Sistemas</a>
-        <a class="btn btn-ghost reader-btn" href="../index.html#library">Biblioteca Técnica</a>
-        
-        <a class="btn btn-ghost reader-btn" href="../index.html">Inicio del Portafolio</a>
-      </nav>
-    </div>
-  </header>
-  <div class="wrap reader-shell">
-    <aside class="reader-toc" aria-label="Contenido">
-      <div class="reader-toc-box">
-        <p class="reader-toc-title">Contenido</p>
-        <div class="toc">
-<ul>
-<li><a href="#analisis-stpa-formal-control-seguro-de-escritura-de-agentes-de-ia-en-erp-kern-erp-ilustrado-con-movimientos-sap-aplicable-a-odoo">Análisis STPA Formal: Control Seguro de Escritura de Agentes de IA en ERP (Kern → ERP, ilustrado con movimientos SAP; aplicable a Odoo)</a><ul>
-<li><a href="#1-definicion-del-proposito-del-analisis">1. Definición del Propósito del Análisis</a><ul>
-<li><a href="#11-perdidas-a-nivel-de-sistema-system-losses-l">1.1 Pérdidas a Nivel de Sistema (System Losses - L)</a></li>
-<li><a href="#12-peligros-a-nivel-de-sistema-system-hazards-h">1.2 Peligros a Nivel de Sistema (System Hazards - H)</a></li>
-<li><a href="#13-restricciones-de-seguridad-del-sistema-system-safety-constraints-ssc">1.3 Restricciones de Seguridad del Sistema (System Safety Constraints - SSC)</a></li>
-</ul>
-</li>
-<li><a href="#2-estructura-de-control-jerarquica-hierarchical-control-structure">2. Estructura de Control Jerárquica (Hierarchical Control Structure)</a><ul>
-<li><a href="#componentes-de-control-y-modelos-de-proceso">Componentes de Control y Modelos de Proceso</a></li>
-</ul>
-</li>
-<li><a href="#3-identificacion-de-acciones-de-control-inseguras-ucas">3. Identificación de Acciones de Control Inseguras (UCAs)</a></li>
-<li><a href="#4-escenarios-de-perdida-loss-scenarios-y-mecanismos-de-mitigacion">4. Escenarios de Pérdida (Loss Scenarios) y Mecanismos de Mitigación</a><ul>
-<li><a href="#escenario-1-deriva-del-modelo-de-proceso-del-agente-process-model-flaw">Escenario 1: Deriva del Modelo de Proceso del Agente (Process Model Flaw)</a></li>
-<li><a href="#escenario-2-retraso-de-retroalimentacion-en-la-capacidad-de-inspeccion-feedback-delay">Escenario 2: Retraso de Retroalimentación en la Capacidad de Inspección (Feedback Delay)</a></li>
-<li><a href="#escenario-3-ataque-por-repeticion-o-desincronizacion-de-relojes-replay-clock-skew">Escenario 3: Ataque por Repetición o Desincronización de Relojes (Replay / Clock Skew)</a></li>
-</ul>
-</li>
-<li><a href="#5-rubrica-de-conformidad-stpa-para-la-version-11-del-paper">5. Rúbrica de Conformidad STPA para la Versión 1.1 del Paper</a></li>
-</ul>
-</li>
-</ul>
-</div>
-
-      </div>
-    </aside>
-    <main id="reader-main" class="reader-main">
-      <aside class="reader-banner" role="note">
-        <strong>Nota de Alcance y Procedencia (Oct 2026):</strong> Esta vista preserva la especificación técnica de octubre de 2026. Las referencias a códigos de movimiento SAP (<code>BWART 103/105/124</code>) ilustran exclusivamente semántica contable de referencia — nunca operé SAP ni Oracle en producción (verificado sobre esquemas sintéticos SQLite y borradores locales en Odoo XML-RPC). Para el conteo auditado vigente de pruebas (<code>11,388</code> en verde en el motor determinista y <code>1,197</code> en verde en el kit open-source de recepción), consulta <a href="../index.html#projects">Proyectos Verificados</a>.
-      </aside>
-      <article class="reader-article">
-        <h1 id="analisis-stpa-formal-control-seguro-de-escritura-de-agentes-de-ia-en-erp-kern-erp-ilustrado-con-movimientos-sap-aplicable-a-odoo">Análisis STPA Formal: Control Seguro de Escritura de Agentes de IA en ERP (Kern <span class="reader-math">→</span> ERP, ilustrado con movimientos SAP; aplicable a Odoo)</h1>
-<blockquote>
-<p><strong>Capa: TÉCNICA / ESPECIFICACIÓN FORMAL</strong><br />
-<strong>Estándar:</strong> STPA Handbook (Leveson &amp; Thomas, MIT, 2018)<br />
-<strong>Sistema Bajo Análisis:</strong> Ruta de mutación transaccional gobernada por modelos probabilísticos hacia sistemas de registro de inventario (ERP Odoo / WMS).<br />
-<strong>Objetivo:</strong> Demostrar el análisis formal de seguridad sistémica exigido para la validación del whitepaper ante la comunidad STAMP/STPA (MIT PSAS).</p>
-</blockquote>
-<hr />
-<h2 id="1-definicion-del-proposito-del-analisis">1. Definición del Propósito del Análisis</h2>
-<p>El objetivo de este análisis STPA (<em>Systems-Theoretic Process Analysis</em>) es identificar las condiciones operativas y las interacciones de control bajo las cuales un agente probabilístico de IA (<span class="reader-math">σ<sup>2</sup> &gt; 0</span>) puede inducir estados inseguros en la base de datos transaccional de una bodega o centro de distribución, derivando en pérdidas financieras o físicas irreversibles.</p>
-<p><em>Nota de correspondencia transaccional:</em> Este análisis se formula utilizando la nomenclatura canónica de movimientos SAP (<code>BWART 103</code>, <code>105</code>, <code>124</code>) como semántica formal de referencia para distinguir stock bloqueado en muelle, liberación valorada a libre utilización y devolución a proveedor; en Odoo y WMS equivalentes, mapea directamente a operaciones de ubicación de cuarentena (<code>WH/Input/Quarantine</code>), transferencia interna a stock vendible (<code>WH/Stock</code>) y albarán de devolución a proveedor (<code>WH/Output/Return</code>).</p>
-<h3 id="11-perdidas-a-nivel-de-sistema-system-losses-l">1.1 Pérdidas a Nivel de Sistema (System Losses - <span class="reader-math">L</span>)</h3>
-<ul>
-<li><strong><span class="reader-math">L<sub>1</sub></span> (Pérdida Financiera por Inconsistencia Contable):</strong> Desbalance patrimonial o discrepancia monetaria no reconciliada entre inventario físico y contabilidad general (violación de partida doble).</li>
-<li><strong><span class="reader-math">L<sub>2</sub></span> (Pérdida Operativa por Rotura de Cadena de Suministro):</strong> Parada de línea de producción o retraso crítico de despacho por quiebre de stock no detectado o falsas existencias (<em>phantom inventory</em>).</li>
-<li><strong><span class="reader-math">L<sub>3</sub></span> (Pérdida por Saturación Física de Instalaciones):</strong> Atochamiento severo de andenes o zona de inspección que bloquea físicamente la operación y genera costos de sobrestadía (<em>demurrage</em>).</li>
-<li><strong><span class="reader-math">L<sub>4</sub></span> (Pérdida de Integridad Forense y Cumplimiento Legal):</strong> Imposibilidad de auditar la autoría de una mutación transaccional ante entes regulatorios (fiscal, aduanero o laboral).</li>
-</ul>
-<h3 id="12-peligros-a-nivel-de-sistema-system-hazards-h">1.2 Peligros a Nivel de Sistema (System Hazards - <span class="reader-math">H</span>)</h3>
-<ul>
-<li><strong><span class="reader-math">H<sub>1</sub></span>:</strong> El sistema autoriza o ejecuta una mutación en las tablas de inventario sin contrapartida contable válida bit a bit [<span class="reader-math">L<sub>1</sub></span>].</li>
-<li><strong><span class="reader-math">H<sub>2</sub></span>:</strong> El sistema compromete o asigna inventario físico que no ha sido físicamente verificado ni recibido en el muelle [<span class="reader-math">L<sub>1</sub>, L<sub>2</sub></span>].</li>
-<li><strong><span class="reader-math">H<sub>3</sub></span>:</strong> La tasa de liberación o ingreso de órdenes supera la capacidad física máxima de amortiguación de la zona de cuarentena/inspección [<span class="reader-math">L<sub>3</sub></span>].</li>
-<li><strong><span class="reader-math">H<sub>4</sub></span>:</strong> Se aplica una mutación irreversible en el ERP basada en telemetría corrupta, repetida (<em>replay attack</em>) o inferencia no supervisada de un modelo estocástico [<span class="reader-math">L<sub>1</sub>, L<sub>4</sub></span>].</li>
-</ul>
-<h3 id="13-restricciones-de-seguridad-del-sistema-system-safety-constraints-ssc">1.3 Restricciones de Seguridad del Sistema (System Safety Constraints - <span class="reader-math">SSC</span>)</h3>
-<ul>
-<li><strong><span class="reader-math">SSC<sub>1</sub></span>:</strong> Ninguna transacción de inventario debe registrarse en el ERP si el balance contable asociado (<span class="reader-math">Σ Débitos - Σ Créditos</span>) no es idénticamente cero [<span class="reader-math">H<sub>1</sub></span>].</li>
-<li><strong><span class="reader-math">SSC<sub>2</sub></span>:</strong> Ningún SKU debe transicionar al estado <code>AVAILABLE_FOR_SALE</code> (ATP <span class="reader-math">&gt; 0</span>) sin confirmación criptográfica de recepción física e inspección previa [<span class="reader-math">H<sub>2</sub></span>].</li>
-<li><strong><span class="reader-math">SSC<sub>3</sub></span>:</strong> La tasa de admisión de pedidos a inspección no debe exceder la capacidad física dimensionada <span class="reader-math">V</span> de la zona de peritaje [<span class="reader-math">H<sub>3</sub></span>].</li>
-<li><strong><span class="reader-math">SSC<sub>4</sub></span>:</strong> Toda acción de escritura debe contar con firma de hardware (HMAC), verificación de unicidad temporal (anti-replay) y, para mutaciones críticas, autorización explícita de un operador humano autenticado [<span class="reader-math">H<sub>4</sub></span>].</li>
-</ul>
-<hr />
-<h2 id="2-estructura-de-control-jerarquica-hierarchical-control-structure">2. Estructura de Control Jerárquica (Hierarchical Control Structure)</h2>
-<figure class="reader-diagram" aria-label="Esquema Arquitectónico 1"><figcaption class="diag-cap">Esquema Arquitectónico 1</figcaption><div class="diag-groups"><div class="diag-group"><div class="diag-group-title">1. Capa de Supervisión Humana</div><div class="diag-node">Operador de Muelle / Supervisor de Bodega</div></div><div class="diag-group"><div class="diag-group-title">2. Capa Agéntica Probabilística (Plano 2)</div><div class="diag-node">Orquestador Agéntico (agente de Kern)</div></div><div class="diag-group"><div class="diag-group-title">3. Capa Determinista de Guardrail (Plano 3)</div><div class="diag-node">Motor Determinista FSM Gate &amp; Contratos Tipados</div><div class="diag-node">Gestor de Capacidad de Cuarentena (Little)</div></div><div class="diag-group"><div class="diag-group-title">4. Capa de Ejecución y Física (Plano 1)</div><div class="diag-node">Base de Datos / API Transaccional (Odoo ERP)</div><div class="diag-node">Balanza Industrial HMAC / Sensores de Muelle</div></div></div><div class="diag-list"><div class="diag-seq-row">Operador de Muelle / Supervisor de Bodega → [Autorización manual / Firma electrónica (Nivel 4)] Motor Determinista FSM Gate &amp; Contratos Tipados</div><div class="diag-seq-row">Orquestador Agéntico (agente de Kern) → [Propuesta de mutación (Nivel 2/3)] Motor Determinista FSM Gate &amp; Contratos Tipados</div><div class="diag-seq-row">Motor Determinista FSM Gate &amp; Contratos Tipados → [Ejecución de mutación validada] Base de Datos / API Transaccional (Odoo ERP)</div><div class="diag-seq-row">Balanza Industrial HMAC / Sensores de Muelle → [Telemetría física firmada (Peso / Timestamp)] Motor Determinista FSM Gate &amp; Contratos Tipados</div><div class="diag-seq-row">Base de Datos / API Transaccional (Odoo ERP) → [Confirmación de asiento / Código de error] Motor Determinista FSM Gate &amp; Contratos Tipados</div><div class="diag-seq-row">Motor Determinista FSM Gate &amp; Contratos Tipados → [Feedback determinista / Rechazo ruidoso] Orquestador Agéntico (agente de Kern)</div><div class="diag-seq-row">Motor Determinista FSM Gate &amp; Contratos Tipados → [Alertas de excepción / Cuarentena llena] Operador de Muelle / Supervisor de Bodega</div><div class="diag-seq-row">Balanza Industrial HMAC / Sensores de Muelle → [Lectura cruda de báscula] Operador de Muelle / Supervisor de Bodega</div></div></figure>
-
-<h3 id="componentes-de-control-y-modelos-de-proceso">Componentes de Control y Modelos de Proceso</h3>
-<ol>
-<li><strong>Controlador Humano:</strong> Mantiene el modelo mental de la operación física en el piso. Dispone de autoridad de veto y firma final en transacciones de Nivel 4 (irreversibles).</li>
-<li><strong>Controlador Agéntico (agente de Kern):</strong> Infiere clasificaciones, propone recepciones y genera drafts de asientos. Su <em>process model</em> es probabilístico y sujeto a alucinación o deriva de contexto.</li>
-<li><strong>Controlador Determinista (FSM Gate):</strong> Aplica la lógica constitucional. No optimiza: bloquea o permite de forma booleana en función de invariantes matemáticos y físicos.</li>
-<li><strong>Actuador (Odoo API / DB):</strong> Ejecuta <code>INSERT</code> / <code>UPDATE</code> solo ante payloads pre-firmados por el FSM Gate.</li>
-</ol>
-<hr />
-<h2 id="3-identificacion-de-acciones-de-control-inseguras-ucas">3. Identificación de Acciones de Control Inseguras (UCAs)</h2>
-<p>Siguiendo el estándar STPA, se analizan las cuatro formas canónicas en que una acción de control puede ser insegura:</p>
-<table>
-<thead>
-<tr>
-<th>Acción de Control</th>
-<th>Tipo 1: No proporcionar la acción causa peligro</th>
-<th>Tipo 2: Proporcionar la acción causa peligro</th>
-<th>Tipo 3: Proporcionar muy temprano, muy tarde o fuera de orden</th>
-<th>Tipo 4: Detener demasiado pronto o aplicar demasiado tiempo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong><code>EMIT_WRITE_PAYLOAD</code></strong>  <br><em>(Agente <span class="reader-math">→</span> ERP)</em></td>
-<td>N/A (el sistema no se degrada a peligro si el agente omite escribir; requiere fallback humano).</td>
-<td><strong>UCA-1:</strong> El agente emite escritura directa al ERP alterando stock sin haber pasado por el FSM Gate [<span class="reader-math">H<sub>1</sub>, H<sub>4</sub></span>].</td>
-<td><strong>UCA-2:</strong> El agente envía la mutación de recepción antes de que la balanza física confirme el pesaje en andén [<span class="reader-math">H<sub>2</sub></span>].</td>
-<td><strong>UCA-3:</strong> El agente reintenta indefinidamente una mutación fallida generando entradas contables duplicadas [<span class="reader-math">H<sub>1</sub>, H<sub>4</sub></span>].</td>
-</tr>
-<tr>
-<td><strong><code>VALIDATE_DOUBLE_ENTRY</code></strong>  <br><em>(FSM Gate)</em></td>
-<td><strong>UCA-4:</strong> El FSM omite la validación de balance contable bit a bit debido a un timeout o bypass de excepción [<span class="reader-math">H<sub>1</sub></span>].</td>
-<td><strong>UCA-5:</strong> El FSM aprueba un asiento con partida descuadrada debido a redondeo numérico flotante permisivo [<span class="reader-math">H<sub>1</sub></span>].</td>
-<td>N/A</td>
-<td>N/A</td>
-</tr>
-<tr>
-<td><strong><code>ENFORCE_QUARANTINE_CAPACITY</code></strong>  <br><em>(Buffer Manager)</em></td>
-<td><strong>UCA-6:</strong> No bloquear nuevos ingresos cuando la bahía de inspección alcanza la capacidad <span class="reader-math">V</span> [<span class="reader-math">H<sub>3</sub></span>].</td>
-<td>N/A</td>
-<td><strong>UCA-7:</strong> Activar el protocolo <code>OVERFLOW_IMPUTED</code> tardíamente cuando los camiones ya colapsaron el patio de maniobras [<span class="reader-math">H<sub>3</sub></span>].</td>
-<td><strong>UCA-8:</strong> Mantener bloqueada la entrada de camiones después de que la zona de inspección liberó espacio [<span class="reader-math">L<sub>2</sub></span>].</td>
-</tr>
-<tr>
-<td><strong><code>REQUEST_HUMAN_SIGN_OFF</code></strong>  <br><em>(FSM Gate <span class="reader-math">→</span> Supervisor)</em></td>
-<td><strong>UCA-9:</strong> El sistema omite solicitar aprobación humana para una anulación de factura o ajuste mayor a USD 1,000 [<span class="reader-math">H<sub>4</sub></span>].</td>
-<td>N/A</td>
-<td><strong>UCA-10:</strong> Se presenta la solicitud de firma después de haber ejecutado la mutación transaccional preliminar [<span class="reader-math">H<sub>4</sub></span>].</td>
-<td><strong>UCA-11:</strong> Expiración prematura del token de aprobación (TTL <span class="reader-math">&lt; 30</span> s) que induce al operario a crear atajos operativos [<span class="reader-math">L<sub>2</sub></span>].</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="4-escenarios-de-perdida-loss-scenarios-y-mecanismos-de-mitigacion">4. Escenarios de Pérdida (Loss Scenarios) y Mecanismos de Mitigación</h2>
-<h3 id="escenario-1-deriva-del-modelo-de-proceso-del-agente-process-model-flaw">Escenario 1: Deriva del Modelo de Proceso del Agente (Process Model Flaw)</h3>
-<ul>
-<li><strong>Causalidad:</strong> El agente asume que una orden de compra fue totalmente entregada porque el proveedor subió un albarán digital en PDF, e intenta emitir un asiento <code>BWART 105</code> (liberación desde stock bloqueado) sin que la carga haya sido descargada.</li>
-<li><strong>Mitigación Arquitectónica:</strong> El autómata FSM del Plano 3 define una topología de estados donde <code>CLEARED</code> no tiene transición directa desde <code>ANNOUNCED</code>. Es físicamente imposible transicionar sin el evento telemétrico firmado <code>TELEMETRY_WEIGHT_CAPTURED</code>.</li>
-</ul>
-<h3 id="escenario-2-retraso-de-retroalimentacion-en-la-capacidad-de-inspeccion-feedback-delay">Escenario 2: Retraso de Retroalimentación en la Capacidad de Inspección (Feedback Delay)</h3>
-<ul>
-<li><strong>Causalidad:</strong> Una aceleración transaccional inducida por agentes clasifica camiones a alta velocidad; la tasa de rechazo temporal sube de 2% a 15%, pero el sistema no recalcula la acumulación en la zona de cuarentena hasta el cierre de turno. Los bultos saturan el andén y bloquean las vías de escape de grúas horquilla.</li>
-<li><strong>Mitigación Arquitectónica:</strong> Implementación estricta de la cota <span class="reader-math">V</span> derivada de la Ley de Little (<span class="reader-math">L = λ W</span>). El gestor de capacidad del FSM descuenta en tiempo real los metros cuadrados disponibles en cada asignación a peritaje. Si <span class="reader-math">Stock<sub>cuarentena</sub> ≥ V</span>, la compuerta rechaza transacciones entrantes con error <code>QUARANTINE_OVERFLOW</code>.</li>
-</ul>
-<h3 id="escenario-3-ataque-por-repeticion-o-desincronizacion-de-relojes-replay-clock-skew">Escenario 3: Ataque por Repetición o Desincronización de Relojes (Replay / Clock Skew)</h3>
-<ul>
-<li><strong>Causalidad:</strong> Una intermitencia de red en las pistolas RF o terminales de andén provoca el reenvío de un payload telemétrico ya procesado 10 minutos antes, duplicando el inventario físico en el ERP.</li>
-<li><strong>Mitigación Arquitectónica:</strong> Verificación anti-replay estricta: almacenamiento de un histórico determinista de <code>transaction_id</code> procesados en ventana de tiempo y verificación de monotonicidad estricta en las marcas de tiempo firmadas.</li>
-</ul>
-<hr />
-<h2 id="5-rubrica-de-conformidad-stpa-para-la-version-11-del-paper">5. Rúbrica de Conformidad STPA para la Versión 1.1 del Paper</h2>
-<p>Este análisis formal transforma la mención declarativa de STPA en una especificación auditable:
-1. <strong>Pérdidas y Peligros:</strong> Definidos formalmente (<span class="reader-math">L<sub>1</sub>-L<sub>4</sub></span>, <span class="reader-math">H<sub>1</sub>-H<sub>4</sub></span>).
-2. <strong>Estructura de Control:</strong> Diagramada en 4 niveles con separación estricta entre control estocástico y guardrails deterministas.
-3. <strong>UCAs:</strong> Matriz de 11 acciones de control inseguras cubriendo omisión, comisión, desfase temporal y duración.
-4. <strong>Mitigaciones:</strong> Enlazadas a las baterías de tests de <code>test_gemba_invariants.py</code> y <code>core_event_contracts.py</code>.</p>
-      </article>
-    </main>
-  </div>
+<body>
+  <main>
+    <h1>Page moved</h1>
+    <p>This page now redirects to <a href="https://esstipi-debug.github.io/landpage/">https://esstipi-debug.github.io/landpage/</a>.</p>
+  </main>
 </body>
 </html>

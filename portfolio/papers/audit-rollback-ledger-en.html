@@ -3,102 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="only dark">
-  <meta name="darkreader-lock">
-  <title>Audit, Undo Snapshots &amp; 90-Day Ledger Verification | Marcos Stipicich</title>
-  <meta name="description" content="How event-envelope/1 SHA-256 hash chains, Ed25519 staging leases, and local Odoo draft rollback bound autonomous writebacks.">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../portfolio.css">
+  <title>Redirecting · Marcos Stipicich</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://esstipi-debug.github.io/landpage/">
+  <meta http-equiv="refresh" content="0; url=https://esstipi-debug.github.io/landpage/">
+  <script>window.location.replace("https://esstipi-debug.github.io/landpage/");</script>
+  <style>
+    body { margin: 0; background: #ffffff; color: #111827; font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+    main { max-width: 36rem; margin: 16vh auto 0; padding: 0 1.25rem; }
+    h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    a { color: #1d4ed8; }
+  </style>
 </head>
-<body class="reader-body">
-  <a class="skip" href="#reader-main">Skip to content</a>
-  <header class="site-header reader-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../index.html">Marcos Stipicich</a>
-      <nav class="reader-nav" aria-label="Reader navigation">
-        <a class="btn btn-ghost reader-btn" href="../index.html#projects">Back to Systems</a>
-        <a class="btn btn-ghost reader-btn" href="../index.html#library">Technical Library</a>
-        <a class="btn btn-ghost reader-btn" href="auditoria-rollback-ledger-es.html">Ver en Español</a>
-        <a class="btn btn-ghost reader-btn" href="../index.html">Portfolio Home</a>
-      </nav>
-    </div>
-  </header>
-  <div class="wrap reader-shell">
-    <aside class="reader-toc" aria-label="Contents">
-      <div class="reader-toc-box">
-        <p class="reader-toc-title">Contents</p>
-        <div class="toc">
-<ul>
-<li><a href="#1-public-event-envelope1-hash-chained-ledger">1. Public event-envelope/1 Hash-Chained Ledger</a></li>
-<li><a href="#2-digital-twin-draft-undo-writeback-rollback-kern">2. Digital-Twin Draft Undo &amp; Writeback Rollback (kern)</a></li>
-<li><a href="#3-90-day-drift-audit-checklist">3. 90-Day Drift Audit Checklist</a></li>
-<li><a href="#4-source-references">4. Source References</a></li>
-</ul>
-</div>
-
-      </div>
-    </aside>
-    <main id="reader-main" class="reader-main">
-      <aside class="reader-banner" role="note">
-        <strong>Control Plane Stage 05 Specification:</strong> Public <code>event-envelope/1</code> hash chain (<code>25</code> MIT tests passing) + private <code>kern</code> writeback rollback &amp; 120s Ed25519 leases (<code>11,388</code> passing tests, <code>0</code> paying clients).
-      </aside>
-      <article class="reader-article">
-        <h1>Audit, Undo Snapshots &amp; 90-Day Ledger Verification</h1>
-        <blockquote>
-<p><strong>Scope Notice:</strong> Stage 05 of the Deterministic Control Plane pairing public hash-chained provenance logs (<code>esstipi-debug/mellon</code>, MIT, <code>25</code> passing envelope tests) with private replenishment staging &amp; rollback governance (<code>kern</code>, <code>11,388</code> passing tests <code>@ dca4e31</code>, <code>0</code> paying clients).</p>
-</blockquote>
-<h2 id="1-public-event-envelope1-hash-chained-ledger">1. Public <code>event-envelope/1</code> Hash-Chained Ledger</h2>
-<p>Implemented in pure Python standard library (<code>contracts/event-envelope/envelope.py</code>, verified across <code>25</code> contract and adversarial rejection tests):</p>
-<pre><code class="language-python">CONTRACT = &quot;event-envelope/1&quot;
-GENESIS = &quot;GENESIS&quot;
-KINDS = (&quot;record&quot;, &quot;alert&quot;, &quot;proposal&quot;, &quot;signature&quot;, &quot;execution&quot;, &quot;undo&quot;)
-SIGNED_KINDS = (&quot;signature&quot;, &quot;execution&quot;, &quot;undo&quot;)
-
-def _reject_floats(value: Any, path: str) -&gt; None:
-    if isinstance(value, float):
-        raise ValueError(f&quot;{path}: floating-point number {value!r}; use an integer or a decimal string&quot;)
-</code></pre>
-<ul>
-<li><strong>Strict Kind &amp; Signature Linking:</strong> Any state mutation (<code>execution</code>) or compensation (<code>undo</code>) must reference a valid <code>signature_ref</code> naming the approving <code>person</code>, <code>agent</code>, or <code>system</code> seal.</li>
-<li><strong>No Floating-Point Drift:</strong> Canonical JSON serialization rejects IEEE-754 floats fail-closed, requiring fixed integers or decimal strings prior to SHA-256 payload hashing.</li>
-<li><strong>Tamper-Evident Chain:</strong> Every event pins <code>prev_hash</code> (<code>GENESIS</code> at <code>seq=1</code>) and canonical <code>hash</code>; full stream replay validates monotonically in <code>verify_stream()</code>.</li>
-</ul>
-<h2 id="2-digital-twin-draft-undo-writeback-rollback-kern">2. Digital-Twin Draft Undo &amp; Writeback Rollback (<code>kern</code>)</h2>
-<table>
-<thead>
-<tr>
-<th>Control Mechanism</th>
-<th>Runtime Behavior Verified in Tests</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Ed25519 / HMAC-SHA256 Staging</strong></td>
-<td>Draft POs lock with a <code>120s</code> Ed25519 signature window (<code>900s</code> legacy policy) and <code>NonceReplayDetected</code> protection.</td>
-</tr>
-<tr>
-<td><strong>CAS + Lease Fencing</strong></td>
-<td>Optimistic compare-and-swap plus lease validation reject concurrent stale approvals before reaching ERP XML-RPC transport.</td>
-</tr>
-<tr>
-<td><strong>Odoo <code>draft</code> Undo Path</strong></td>
-<td>Tested locally against Odoo XML-RPC <code>draft</code> PO fixtures (<code>0</code> live production ERPs); reversal records an explicit <code>undo</code> envelope linked to prior state snapshots.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="3-90-day-drift-audit-checklist">3. 90-Day Drift Audit Checklist</h2>
-<ol>
-<li><strong>Snapshot Replay:</strong> Re-run <code>python contracts/event-envelope/envelope.py verify STREAM.jsonl</code> across archived writeback logs (<code>0</code> broken chain links allowed).</li>
-<li><strong>Override &amp; Rubber-Stamp Check:</strong> Audit approval latency distribution and fallback (<code>None</code> vs. silent zero) counters against baseline shift volume.</li>
-<li><strong>Rule Calibration:</strong> Re-measure fill rate, unplanned expedite share, and workaround rates against pre-cutover floor baselines; retire rules that induce shadow spreadsheets.</li>
-</ol>
-<h2 id="4-source-references">4. Source References</h2>
-<ul>
-<li>Public contract &amp; <code>25</code> verification tests: <a href="https://github.com/esstipi-debug/mellon/blob/master/contracts/event-envelope/envelope.py">contracts/event-envelope/envelope.py</a> (<code>MIT</code> licence).</li>
-<li>Full test audit record: <a href="operational-record-synthesis-en.html">Operational Record Synthesis</a>.</li>
-</ul>
-      </article>
-    </main>
-  </div>
+<body>
+  <main>
+    <h1>Page moved</h1>
+    <p>This page now redirects to <a href="https://esstipi-debug.github.io/landpage/">https://esstipi-debug.github.io/landpage/</a>.</p>
+  </main>
 </body>
 </html>

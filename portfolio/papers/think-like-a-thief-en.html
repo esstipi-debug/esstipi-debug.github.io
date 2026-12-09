@@ -3,95 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="only dark">
-  <meta name="darkreader-lock">
-  <title>Think Like a Thief | Marcos Stipicich</title>
-  <meta name="description" content="Why pre-launch testing that only checks software crashes leaves open leaky UI thresholds and two-party audit loops.">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../portfolio.css">
+  <title>Redirecting · Marcos Stipicich</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://esstipi-debug.github.io/landpage/">
+  <meta http-equiv="refresh" content="0; url=https://esstipi-debug.github.io/landpage/">
+  <script>window.location.replace("https://esstipi-debug.github.io/landpage/");</script>
+  <style>
+    body { margin: 0; background: #ffffff; color: #111827; font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+    main { max-width: 36rem; margin: 16vh auto 0; padding: 0 1.25rem; }
+    h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    a { color: #1d4ed8; }
+  </style>
 </head>
-<body class="reader-body">
-  <a class="skip" href="#reader-main">Skip to content</a>
-  <header class="site-header reader-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../index.html">Marcos Stipicich</a>
-      <nav class="reader-nav" aria-label="Reader navigation">
-        <a class="btn btn-ghost reader-btn" href="../index.html#projects">Back to Systems</a>
-        <a class="btn btn-ghost reader-btn" href="../index.html#library">Technical Library</a>
-        <a class="btn btn-ghost reader-btn" href="pensar-como-ladron-es.html">Ver en Español</a>
-        <a class="btn btn-ghost reader-btn" href="../index.html">Portfolio Home</a>
-      </nav>
-    </div>
-  </header>
-  <div class="wrap reader-shell">
-    <aside class="reader-toc" aria-label="Contents">
-      <div class="reader-toc-box">
-        <p class="reader-toc-title">Contents</p>
-        <div class="toc">
-<ul>
-<li><a href="#two-doors-in-the-sandbox">Two doors in the sandbox</a></li>
-<li><a href="#from-crashing-code-to-breaking-the-plan">From crashing code to breaking the plan</a></li>
-<li><a href="#from-imperial-courts-to-gujarat-factories">From imperial courts to Gujarat factories</a></li>
-<li><a href="#two-seats-against-three-seats">Two seats against three seats</a></li>
-<li><a href="#why-doubling-checks-does-not-fix-it">Why doubling checks does not fix it</a></li>
-<li><a href="#install-pre-cutover-stress-checks-in-staging">Install pre-cutover stress checks in staging</a></li>
-<li><a href="#what-this-doesnt-prove">What this doesn't prove</a></li>
-</ul>
-</div>
-
-      </div>
-    </aside>
-    <main id="reader-main" class="reader-main">
-      <aside class="reader-banner" role="note">
-        <strong>Field Operations Chapter (EN):</strong> Pre-cutover workaround &amp; three-party audit mechanics grounded in NIST AI 600-1, UK MoD Red Teaming Handbook, Duflo et al. Gujarat RCT, and Rahman (2012).
-      </aside>
-      <article class="reader-article">
-        <h1>Think Like a Thief</h1>
-        <p>Most pre-launch tests ask whether the software crashes. In practice, a rollout often fails through the rules nobody broke.</p>
-<h2 id="two-doors-in-the-sandbox">Two doors in the sandbox</h2>
-<p>Picture a pre-launch review in an isolated test environment loaded with synthetic data. This walkthrough is a composite scenario built from staging reviews, not a single facility. The system passes every integration script.</p>
-<p>Two reviewers sit down who did not build it: a supervisor from the opposite shift and a finance analyst. They are told to play ordinary roles and defeat the new workflow without touching a line of code.</p>
-<p>On the blind receiving screen—built to require a physical box count—the supervisor types an absurd quantity, 9,999 cases. The screen answers politely: maximum per pallet is 240 cases. Within ten seconds, any hurried clerk knows the ceiling to enter. Next, the finance analyst reads the monthly inventory-shrinkage audit clause and spots one line in the contract: the plant being scored picks its verifier and negotiates the fee. If left unchanged at go-live, within a quarter strict checkers stop getting called, and the certificates arrive spotless while the dock works as before.</p>
-<p><strong>Testing only whether software runs leaves intact two quiet loopholes without any rule broken: a screen that leaks its threshold and a two-party check where the audited unit pays its checker.</strong></p>
-<h2 id="from-crashing-code-to-breaking-the-plan">From crashing code to breaking the plan</h2>
-<p>Modern generative-AI governance frameworks, such as NIST AI 600-1, center red-teaming on testing models and deployment risks before release. An older planning tradition documented by the British Ministry of Defence uses an independent red team—or structured challenger habits—to attack an organization's own operational plans and assumptions before execution begins, keeping evaluators separate from builders.</p>
-<p>At a software cutover, operational resistance rarely looks like hacking a firewall. It looks like Monday-to-Friday staff obeying written clauses while protecting themselves. Reviewing 153 U.S. newspaper actions across two technology giants, Mohamed Abdalla found zero press reports of malicious literal compliance. Across 37 tactics rated by five activist annotators, that rule-bound family ranked near lowest risk with the lowest perceived impact. On live rollouts, following every handbook rule to the letter leaves no walkout and breaks no clause.</p>
-<p>Asking a crowded launch meeting whether a workflow has loopholes fails in a similar quiet way. At Japan's Daihatsu, an independent committee investigating 174 certification irregularities across 25 test categories checked 1,968 internal hotline reports. None disclosed test fraud: about 60% were delegated back to the originating department, and anonymous senders got no feedback. Confronting managers openly in a group invites silence, whereas structured rounds where senior leaders speak last—paired with external intake—protect candid floor warnings.</p>
-<h2 id="from-imperial-courts-to-gujarat-factories">From imperial courts to Gujarat factories</h2>
-<p>Designing controls on the assumption of rational self-preservation is not modern cynicism. More than two millennia ago in China, Legalist writer Han Feizi warned against trusting virtuous officials alone, pairing clear public rules with cross-checks comparing declared duties against physical outputs. Yet rigid vertical punishment also fails when supervision chains grow long without independent eyes. Comparing premodern fiscal oversight, Tuan-Hwee Sng and Chiaki Moriguchi cited corruption-share estimates above 20% in Qing China's four-tier counties. In Tokugawa Japan's shallower two-tier domains, routine bribery ran at 1.0% to 1.6% and peaked at 12.8% in a 1794 Osaka case.</p>
-<p>More recently, Esther Duflo, Michael Greenstone, Rohini Pande and Nicholas Ryan ran a two-year randomized trial across 473 industrial plants in Gujarat, India, mostly in textiles. Under the standard system, plants in the control arm hired and paid third-party environmental auditors directly. Price competition pushed fees below laboratory sampling cost, honest checkers exited, and control auditors reported 68% compliance when independent checks measured 49%. A parallel trial arm doubling government inspections without fixing auditor incentives or enforcement failed to cut pollution significantly.</p>
-<p>The researchers broke that payment tie with random central assignment, a fixed central budget in year one before accuracy-linked pay tiers in year two, and independent rechecks on 20% of readings. Inflated compliance reporting dropped 81% against independent checks, and treated plants cut measured pollution.</p>
-<h2 id="two-seats-against-three-seats">Two seats against three seats</h2>
-<figure class="reader-diagram" aria-label="Two seats vs. three seats"><figcaption class="diag-cap">Control Topology: Two Seats vs. Three Seats</figcaption><div class="diag-list"><div class="diag-seq-row"><strong>Two seats (private loop):</strong> Audited unit → [Chooses &amp; pays] Checker signs clean.</div><div class="diag-seq-row"><strong>Three seats (third verifier):</strong> Audited unit → [Random central pool] Checker ← [Blind trap rechecks] Independent verifier.</div></div></figure>
-
-<p>Earlier, economist David Rahman modeled why private two-party auditing drifts toward a quiet truce. In his contract theory, breaking collusion uses a third party and secret trap cases—known failures planted at random—paying checkers only when their report matches an independent check. In Gujarat, splitting fee payment and adding 20% random rechecks worked as an empirical cousin to that third-seat rule. Rembrandt's cloth syndics—shown at the start of the chapter, gathered over an open guild sample book—capture the visual rule: inspection stays in plain view so no seal is settled in private.</p>
-<h2 id="why-doubling-checks-does-not-fix-it">Why doubling checks does not fix it</h2>
-<p>When leadership suspects shortcuts, the reflex is to add warning pop-ups or double internal audits. Extra prompts with leaky rejections teach the fastest workaround sooner, and more frequent visits under the same fee tie rehearse a clean signature twice as often.</p>
-<blockquote>
-<p><strong>The Monday move.</strong> Before approving your next cutover in synthetic staging, run three tests with someone outside the project team. First, enter impossible counts in every blind field and remove any rejection message that hints at the threshold. Second, map who picks and pays every audit role, and separate direct unit budgets from fee awards. Third, hide three synthetic errors in a staging batch and test whether either the rule or an independent reviewer spots them before you explain.</p>
-</blockquote>
-<h2 id="install-pre-cutover-stress-checks-in-staging">Install pre-cutover stress checks in staging</h2>
-<p>To address these loopholes before launch, my proposal treats pre-cutover testing like a pre-cutover staging check rather than a post-mortem. Isolate every run on synthetic data so neither real staff records nor live ledger tables are touched. Strip target numbers from error rejections, move auditor pay to a separate central pool, and score audit reviewers on blind trap batches before go-live.</p>
-<h2 id="what-this-doesnt-prove">What this doesn't prove</h2>
-<ul>
-<li><strong>The Gujarat trial studied industrial plants in India</strong> over two years, mostly textile mills, not enterprise software rollouts or your labor code.</li>
-<li><strong>Rahman's three-party mechanism is an analytical model</strong> whose incentive alignment breaks if the third verifier can also be captured or ignored.</li>
-<li><strong>This staging gate fails</strong> if workflows tested in staging with threshold-free rejections, separate central budgets and blind trap cases suffer the same workaround rate after launch as standard bug tests.</li>
-</ul>
-<p><strong>One question for your pre-launch sign-off.</strong> If a friendly insider spent half a day trying to beat your new workflow without breaking a single written rule, which screen or contract would break first?</p>
-<p><strong>Notes</strong></p>
-<ul>
-<li>Composite staging walkthrough: constructed from the author's pre-cutover deployment red-team criteria; not a single facility case.</li>
-<li>Two red teams: generative-AI risk governance in NIST AI 600-1, 2024, MP-5.1-005 and MS-1.3-003; independent organizational plan challenge and "seniors speak last" facilitation in UK Ministry of Defence, Development, Concepts and Doctrine Centre, <em>Red Teaming Handbook</em>, 3rd ed., 2021, paras. 1.9–1.10 and 3.10–3.12.</li>
-<li>Resistance tactics: Abdalla, M. 2025. "$100,000 or the Robot Gets it! Tech Workers' Resistance Guide: Tech Worker Actions, History, Risks, Impacts, and the Case for a Radical Flank." <em>AAAI/ACM Conference on AI, Ethics, and Society</em> / arXiv:2508.08084 (sole-authored audit of 153 Google and Microsoft U.S. newspaper actions—zero malicious-compliance reports—and Best-Worst Scaling across 37 tactics scored by five activist annotators).</li>
-<li>Daihatsu hotline and irregularities: Independent Third-Party Committee Investigation Report (Executive Summary, Dec. 20, 2023) and Daihatsu Motor Co., Ltd. official investigation release (Dec. 20, 2023): 174 irregularities across 25 test categories and 64 models plus 3 engines; 1,968 "Internal voices" hotline reports (Jan. 2011–June 2023) with zero test-fraud disclosures, roughly 60% delegated back to the originating department, and anonymous reporters denied results.</li>
-<li>Legalism and Qing vs. Tokugawa: Pines, Y. "Legalism in Chinese Philosophy." <em>Stanford Encyclopedia of Philosophy</em>, rev. 2023; Sng, T.-H., and C. Moriguchi. 2014. "Asia's Little Divergence: State Capacity in China and Japan before 1850." <em>Journal of Economic Growth</em> 19: 439–470. DOI 10.1007/s10887-014-9108-6 (citing Ni and Van, 2006, for &gt;20% Qing China corruption share vs. 1.0%–1.6% routine Tokugawa bribery and a 12.8% peak in 1794 Osaka).</li>
-<li>Gujarat trial: Duflo, E., M. Greenstone, R. Pande, and N. Ryan. 2013. "Truth-telling by third-party audits and the response of polluting firms: Experimental evidence from India." <em>3ie Impact Evaluation Report 10</em>, Oct. 2013, DOI 10.23846/ow2094 (open-access version of the <em>Quarterly Journal of Economics</em> study: 473 industrial plants, 91% textiles; INR 45,000 flat pool in Year 1 and accuracy-ranked terciles in Year 2; false compliance reporting reduced 81% via <code>-0.234***</code> on <code>0.288***</code> excess in Table A5 Panel B).</li>
-<li>Three-party mechanism: Rahman, D. 2010/2012. "But Who Will Monitor the Monitor?" <em>University of Minnesota</em> working manuscript dated Sept. 6, 2010 (version reviewed in project notes; later published in <em>American Economic Review</em>).</li>
-</ul>
-<p><strong>Image.</strong> Public domain: Rembrandt van Rijn, <em>The Sampling Officials of the Amsterdam Drapers' Guild, known as 'The Syndics'</em>, 1662. Rijksmuseum, Amsterdam, SK-C-6, on loan from the City of Amsterdam, via Wikimedia Commons.</p>
-      </article>
-    </main>
-  </div>
+<body>
+  <main>
+    <h1>Page moved</h1>
+    <p>This page now redirects to <a href="https://esstipi-debug.github.io/landpage/">https://esstipi-debug.github.io/landpage/</a>.</p>
+  </main>
 </body>
 </html>

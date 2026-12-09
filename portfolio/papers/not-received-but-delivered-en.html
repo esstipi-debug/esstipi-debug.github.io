@@ -3,67 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="only dark">
-  <meta name="darkreader-lock">
-  <title>A customer says “not received” and the system says “delivered”: which record is wrong? | Marcos Stipicich</title>
-  <meta name="description" content="Often neither. In a public marketplace dataset, 57% of “not received” reviews on delivered orders were written on or before the delivery day.">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../portfolio.css">
+  <title>Redirecting · Marcos Stipicich</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://esstipi-debug.github.io/landpage/not-received-but-delivered/">
+  <meta http-equiv="refresh" content="0; url=https://esstipi-debug.github.io/landpage/not-received-but-delivered/">
+  <script>window.location.replace("https://esstipi-debug.github.io/landpage/not-received-but-delivered/");</script>
+  <style>
+    body { margin: 0; background: #ffffff; color: #111827; font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+    main { max-width: 36rem; margin: 16vh auto 0; padding: 0 1.25rem; }
+    h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    a { color: #1d4ed8; }
+  </style>
 </head>
-<body class="reader-body">
-  <a class="skip" href="#reader-main">Skip to content</a>
-  <header class="site-header reader-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../index.html">Marcos Stipicich</a>
-      <nav class="reader-nav" aria-label="Reader navigation">
-        <a class="btn btn-ghost reader-btn" href="../index.html#projects">Back to Systems</a>
-        <a class="btn btn-ghost reader-btn" href="../index.html#library">Technical Library</a>
-        
-        <a class="btn btn-ghost reader-btn" href="../index.html">Portfolio Home</a>
-      </nav>
-    </div>
-  </header>
-  <div class="wrap reader-shell">
-    <aside class="reader-toc" aria-label="Contents">
-      <div class="reader-toc-box">
-        <p class="reader-toc-title">Contents</p>
-        <div class="toc">
-<ul>
-<li><a href="#how-it-works">How it works</a></li>
-<li><a href="#evidence">Evidence</a></li>
-<li><a href="#what-this-does-not-prove">What this does not prove</a></li>
-<li><a href="#reproducibility-source-repository">Reproducibility &amp; Source Repository</a></li>
-</ul>
-</div>
-
-      </div>
-    </aside>
-    <main id="reader-main" class="reader-main">
-      <aside class="reader-banner" role="note">
-        <strong>Reproducible Public Audit:</strong> Independently runnable Python pipeline on Olist public marketplace records. Preserves both passed hypotheses (<code>H-N1</code> 96/100) and failed thresholds (<code>H-N2</code> 42/100; Annex B 0/4).
-      </aside>
-      <article class="reader-article">
-        <h1>A customer says “not received” and the system says “delivered”: which record is wrong?</h1>
-        <p>Often neither, and the first check is the date. In a public marketplace dataset, 57% of "not received" reviews on orders marked delivered were written on or before the recorded delivery day: late orders, not suspect customers. Put the claim and the delivery record on one timeline before judging anyone.</p>
-<h2 id="how-it-works">How it works</h2>
-<p>A rule that flags "delivered plus not received" treats every such claim as a conflict between the customer and the record. Two questions come first. When did the customer write, relative to the recorded delivery? A claim written before the delivery was recorded describes a late order, not a conflict. And does what is left concentrate at one origin more than chance allows? Only then is it worth looking at a seller, a carrier or a warehouse.</p>
-<h2 id="evidence">Evidence</h2>
-<p>I ran this triage on the Brazilian E-Commerce Public Dataset by Olist, 2016 to 2018. Of 95,824 delivered orders with a review, 2,708 had a review saying the order had not arrived. Of those, 1,542 (56.9%) were written on or before the recorded delivery day.</p>
-<p>The 1,166 left are a conflict between records, but a crude one. Under the pre-registered audit (110 automated tests total), the late-order hypothesis passed (96 of 100 labeled true late claims; lower 95% Wilson bound 0.9016), while the conflict hypothesis failed its pre-registered threshold (42 of 100 labeled missing-parcel conflicts; lower 95% Wilson bound 0.3280 against the 0.40 floor) because 48 of those 100 post-delivery reviews described partial deliveries, wrong items, or damaged goods. Sellers explain little: 8 of 413 sellers with at least 50 orders sat above a 99% chance threshold, against at most about 4 expected by chance, and together they held 73 of the 1,166 conflicts. Four blind baseline predictions on transit vs approval variance also scored 0 of 4. Note: the 200 blind audit labels were generated and cross-audited (29 of 30 agreement) by isolated blind models; independent domain labeling of 30 drawn orders remains open (reserved for domain escalation). See the self-contained <a href="operational-record-synthesis-en.html">operational record synthesis</a> for the cross-corpus empirical picture.</p>
-<h2 id="what-this-does-not-prove">What this does not prove</h2>
-<ul>
-<li>The text filter is crude. It cannot tell "nothing arrived" from a partial delivery or a wrong item, so the conflict count is an upper bound.</li>
-<li>Dates are compared by day: a claim written on the delivery day counts as late.</li>
-<li>One marketplace, one period, and no carrier, route or warehouse data. Nothing here says anything about another company.</li>
-<li>A flagged seller is not a guilty seller.</li>
-</ul>
-<h2 id="reproducibility-source-repository">Reproducibility &amp; Source Repository</h2>
-<ul>
-<li>Code and pre-registered tests (<code>68</code> core triage tests passing, <code>110</code> total with pre-registration suite): <a href="https://github.com/esstipi-debug/esstipi-debug/tree/main/demos/which-record-lies">which-record-lies</a></li>
-<li>Dataset: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist Brazilian E-Commerce Dataset</a> (MIT / CC BY-NC-SA 4.0).</li>
-</ul>
-      </article>
-    </main>
-  </div>
+<body>
+  <main>
+    <h1>Page moved</h1>
+    <p>This page now redirects to <a href="https://esstipi-debug.github.io/landpage/not-received-but-delivered/">https://esstipi-debug.github.io/landpage/not-received-but-delivered/</a>.</p>
+  </main>
 </body>
 </html>
